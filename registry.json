@@ -4,18 +4,11 @@
  "backgrounds": [
   {
    "scriptNames": [
-    "ブリーフィング室",
-    "セグメント空港"
-   ],
-   "key": null,
-   "status": "キー未登録"
-  },
-  {
-   "scriptNames": [
+    "セグメント空港",
     "空港"
    ],
    "key": "airport",
-   "label": "空港",
+   "label": "セグメント空港",
    "file": "assets/images/ep1/bg_airport.webp",
    "stock": "一致",
    "player": true
@@ -29,6 +22,13 @@
    "file": "assets/images/ep1/bg_bridge.webp",
    "stock": "一致",
    "player": true
+  },
+  {
+   "scriptNames": [
+    "ブリーフィング室"
+   ],
+   "key": "briefing",
+   "label": "ブリーフィング室"
   },
   {
    "scriptNames": [
