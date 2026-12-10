@@ -1,0 +1,19 @@
+{
+ "episodes": [
+  {
+   "id": "ep1",
+   "label": "第１話",
+   "file": "ep1.json"
+  },
+  {
+   "id": "ep2",
+   "label": "第２話",
+   "file": "ep2.json"
+  },
+  {
+   "id": "test-ep3",
+   "label": "テスト話",
+   "file": "test-ep3.json"
+  }
+ ]
+}
