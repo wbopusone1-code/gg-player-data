@@ -229,14 +229,11 @@
   },
   {
    "scriptName": "スザク",
-   "key": null,
-   "status": "データキー未確定",
-   "stockCandidates": [
-    "ms_suzaku_0.webp",
-    "ms_suzaku_1.webp",
-    "t_suzaku.webp"
-   ],
-   "playerFile": "assets/images/ep2/ms_suzaku.webp"
+   "key": "suzaku",
+   "file": "b_suzaku02.webp",
+   "stock": "一致",
+   "playerFile": "assets/images/ep2/b_suzaku02.webp",
+   "status": "キー登録済み（プレイヤーへは未出荷）"
   }
  ],
  "characters": [
