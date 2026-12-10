@@ -28,7 +28,7 @@
    "key": "bridge",
    "label": "ブリッジ",
    "file": "assets/images/ep1/bg_bridge.webp",
-   "stock": "在庫に無し",
+   "stock": "一致",
    "player": true
   },
   {
@@ -58,7 +58,7 @@
    "key": "corridor",
    "label": "艦内廊下",
    "file": "assets/images/ep1/bg_corridor.webp",
-   "stock": "在庫に無し",
+   "stock": "一致",
    "player": true
   },
   {
@@ -142,7 +142,7 @@
    "key": "ruins2",
    "label": "廃墟2",
    "file": "assets/images/ep1/bg_ruins2.webp",
-   "stock": "在庫に無し",
+   "stock": "一致",
    "player": true
   },
   {
@@ -179,11 +179,11 @@
    "scriptName": "Ｇソードケイン",
    "key": "swordcane",
    "file": "assets/images/common/swordcane_full.webp",
-   "stock": "在庫に無し",
+   "stock": "一致",
    "player": true,
    "ready": {
     "file": "assets/images/common/swordcane_ready.webp",
-    "stock": "在庫に無し",
+    "stock": "一致",
     "player": true
    }
   },
@@ -222,7 +222,7 @@
    "scriptName": "オデッセイア",
    "key": "odysseia",
    "file": "assets/images/common/odysseia.webp",
-   "stock": "在庫に無し",
+   "stock": "一致",
    "player": true
   },
   {
@@ -257,7 +257,7 @@
    "shade": "#e8e8e8",
    "img": {
     "file": "assets/images/common/b_abel_pilot03.webp",
-    "stock": "在庫に無し",
+    "stock": "一致",
     "player": true
    },
    "icon": {
@@ -292,7 +292,7 @@
    },
    "icon": {
     "file": "assets/images/common/i_caroline02.webp",
-    "stock": "在庫に無し",
+    "stock": "一致",
     "player": true
    },
    "scale": 0.84
@@ -377,7 +377,7 @@
    "shade": "#626262",
    "img": {
     "file": "assets/images/common/b_comms01.webp",
-    "stock": "在庫に無し",
+    "stock": "一致",
     "player": true,
     "note": "在庫名は b_comms02.webp（別名で存在）"
    },
@@ -533,7 +533,7 @@
    "shade": "#626262",
    "img": {
     "file": "assets/images/common/b_comms01.webp",
-    "stock": "在庫に無し",
+    "stock": "一致",
     "player": true,
     "note": "在庫名は b_comms02.webp（別名で存在）"
    },
@@ -614,7 +614,7 @@
   {
    "key": "euniceFull",
    "file": "assets/images/common/t_eunice03.webp",
-   "stock": "在庫に無し",
+   "stock": "一致",
    "player": true
   },
   {
@@ -632,7 +632,7 @@
   {
    "key": "evelynFull",
    "file": "assets/images/common/t_evelyn_pilot01.webp",
-   "stock": "在庫に無し",
+   "stock": "一致",
    "player": true
   }
  ],
