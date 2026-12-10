@@ -1,0 +1,847 @@
+{
+ "version": 1,
+ "note": "正本の名前表。脚本名・表示名・データキー・在庫名・出荷名を1表に統合したもの（2026-12-10 生成）",
+ "backgrounds": [
+  {
+   "scriptNames": [
+    "ブリーフィング室",
+    "セグメント空港",
+    "セツルメント全景"
+   ],
+   "key": null,
+   "status": "キー未登録"
+  },
+  {
+   "scriptNames": [
+    "空港"
+   ],
+   "key": "airport",
+   "label": "空港",
+   "file": "assets/images/ep1/bg_airport.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "scriptNames": [
+    "ブリッジ"
+   ],
+   "key": "bridge",
+   "label": "ブリッジ",
+   "file": "assets/images/ep1/bg_bridge.webp",
+   "stock": "在庫に無し",
+   "player": true
+  },
+  {
+   "scriptNames": [
+    "コックピット"
+   ],
+   "key": "cockpit",
+   "label": "コックピット",
+   "file": "assets/images/ep1/bg_cockpit.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "scriptNames": [
+    "コックピット第三者視点"
+   ],
+   "key": "cockpit3rd",
+   "label": "コックピット",
+   "file": "assets/images/ep1/bg_cockpit_3rd.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "scriptNames": [
+    "艦内廊下"
+   ],
+   "key": "corridor",
+   "label": "艦内廊下",
+   "file": "assets/images/ep1/bg_corridor.webp",
+   "stock": "在庫に無し",
+   "player": true
+  },
+  {
+   "scriptNames": [
+    "ドック"
+   ],
+   "key": "deck",
+   "label": "ドック",
+   "file": "assets/images/ep1/bg_deck.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "scriptNames": [
+    "デッキ"
+   ],
+   "key": "deck2",
+   "label": "デッキ",
+   "file": "assets/images/ep1/bg_deck2.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "scriptNames": [
+    "ドック廊下"
+   ],
+   "key": "dockCorridor",
+   "label": "ドック廊下",
+   "file": "assets/images/ep1/bg_corridor_dock.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "scriptNames": [
+    "敵艦ブリッジ",
+    "敵艦",
+    "警備艦"
+   ],
+   "key": "enemyBridge",
+   "label": "敵艦ブリッジ",
+   "file": "assets/images/ep1/bg_enemy_bridge.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "scriptNames": [
+    "格納庫"
+   ],
+   "key": "hangar",
+   "label": "格納庫",
+   "file": "assets/images/ep1/bg_hangar_author_anime_v2.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "scriptNames": [
+    "自室",
+    "アベルの自室"
+   ],
+   "key": "room",
+   "label": "アベルの自室",
+   "file": "assets/images/ep1/bg_room.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "scriptNames": [
+    "廃墟",
+    "夢の中"
+   ],
+   "key": "ruins",
+   "label": "廃墟",
+   "file": "assets/images/ep1/bg_ruins.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "scriptNames": [
+    "廃墟2"
+   ],
+   "key": "ruins2",
+   "label": "廃墟2",
+   "file": "assets/images/ep1/bg_ruins2.webp",
+   "stock": "在庫に無し",
+   "player": true
+  },
+  {
+   "scriptNames": [
+    "コロニー"
+   ],
+   "key": "settlement",
+   "label": "コロニー",
+   "file": "assets/images/ep1/bg_settlement.webp",
+   "stock": "一致",
+   "player": true,
+   "note": "ファイルは機体表側で管理"
+  },
+  {
+   "scriptNames": [
+    "宇宙"
+   ],
+   "key": "space",
+   "label": "宇宙",
+   "file": "assets/images/ep1/bg_space.webp",
+   "stock": "一致",
+   "player": true
+  }
+ ],
+ "machines": [
+  {
+   "scriptName": "Ｇヴォーテックス",
+   "key": "vortex",
+   "file": "assets/images/common/t_vortex.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "scriptName": "Ｇソードケイン",
+   "key": "swordcane",
+   "file": "assets/images/common/swordcane_full.webp",
+   "stock": "在庫に無し",
+   "player": true,
+   "ready": {
+    "file": "assets/images/common/swordcane_ready.webp",
+    "stock": "在庫に無し",
+    "player": true
+   }
+  },
+  {
+   "scriptName": "バーガンディ",
+   "key": "burgundy",
+   "file": "assets/images/common/b_burgundy.webp",
+   "stock": "一致",
+   "player": true,
+   "ready": {
+    "file": "assets/images/common/ms_bourgogne_3.webp",
+    "stock": "一致",
+    "player": true
+   }
+  },
+  {
+   "scriptName": "ボルドー",
+   "key": "bordeaux",
+   "file": "assets/images/common/t_bordeaux04.webp",
+   "stock": "一致",
+   "player": true,
+   "ready": {
+    "file": "assets/images/common/t_bordeaux04.webp",
+    "stock": "一致",
+    "player": true
+   }
+  },
+  {
+   "scriptName": "セツルメント",
+   "key": "settlement",
+   "file": "assets/images/ep1/bg_settlement.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "scriptName": "オデッセイア",
+   "key": "odysseia",
+   "file": "assets/images/common/odysseia.webp",
+   "stock": "在庫に無し",
+   "player": true
+  },
+  {
+   "scriptName": "スザク",
+   "key": null,
+   "status": "データキー未確定",
+   "stockCandidates": [
+    "ms_suzaku_0.webp",
+    "ms_suzaku_1.webp",
+    "t_suzaku.webp"
+   ],
+   "playerFile": "assets/images/ep2/ms_suzaku.webp"
+  }
+ ],
+ "characters": [
+  {
+   "name": "アベル",
+   "shade": "#e8e8e8",
+   "img": {
+    "file": "assets/images/common/b_abel01.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_abel.webp",
+    "stock": "一致",
+    "player": true
+   }
+  },
+  {
+   "name": "アベル(P)",
+   "shade": "#e8e8e8",
+   "img": {
+    "file": "assets/images/common/b_abel_pilot03.webp",
+    "stock": "在庫に無し",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_abel_pilot06.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.95
+  },
+  {
+   "name": "アベル(NH)",
+   "shade": "#e8e8e8",
+   "img": {
+    "file": "assets/images/common/b_abel_pilot02.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_abel_pilot01.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.95
+  },
+  {
+   "name": "キャロライン",
+   "shade": "#cfcfcf",
+   "img": {
+    "file": "assets/images/common/b_caroline02.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_caroline02.webp",
+    "stock": "在庫に無し",
+    "player": true
+   },
+   "scale": 0.84
+  },
+  {
+   "name": "ＡＪ",
+   "shade": "#b5b5b5",
+   "img": {
+    "file": "assets/images/common/b_aj02.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_aj02.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.97
+  },
+  {
+   "name": "ダニエル",
+   "shade": "#9c9c9c",
+   "img": {
+    "file": "assets/images/common/b_daniel02.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_daniel.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.94
+  },
+  {
+   "name": "ユーニス",
+   "shade": "#f4f4f4",
+   "img": {
+    "file": "assets/images/common/b_eunice01.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_eunice.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.99
+  },
+  {
+   "name": "ジーン",
+   "shade": "#8a8a8a",
+   "img": {
+    "file": "assets/images/common/b_jean01.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_jean.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.81
+  },
+  {
+   "name": "隊長",
+   "shade": "#767676",
+   "img": {
+    "file": "assets/images/common/b_captain.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_captain.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.75
+  },
+  {
+   "name": "隊員",
+   "shade": "#626262",
+   "img": {
+    "file": "assets/images/common/b_comms01.webp",
+    "stock": "在庫に無し",
+    "player": true,
+    "note": "在庫名は b_comms02.webp（別名で存在）"
+   },
+   "icon": {
+    "file": "assets/images/common/i_comms.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.86
+  },
+  {
+   "name": "警備隊",
+   "shade": "#565656",
+   "icon": {
+    "file": "assets/images/common/i_guardnoise.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "noStage": true
+  },
+  {
+   "name": "兵士",
+   "shade": "#4c4c4c",
+   "img": {
+    "file": "assets/images/common/b_guardcap.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_soldier.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.77
+  },
+  {
+   "name": "船員",
+   "shade": "#6a6a6a",
+   "icon": {
+    "file": "assets/images/common/i_mobsoldier02.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "noStage": true
+  },
+  {
+   "name": "イヴリン",
+   "shade": "#dedede",
+   "img": {
+    "file": "assets/images/common/b_evelyn01.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_evelyn.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.95
+  },
+  {
+   "name": "シャイロン",
+   "shade": "#a8a8a8",
+   "img": {
+    "file": "assets/images/common/b_shairon01.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_shairon.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.98
+  },
+  {
+   "name": "ルクレール",
+   "shade": "#c2c2c2",
+   "img": {
+    "file": "assets/images/common/b_leclerc01.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_leclerc.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.77
+  },
+  {
+   "name": "ハリー",
+   "shade": "#e6e6e6",
+   "icon": {
+    "file": "assets/images/common/harry_cutout.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "noStage": true
+  },
+  {
+   "name": "グレイゾンロゴ",
+   "shade": "#9db8cc",
+   "img": {
+    "file": "assets/images/common/greyzon_logo_v5.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "noStage": true
+  },
+  {
+   "name": "ルミ",
+   "shade": "#d8d8d8",
+   "img": {
+    "file": "assets/images/common/b_lumi02.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_lumi.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.95
+  },
+  {
+   "name": "オペレッタ",
+   "shade": "#c4c4c4",
+   "img": {
+    "file": "assets/images/common/b_operetta.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_operetta02.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "scale": 0.95
+  },
+  {
+   "name": "バーガンディ",
+   "shade": "#7a4a56",
+   "img": {
+    "file": "assets/images/common/b_burgundy.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "noStage": true
+  },
+  {
+   "name": "モブ兵士1",
+   "shade": "#626262",
+   "img": {
+    "file": "assets/images/common/b_comms01.webp",
+    "stock": "在庫に無し",
+    "player": true,
+    "note": "在庫名は b_comms02.webp（別名で存在）"
+   },
+   "icon": {
+    "file": "assets/images/common/i_comms.webp",
+    "stock": "一致",
+    "player": true
+   }
+  },
+  {
+   "name": "モブ兵士2",
+   "shade": "#6a6a6a",
+   "img": {
+    "file": "assets/images/common/b_mobsoldier02.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_mobsoldier02.webp",
+    "stock": "一致",
+    "player": true
+   }
+  },
+  {
+   "name": "モブ兵士3",
+   "shade": "#4c4c4c",
+   "img": {
+    "file": "assets/images/common/b_guardcap.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_soldier.webp",
+    "stock": "一致",
+    "player": true
+   }
+  },
+  {
+   "name": "モブ上官1",
+   "shade": "#767676",
+   "img": {
+    "file": "assets/images/common/b_captain.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/common/i_captain.webp",
+    "stock": "一致",
+    "player": true
+   }
+  },
+  {
+   "name": "整備兵",
+   "status": "cast未登録（第2話）"
+  },
+  {
+   "name": "管制室",
+   "status": "cast未登録（第2話）"
+  },
+  {
+   "name": "アッサム",
+   "status": "cast未登録（第2話）"
+  },
+  {
+   "name": "シャヒーナ",
+   "status": "cast未登録（第2話）"
+  },
+  {
+   "name": "敵隊長",
+   "status": "cast未登録（第2話）"
+  },
+  {
+   "name": "敵隊員",
+   "status": "cast未登録（第2話）"
+  }
+ ],
+ "figures": [
+  {
+   "key": "euniceFull",
+   "file": "assets/images/common/t_eunice03.webp",
+   "stock": "在庫に無し",
+   "player": true
+  },
+  {
+   "key": "carolineFull",
+   "file": "assets/images/common/t_caroline02.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "key": "harry",
+   "file": "assets/images/common/harry_cutout.webp",
+   "stock": "一致",
+   "player": true
+  },
+  {
+   "key": "evelynFull",
+   "file": "assets/images/common/t_evelyn_pilot01.webp",
+   "stock": "在庫に無し",
+   "player": true
+  }
+ ],
+ "bgm": [
+  {
+   "name": "ナレーション曲",
+   "track": "narration",
+   "file": "assets/audio/ep1/se_bgm_narration.mp3",
+   "stock": "一致(audio/)",
+   "player": true
+  },
+  {
+   "name": "焦燥",
+   "track": "dreamEscape",
+   "file": "assets/audio/ep1/se_bgm_dream_escape.mp3",
+   "stock": "一致(audio/)",
+   "player": true
+  },
+  {
+   "name": "戦闘用1曲目",
+   "track": "battle1",
+   "file": "assets/audio/ep1/se_bgm_battle1.mp3",
+   "stock": "一致(audio/)",
+   "player": true
+  },
+  {
+   "name": "戦闘用2曲目",
+   "track": "battle2",
+   "file": "assets/audio/ep1/se_bgm_battle2.mp3",
+   "stock": "一致(audio/)",
+   "player": true
+  },
+  {
+   "name": "シャイロン登場の曲",
+   "track": "shairon",
+   "file": "assets/audio/ep1/se_bgm_shairon.mp3",
+   "stock": "一致(audio/)",
+   "player": true
+  },
+  {
+   "name": "次回予告曲",
+   "track": "preview",
+   "file": "assets/audio/ep1/se_bgm_preview.mp3",
+   "stock": "一致(audio/)",
+   "player": true
+  },
+  {
+   "name": "モノスカイ",
+   "track": null,
+   "status": "第1話プロファイル外"
+  },
+  {
+   "name": "雨季のはじまり",
+   "track": null,
+   "status": "第1話プロファイル外"
+  },
+  {
+   "name": "雪あかり",
+   "track": null,
+   "status": "第1話プロファイル外"
+  },
+  {
+   "name": "雪あかり(おとめちっくmix)",
+   "track": null,
+   "status": "第1話プロファイル外"
+  },
+  {
+   "name": "またあえるから",
+   "track": null,
+   "status": "第1話プロファイル外"
+  },
+  {
+   "name": "悲しい場面の曲",
+   "track": null,
+   "status": "第1話プロファイル外"
+  },
+  {
+   "name": "夢の中の逃走中の曲",
+   "track": null,
+   "status": "第1話プロファイル外"
+  },
+  {
+   "name": "ナディアの曲",
+   "track": null,
+   "status": "第1話プロファイル外"
+  },
+  {
+   "name": "恋愛曲",
+   "track": null,
+   "status": "第1話プロファイル外"
+  },
+  {
+   "name": "補欠（ドラマチック）",
+   "track": null,
+   "status": "第1話プロファイル外"
+  },
+  {
+   "name": "補欠2（ワルツ）",
+   "track": null,
+   "status": "第1話プロファイル外"
+  },
+  {
+   "name": "なし",
+   "track": null,
+   "status": "第1話プロファイル外"
+  }
+ ],
+ "se": [
+  {
+   "name": "ビームライフル",
+   "key": "beam"
+  },
+  {
+   "name": "ビーム",
+   "key": "beam"
+  },
+  {
+   "name": "ビームサーベル",
+   "key": null,
+   "status": "データキー未確定"
+  },
+  {
+   "name": "ビームキャノン",
+   "key": "beamCannon"
+  },
+  {
+   "name": "爆発",
+   "key": "explosion"
+  },
+  {
+   "name": "大爆発",
+   "key": "bigExplosion"
+  },
+  {
+   "name": "衝撃音",
+   "key": "impact"
+  },
+  {
+   "name": "崩れる音",
+   "key": "crumble"
+  },
+  {
+   "name": "ハッチ開",
+   "key": "hatchOpen"
+  },
+  {
+   "name": "ハッチ閉",
+   "key": "hatchClose"
+  },
+  {
+   "name": "自動ドア",
+   "key": "autoDoor"
+  },
+  {
+   "name": "通信音",
+   "key": "comms"
+  },
+  {
+   "name": "射出音",
+   "key": "launch"
+  },
+  {
+   "name": "起動音",
+   "key": "startup"
+  },
+  {
+   "name": "駆動音",
+   "key": null,
+   "status": "データキー未確定"
+  },
+  {
+   "name": "風切り音",
+   "key": null,
+   "status": "データキー未確定"
+  },
+  {
+   "name": "バルカン砲（実弾）",
+   "key": null,
+   "status": "データキー未確定"
+  },
+  {
+   "name": "バルカン砲（ビーム）",
+   "key": null,
+   "status": "データキー未確定"
+  },
+  {
+   "name": "足音（歩く）",
+   "key": "walk"
+  },
+  {
+   "name": "足音（早く歩く）",
+   "key": null,
+   "status": "データキー未確定"
+  },
+  {
+   "name": "足音（走る）",
+   "key": "run"
+  },
+  {
+   "name": "歩く",
+   "key": "walk"
+  },
+  {
+   "name": "走る",
+   "key": "run"
+  },
+  {
+   "name": "衝撃音＋揺れ",
+   "key": "impact"
+  }
+ ]
+}
