@@ -28,7 +28,10 @@
     "ブリーフィング室"
    ],
    "key": "briefing",
-   "label": "ブリーフィング室"
+   "label": "ブリーフィング室",
+   "file": "assets/images/ep1/bg_briefing.webp",
+   "stock": "一致",
+   "player": true
   },
   {
    "scriptNames": [
@@ -153,8 +156,7 @@
    "label": "コロニー",
    "file": "assets/images/ep1/bg_settlement.webp",
    "stock": "一致",
-   "player": true,
-   "note": "ファイルは機体表側で管理"
+   "player": true
   },
   {
    "scriptNames": [
