@@ -586,28 +586,84 @@
    }
   },
   {
-   "name": "整備兵",
-   "status": "cast未登録（第2話）"
+   "name": "ハン",
+   "shade": "#7a7a7a",
+   "note": "第2話",
+   "img": {
+    "file": "assets/images/ep2/b_han.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/ep2/i_han.webp",
+    "stock": "一致",
+    "player": true
+   }
   },
   {
-   "name": "管制室",
-   "status": "cast未登録（第2話）"
+   "name": "ナディア",
+   "shade": "#e2e2e2",
+   "note": "第2話",
+   "img": {
+    "file": "assets/images/ep2/b_nadia.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/ep2/i_nadia.webp",
+    "stock": "一致",
+    "player": true
+   }
   },
   {
    "name": "アッサム",
-   "status": "cast未登録（第2話）"
+   "shade": "#666666",
+   "note": "第2話",
+   "img": {
+    "file": "assets/images/ep2/b_assam.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/ep2/i_assam.webp",
+    "stock": "一致",
+    "player": true
+   }
   },
   {
    "name": "シャヒーナ",
-   "status": "cast未登録（第2話）"
+   "shade": "#bcbcbc",
+   "note": "第2話",
+   "img": {
+    "file": "assets/images/ep2/b_shaheena.webp",
+    "stock": "一致",
+    "player": true
+   },
+   "icon": {
+    "file": "assets/images/ep2/i_shaheena.webp",
+    "stock": "一致",
+    "player": true
+   }
+  },
+  {
+   "name": "整備兵",
+   "shade": "#565656",
+   "note": "第2話"
+  },
+  {
+   "name": "管制室",
+   "shade": "#5a5a5a",
+   "note": "第2話"
   },
   {
    "name": "敵隊長",
-   "status": "cast未登録（第2話）"
+   "shade": "#747474",
+   "note": "第2話"
   },
   {
    "name": "敵隊員",
-   "status": "cast未登録（第2話）"
+   "shade": "#484848",
+   "note": "第2話"
   }
  ],
  "figures": [
@@ -751,8 +807,7 @@
   },
   {
    "name": "ビームサーベル",
-   "key": null,
-   "status": "データキー未確定"
+   "key": "saber"
   },
   {
    "name": "ビームキャノン",
@@ -800,23 +855,19 @@
   },
   {
    "name": "駆動音",
-   "key": null,
-   "status": "データキー未確定"
+   "key": "drive"
   },
   {
    "name": "風切り音",
-   "key": null,
-   "status": "データキー未確定"
+   "key": "windcut"
   },
   {
    "name": "バルカン砲（実弾）",
-   "key": null,
-   "status": "データキー未確定"
+   "key": "vulcanLive"
   },
   {
    "name": "バルカン砲（ビーム）",
-   "key": null,
-   "status": "データキー未確定"
+   "key": "vulcanBeam"
   },
   {
    "name": "足音（歩く）",
@@ -824,8 +875,7 @@
   },
   {
    "name": "足音（早く歩く）",
-   "key": null,
-   "status": "データキー未確定"
+   "key": "fastwalk"
   },
   {
    "name": "足音（走る）",
