@@ -891,12 +891,12 @@
   {
    "t": "fx",
    "kind": "beamRay",
-   "angle": 140,
+   "angle": 150,
    "size": "small",
    "thick": 20,
    "color": "青",
    "ms": 1000,
-   "tx": "光線140小20青10"
+   "tx": "光線150小20青10"
   },
   {
    "t": "ms",
@@ -1079,19 +1079,19 @@
   {
    "t": "fx",
    "kind": "beamRay",
-   "angle": 140,
+   "angle": 160,
    "size": "small",
    "thick": 20,
    "color": "青",
    "ms": 1000,
-   "tx": "光線140小20青10"
+   "tx": "光線160小20青10"
   },
   {
    "t": "fx",
    "kind": "msBoom",
-   "tx": "ボルドー(爆発)拡大50",
+   "tx": "ボルドー(爆発)拡大68",
    "ms": "bordeaux",
-   "scale": 1.5
+   "scale": 1.68
   },
   {
    "t": "boom",
@@ -2012,12 +2012,12 @@
   {
    "t": "fx",
    "kind": "beamRay",
-   "angle": 70,
+   "angle": 200,
    "size": "small",
    "thick": 20,
    "color": "青",
    "ms": 1000,
-   "tx": "光線70小20青10"
+   "tx": "光線200小20青10"
   },
   {
    "t": "boom",
@@ -2120,12 +2120,12 @@
   {
    "t": "fx",
    "kind": "beamRay",
-   "angle": 50,
+   "angle": 95,
    "size": "small",
    "thick": 20,
    "color": "青",
    "ms": 1000,
-   "tx": "光線50小20青10"
+   "tx": "光線95小20青10"
   },
   {
    "t": "boom",
@@ -2211,12 +2211,12 @@
   {
    "t": "fx",
    "kind": "beamRay",
-   "angle": 70,
+   "angle": 180,
    "size": "small",
-   "thick": 20,
+   "thick": 30,
    "color": "青",
    "ms": 1000,
-   "tx": "光線70小20青10"
+   "tx": "光線180小30青10"
   },
   {
    "t": "boom",
@@ -2430,12 +2430,12 @@
   {
    "t": "fx",
    "kind": "beamRay",
-   "angle": 50,
+   "angle": 60,
    "size": "large",
    "thick": 255,
    "color": "黄",
    "ms": 1600,
-   "tx": "光線50大255黄16"
+   "tx": "光線60大255黄16"
   },
   {
    "t": "wait",
