@@ -167,6 +167,16 @@
    "file": "assets/images/ep1/bg_space.webp",
    "stock": "一致",
    "player": true
+  },
+  {
+   "scriptNames": [
+    "自動ドア"
+   ],
+   "key": "door",
+   "label": "自動ドア",
+   "file": "assets/images/ep1/bg_door.webp",
+   "stock": "一致",
+   "player": true
   }
  ],
  "machines": [
