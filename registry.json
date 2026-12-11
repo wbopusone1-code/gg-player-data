@@ -177,6 +177,16 @@
    "file": "assets/images/ep1/bg_door.webp",
    "stock": "一致",
    "player": true
+  },
+  {
+   "scriptNames": [
+    "ハッチ"
+   ],
+   "key": "hatch",
+   "label": "ハッチ",
+   "file": "assets/images/ep1/bg_hatch.webp",
+   "stock": "一致",
+   "player": true
   }
  ],
  "machines": [
