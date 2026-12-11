@@ -1951,12 +1951,6 @@
    "anchorBR": true
   },
   {
-   "t": "fx",
-   "kind": "shake",
-   "tx": "揺れ(小)",
-   "size": "小"
-  },
-  {
    "t": "se",
    "se": "beam"
   },
