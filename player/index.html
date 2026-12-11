@@ -128,24 +128,32 @@
       /* beam rifle fire fx (ソードケイン(構え)の銃口から) */
       .beamFx { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
       .beamBar {
-        position: absolute; height: 64px; transform-origin: 0 50%; transform: rotate(220deg);
+        position: absolute; height: 36px; transform-origin: 0 50%; transform: rotate(220deg);
         background: linear-gradient(90deg, rgba(215,245,255,0.98) 0%, rgba(165,225,255,0.75) 42%, rgba(150,215,255,0) 92%);
         filter: blur(3px); opacity: 0;
       }
       .beamCore {
-        position: absolute; height: 20px; transform-origin: 0 50%; transform: rotate(220deg);
+        position: absolute; height: 10px; transform-origin: 0 50%; transform: rotate(220deg);
         background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(205,240,255,0.85) 45%, rgba(170,225,255,0) 92%);
         filter: blur(1px); opacity: 0;
       }
       .beamMuzzle {
-        position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%;
+        position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%;
         background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(190,235,255,0.85) 26%, rgba(140,210,255,0.35) 52%, rgba(140,210,255,0) 72%);
         opacity: 0;
       }
       .beamRipple {
-        position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px;
-        border: 2px solid rgba(165,222,255,0.75); border-radius: 50%; opacity: 0;
+        position: absolute; width: 220px; height: 220px; margin: -110px 0 0 -110px;
+        border: 4px solid rgba(165,222,255,0.75); border-radius: 50%; opacity: 0;
       }
+      /* lightning cut-in fx (●カットイン(名前)) 実験室で確定した形の移植 */
+      .cutinFx { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+      .cutinDim { position: absolute; inset: 0; z-index: 1; background: #000; opacity: 0; }
+      .cutinBand { position: absolute; z-index: 2; visibility: hidden; }
+      .cutinClip { position: absolute; inset: 0; overflow: hidden; clip-path: inset(50% 0 50% 0); }
+      .cutinClip img { width: 100%; height: 100%; display: block; object-fit: cover; will-change: transform; }
+      .cutinCanvas { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; display: block; }
+      .cutinFlash { position: absolute; inset: 0; z-index: 4; background: #eaf6ff; opacity: 0; }
       /* beam saber slash fx (●ビームサーベル(袈裟斬り))
          実験スペースで確定した機構（案E）を舞台全体に被せる層として組み込んだ物。
          座標系は Guilty の背景表示サイズ 450×800（9:16）で、背景と同じ cover で合わせる */
@@ -164,6 +172,15 @@
       @keyframes gg-lockpop { 0% { transform: scale(1.18); } 100% { transform: scale(1); } }
       @media (prefers-reduced-motion: reduce) { .lockonFx .lockTri.on .pop { animation: none; } }
 
+      /* beam ray fx (●光線140小20青10)
+         実験室で確定した貫通ビームの移植。前半分は表示中の絵（layer3）の手前、
+         通過点（真ん中より舞台幅の4%左）から先は絵の背後（背景と絵の間）に
+         描く2枚のキャンバス。CSS寸法を舞台いっぱいに固定しないと、属性寸法
+         （W*dpr × H*dpr）がそのままCSS寸法になり、実機（dpr>1）で描画が
+         dpr倍に拡大・ずれて前半と閃光が絵の下／画面外に見えてしまう */
+      .beamRayBack { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; display: block; pointer-events: none; }
+      .beamRayFront { position: absolute; inset: 0; z-index: 6; width: 100%; height: 100%; display: block; pointer-events: none; }
+
       /* explosion fx */
       .fx-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
       .fx-point { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
@@ -174,7 +191,7 @@
       .shard { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 100% 100%; will-change: transform, opacity; }
 
       /* cockpit frame overlay (窓抜き済みのコックピット枠を背景+機体の上に重ねる) */
-      #bgFrame { z-index: 4; width: 100%; height: 100%; object-fit: cover; }
+      #bgFrame { z-index: 4; width: 100%; height: 100%; object-fit: cover; display: block; }
 
       /* ---------- comm window (通信窓) ---------- */
       #commWin { z-index: 6; }
@@ -1416,7 +1433,17 @@
           var exM = null;
           for (var nm = 0; nm < items.length; nm++) {
             var mm2 = items[nm];
-            if (mm2.ms === e.ms && !mm2.unit && mm2.bright == null && item.bright == null) { exM = mm2; break; }
+            if (mm2.ms === e.ms && !mm2.unit && (mm2.slot || null) === (item.slot || null) && mm2.bright == null && item.bright == null) { exM = mm2; break; }
+          }
+          if (exM && item.slot) {
+            // slot で識別された個体の移動行は退場ではなく再配置（unit と同じ規則）
+            var rpS = msRestPos(exM);
+            var dlS = MOVE_DELTA[e.move.dir] || [0, 0];
+            exM.moveAnim = { fx: rpS[0], fy: rpS[1], ms: e.move.ms || 1000 };
+            exM.px = (exM.px || 0) + dlS[0]; exM.py = (exM.py || 0) + dlS[1];
+            if (e.pose) exM.pose = e.pose;
+            exM.at = at;
+            return;
           }
           if (exM) { removeOne(exM); return; }
           items.push(item);
@@ -1425,7 +1452,7 @@
         var exS = null;
         for (var ns = 0; ns < items.length; ns++) {
           var ms3 = items[ns];
-          if (ms3.ms === e.ms && !ms3.unit && (ms3.bright == null) === (item.bright == null)) { exS = ms3; break; }
+          if (ms3.ms === e.ms && !ms3.unit && (ms3.slot || null) === (item.slot || null) && (ms3.bright == null) === (item.bright == null)) { exS = ms3; break; }
         }
         if (exS) {
           var changed = item.fadechange || !!item.zoom || !!item.boomPose !== !!exS.boomPose || (item.pose || null) !== (exS.pose || null) ||
@@ -1444,7 +1471,7 @@
         // target 欄が無いエントリは null と同じ扱いにする。
         // target の機体が表示中ならそれを対象にし、そうでなければ従来のフォールバックへ。
         if (e && e.target) {
-          var tm = items.find(function (m) { return m.ms === e.target; }) || null;
+          var tm = items.find(function (m) { return m.ms === e.target && (!e.slot || (m.slot || null) === e.slot); }) || null;
           if (tm) return tm;
         }
         // 指定のない爆発は、表示中の最も古い絵を1機落とす
@@ -1454,9 +1481,9 @@
       for (var k = 0; k < i && k < TOTAL; k++) {
         var e = entryAt(k); if (!e) break;
         if (e.t === 'scene') items = [];
-        else if (e.t === 'ms' && e.exit) { var xt = null; for (var xn = 0; xn < items.length; xn++) { if (items[xn].ms === e.ms && (items[xn].unit || null) === (e.unit || null)) { xt = items[xn]; break; } } if (xt) removeOne(xt); }
+        else if (e.t === 'ms' && e.exit) { var xt = null; for (var xn = 0; xn < items.length; xn++) { if (items[xn].ms === e.ms && (items[xn].unit || null) === (e.unit || null) && (items[xn].slot || null) === (e.slot || null)) { xt = items[xn]; break; } } if (xt) removeOne(xt); }
         else if (e.t === 'ms') { if (!e.pass && !e.scroll) addMs(e, k); }
-        else if (e.t === 'msclear') items = items.filter(function (m) { return m.ms !== e.ms || (e.unit && m.unit !== e.unit); }); // □（名前）消す: その絵を一瞬で消す（unit 指定時はその個体だけ）
+        else if (e.t === 'msclear') items = items.filter(function (m) { return m.ms !== e.ms || (e.unit && m.unit !== e.unit) || (e.slot && (m.slot || null) !== e.slot); }); // □（名前）消す: その絵を一瞬で消す（unit 指定時はその個体だけ）
         else if (e.t === 'picclear' || e.t === 'msallclear' || e.t === 'allclear') items = []; // □絵クリア: 絵を全部消す
         else if (e.t === 'boom') { var tg = destroyTarget(e); if (tg) removeOne(tg); }
         else if (isBeamRifleFx(e)) applyBeamRiflePose(items); // ●ビームライフル: 以後の表示も構えを保持する
@@ -1467,18 +1494,18 @@
       var transient = [];
       if (cur && cur.t === 'ms' && cur.exit) {
         var exIt = null;
-        for (var xn2 = 0; xn2 < items.length; xn2++) { if (items[xn2].ms === cur.ms && (items[xn2].unit || null) === (cur.unit || null)) { exIt = items[xn2]; break; } }
-        if (exIt) { var rpE = msRestPos(exIt); transient.push({ ms: exIt.ms, size: exIt.size, enter: null, bright: exIt.bright, boomPose: false, pose: exIt.pose, at: i, move: cur.move || null, anchorBR: false, exit: true, unit: exIt.unit || null, px: rpE[0], py: rpE[1] }); removeOne(exIt); }
+        for (var xn2 = 0; xn2 < items.length; xn2++) { if (items[xn2].ms === cur.ms && (items[xn2].unit || null) === (cur.unit || null) && (items[xn2].slot || null) === (cur.slot || null)) { exIt = items[xn2]; break; } }
+        if (exIt) { var rpE = msRestPos(exIt); transient.push({ ms: exIt.ms, size: exIt.size, enter: null, bright: exIt.bright, boomPose: false, pose: exIt.pose, at: i, move: cur.move || null, anchorBR: false, exit: true, unit: exIt.unit || null, slot: exIt.slot || null, px: rpE[0], py: rpE[1] }); removeOne(exIt); }
       }
       else if (cur && cur.t === 'ms' && cur.scroll) transient.push({ ms: cur.ms, size: cur.size, enter: null, bright: null, boomPose: false, pose: cur.pose, at: i, move: null, anchorBR: false, scroll: cur.scroll, mag: cur.mag || 0, scrollMs: cur.scrollMs || null, unit: null, px: 0, py: 0 });
-      else if (cur && cur.t === 'ms' && cur.pass) transient.push({ ms: cur.ms, size: cur.size, enter: cur.enter, bright: (typeof cur.bright === 'number') ? cur.bright : null, boomPose: cur.boomPose, pose: cur.pose, at: i, move: cur.move || null, move2: cur.move2 || null, anchorBR: false, pass: true, unit: cur.unit || null, px: 0, py: 0 });
+      else if (cur && cur.t === 'ms' && cur.pass) transient.push({ ms: cur.ms, size: cur.size, enter: cur.enter, bright: (typeof cur.bright === 'number') ? cur.bright : null, boomPose: cur.boomPose, pose: cur.pose, at: i, move: cur.move || null, move2: cur.move2 || null, anchorBR: false, pass: true, unit: cur.unit || null, slot: cur.slot || null, px: 0, py: 0 });
       else if (cur && cur.t === 'ms' && cur.zoom && cur.move && !cur.unit && !cur.enter) {
         // unit なしの接近+矢印の複合行: その都度新しい1機が接近し、矢印方向へ
         // 退場する動きを、そのエントリの間だけ transient で見せる
         // （静止状態には残さない。描画側で接近の法則→lawExit の幾何で運ぶ）
         transient.push({ ms: cur.ms, size: cur.size, enter: null, bright: (typeof cur.bright === 'number') ? cur.bright : null, boomPose: false, pose: cur.pose, at: i, move: cur.move || null, anchorBR: false, composite: true, unit: null, zoom: cur.zoom, px: 0, py: 0 });
       }
-      else if (cur && cur.t === 'ms' && cur.move && !cur.unit) {
+      else if (cur && cur.t === 'ms' && cur.move && !cur.unit && !cur.slot) {
         // 表示中の同一個体への移動行は「移動＋退場」として transient で見せる（構えの2行目が対象）。
         // 識別された個体（unit）の移動は退場ではないので、下の通常分岐で addMs に畳む
         // 退場位置は対象の静止位置（接近の矢印1ステップ分を含む、中央到達時の
@@ -1487,10 +1514,10 @@
         // 差し替える。表示行でも移動行でも同じで、移動行が舞台の個体の旧い絵を
         // 引き継ぐことはない（指定が無い行だけが個体の現在の絵を引き継ぐ）
         var rEx = null;
-        for (var rn = 0; rn < items.length; rn++) { var rm = items[rn]; if (rm.ms === cur.ms && (rm.unit || null) === (cur.unit || null) && rm.bright == null && cur.bright == null) { rEx = rm; break; } }
+        for (var rn = 0; rn < items.length; rn++) { var rm = items[rn]; if (rm.ms === cur.ms && (rm.unit || null) === (cur.unit || null) && (rm.slot || null) === (cur.slot || null) && rm.bright == null && cur.bright == null) { rEx = rm; break; } }
         if (rEx && !cur.zoom) {
           var rpG = msRestPos(rEx);
-          transient.push({ ms: rEx.ms, size: rEx.size, enter: null, bright: rEx.bright, boomPose: false, pose: (cur.pose != null ? cur.pose : rEx.pose), at: i, move: cur.move || null, anchorBR: rEx.anchorBR, exit: true, unit: rEx.unit || null, px: rpG[0], py: rpG[1] });
+          transient.push({ ms: rEx.ms, size: rEx.size, enter: null, bright: rEx.bright, boomPose: false, pose: (cur.pose != null ? cur.pose : rEx.pose), at: i, move: cur.move || null, anchorBR: rEx.anchorBR, exit: true, unit: rEx.unit || null, slot: rEx.slot || null, px: rpG[0], py: rpG[1] });
           removeOne(rEx);
         } else addMs(cur, i);
       }
@@ -1504,7 +1531,7 @@
           }
         });
       }
-      if (cur && cur.t === 'msclear') items = items.filter(function (m) { return m.ms !== cur.ms || (cur.unit && m.unit !== cur.unit); });
+      if (cur && cur.t === 'msclear') items = items.filter(function (m) { return m.ms !== cur.ms || (cur.unit && m.unit !== cur.unit) || (cur.slot && (m.slot || null) !== cur.slot); });
       if (cur && (cur.t === 'picclear' || cur.t === 'msallclear' || cur.t === 'allclear')) items = [];
       if (cur && cur.t === 'boom') {
         destroying = destroyTarget(cur);
@@ -1576,7 +1603,7 @@
         : e.t === 'picclear' ? '絵クリア'
         : e.t === 'msallclear' ? '絵クリア'
         : e.t === 'allclear' ? 'クリア'
-        : e.t === 'fx' ? (e.kind === 'speedlines' ? '効果線' : e.kind === 'speedlinesStop' ? '効果線止' : isBeamRifleFx(e) ? 'ビームライフル' : '画面効果')
+        : e.t === 'fx' ? (e.kind === 'speedlines' ? '効果線' : e.kind === 'speedlinesStop' ? '効果線止' : isBeamRifleFx(e) ? 'ビームライフル' : e.kind === 'cutin' ? 'カットイン' : e.kind === 'beamRay' ? '光線' : '画面効果')
         : e.t === 'wait' ? 'ウエイト'
         : e.t === 'enter' ? '登場：' + e.sp
         : e.t === 'dir' ? 'ト書き：' + e.tx
@@ -1638,6 +1665,22 @@
       return '';
     }
 
+    /* ---------- ポーズ絵の差し替え ----------
+       pose:'ready'（構え）は話データの msReady 表、pose:'crouch'（屈み）は
+       話データの msCrouch 表があればそれを、無ければ箱に登録済みの
+       ソードケイン屈み絵を使う。pose:'gun'（銃構え）は従来通り通常絵。
+       戻り値は解決済みURL（話データ側は読み込み時に解決済み、直書き分はここで解決） */
+    var MS_CROUCH_IMAGES = { swordcane: 'assets/images/common/swordcane_crouch.webp' };
+    function msPoseSrc(ms, pose) {
+      if (!EP || !ms || !pose) return null;
+      if (pose === 'ready' && EP.msReady && EP.msReady[ms]) return EP.msReady[ms];
+      if (pose === 'crouch') {
+        if (EP.msCrouch && EP.msCrouch[ms]) return EP.msCrouch[ms];
+        if (MS_CROUCH_IMAGES[ms]) return assetUrl(MS_CROUCH_IMAGES[ms]);
+      }
+      return null;
+    }
+
     /* ---------- preload (旧 assetsFrom の移植) ---------- */
     var preloadQueue = [], preloadSeen = {}, preloadActive = 0;
     var imgNatural = {};
@@ -1678,15 +1721,16 @@
         var bg = bgAt(k);
         if (bg !== 'none' && EP.bg[bg]) push(EP.bg[bg]);
         var e = entryAt(k);
-        if (e && e.t === 'ms') { push(EP.ms[e.ms]); if (e.pose === 'ready' && EP.msReady) push(EP.msReady[e.ms]); }
+        if (e && e.t === 'ms') { push(EP.ms[e.ms]); if (e.pose) push(msPoseSrc(e.ms, e.pose)); }
         if (e && e.t === 'scene') {
-          if (e.comp) push(EP.ms[e.comp.ms]);
+          if (e.comp) { push(EP.ms[e.comp.ms]); if (e.comp.pose) push(msPoseSrc(e.comp.ms, e.comp.pose)); }
           if (e.frame && EP.bg[e.frame]) push(EP.bg[e.frame]);
         }
         if (e && e.t === 'win') { var wa = castOf(e.sp); if (wa) push(wa.img); }
         if (e && e.t === 'figure') { push(figureSrc(e.who)); push(EP.figures.harry); }
         if (e && e.t === 'fx' && e.kind === 'msBoom' && e.ms) push(EP.ms[e.ms]);
         if (isBeamRifleFx(e) && EP.msReady) push(EP.msReady.swordcane); // ●ビームライフルは構え絵で撃つ
+        if (e && e.t === 'fx' && e.kind === 'cutin' && CUTIN_IMAGES[e.who]) push(CUTIN_IMAGES[e.who]);
         if (e && e.t === 'fx' && e.kind === 'lockon') {
           push('assets/images/common/ef_front.webp');
           push('assets/images/common/ef_square.webp');
@@ -2208,8 +2252,7 @@
     }
     function msSrcFor(item) {
       if (!item) return null;
-      if (item.pose === 'ready' && EP.msReady && EP.msReady[item.ms]) return EP.msReady[item.ms];
-      return EP.ms[item.ms];
+      return msPoseSrc(item.ms, item.pose) || EP.ms[item.ms];
     }
     /* 非話者のバストアップを滑らかに−1%小さくする（話者は仕様通りの大きさのまま） */
     function applyBustScale(box, sp, speaker) {
@@ -2975,8 +3018,8 @@
       lastBgScale = bgScale;
       // cockpit frame overlay（合成場面のみ：背景＋機体の上にコックピット枠を重ねる）
       var frameKey = inter ? null : sceneCompAt(idx).frame;
-      var frameSrc = frameKey && EP.bg[frameKey] ? EP.bg[frameKey] : null;
-      if (frameSrc) { if (bgFrameEl.getAttribute('src') !== frameSrc) bgFrameEl.src = frameSrc; bgFrameEl.style.display = ''; }
+      var frameSrc = frameKey && EP.bg[frameKey] ? assetUrl(EP.bg[frameKey]) : null;
+      if (frameSrc) { if (bgFrameEl.getAttribute('src') !== frameSrc) bgFrameEl.src = frameSrc; bgFrameEl.style.display = 'block'; }
       else bgFrameEl.style.display = 'none';
       // cast
       var cast = stageCast(idx);
@@ -3021,8 +3064,9 @@
       // 子ノードを走査して keptFb 以外だけを除去する（keptFb が無ければ全て除去）。
       Array.prototype.slice.call(layer3El.childNodes).forEach(function (n) { if (n !== keptFb) n.remove(); });
       caneStageEl = null;
-      stageEl.querySelectorAll('.beamFx, .saberFx, .lockonFx').forEach(function (n) { n.remove(); });
+      stageEl.querySelectorAll('.beamFx, .saberFx, .lockonFx, .cutinFx, .beamRayBack, .beamRayFront').forEach(function (n) { n.remove(); });
       beamLayer = null; if (beamTimer) { clearTimeout(beamTimer); beamTimer = null; }
+      stopBeamRay();
       if (!inter) {
         var msState = activeMs(idx);
         var compNow = sceneCompAt(idx);
@@ -3419,7 +3463,7 @@
       if (e.t === 'win') return e.close ? (e.close === 'fold' ? 400 : 400) : 850;
       if (e.t === 'fx') {
         if (e.kind === 'speedlinesStop') return 450; // ●効果線止: 線が消えたら長居しない
-        var fw = e.kind === 'fadeout' ? fadeMsOf(e) + 250 : e.kind === 'saberSlash' ? 700 : e.kind === 'lockon' ? 2000 : e.kind === 'msBoom' ? 1250 : isBeamRifleFx(e) ? 900 : 850;
+        var fw = e.kind === 'fadeout' ? fadeMsOf(e) + 250 : e.kind === 'saberSlash' ? 700 : e.kind === 'lockon' ? 2000 : e.kind === 'msBoom' ? 1250 : isBeamRifleFx(e) ? 900 : e.kind === 'beamRay' ? 240 + (e.ms || 1000) + 240 + 250 : 850;
         if (e.move && e.move.ms && e.move.ms + 250 > fw) fw = e.move.ms + 250; // ●演出の移動はその所要を見届ける
         return fw;
       }
@@ -3514,13 +3558,13 @@
       var bx = mx + 18, by = my + 15;
       var bar = document.createElement('div');
       bar.className = 'beamBar';
-      bar.style.width = len + 'px'; bar.style.height = '64px';
-      bar.style.left = bx + 'px'; bar.style.top = (by - 32) + 'px';
+      bar.style.width = len + 'px'; bar.style.height = '36px';
+      bar.style.left = bx + 'px'; bar.style.top = (by - 18) + 'px';
       layer.appendChild(bar);
       var core = document.createElement('div');
       core.className = 'beamCore';
-      core.style.width = len + 'px'; core.style.height = '20px';
-      core.style.left = bx + 'px'; core.style.top = (by - 10) + 'px';
+      core.style.width = len + 'px'; core.style.height = '10px';
+      core.style.left = bx + 'px'; core.style.top = (by - 5) + 'px';
       layer.appendChild(core);
       var muz = document.createElement('div');
       muz.className = 'beamMuzzle';
@@ -3544,13 +3588,357 @@
       fxAnimate(rip, [
         { transform: 'scale(0.12)', opacity: '0.8' },
         { transform: 'scale(1)', opacity: '0' }
-      ], { duration: 340, delay: 70, easing: 'ease-out', fill: 'forwards' });
+      ], { duration: 550, delay: 60, easing: 'ease-out', fill: 'forwards' });
       beamLayer = layer;
       beamTimer = setTimeout(function () {
         if (layer.parentNode) layer.parentNode.removeChild(layer);
         if (beamLayer === layer) beamLayer = null;
         beamTimer = null;
       }, 900);
+    }
+    /* ---------- lightning cut-in fx (●カットイン(名前)) ----------
+       実験室（bimusaberushi-yan-supesu）で確定した稲妻カットインの移植。
+       細い稲妻が左から走り、急速に太くなって上下の縁帯に分かれて開き、
+       その開きに合わせて目元画像が中央スリットから現れ、保持して閉じる。
+       既定値（作者承認済み）: 速度1.55倍・開き85%・保持0.5秒。
+       舞台領域に重ねる層として実装し、実験室のフレーム寸法には依存しない。 */
+    var CUTIN_IMAGES = { 'アベル': 'assets/images/common/ef_abel_eyes.webp' };
+    var cutinRaf = null;
+    function fireCutin(who) {
+      if (!settings.fxOn || reducedMotion()) return;
+      var src = CUTIN_IMAGES[who];
+      if (!src) return;
+      stageEl.querySelectorAll('.cutinFx').forEach(function (n) { n.remove(); });
+      if (cutinRaf !== null) { cancelAnimationFrame(cutinRaf); cutinRaf = null; }
+      var layer = document.createElement('div');
+      layer.className = 'cutinFx';
+      var dim = document.createElement('div'); dim.className = 'cutinDim';
+      var band = document.createElement('div'); band.className = 'cutinBand';
+      var clip = document.createElement('div'); clip.className = 'cutinClip';
+      var img = document.createElement('img');
+      img.src = assetUrl(src); img.alt = ''; img.draggable = false;
+      clip.appendChild(img); band.appendChild(clip);
+      var canvas = document.createElement('canvas'); canvas.className = 'cutinCanvas';
+      var flash = document.createElement('div'); flash.className = 'cutinFlash';
+      layer.appendChild(dim); layer.appendChild(band);
+      layer.appendChild(canvas); layer.appendChild(flash);
+      stageEl.appendChild(layer);
+      var ctx = canvas.getContext('2d');
+
+      var RUN = 300, OPEN = 380, HOLD = 500, CLOSE = 320, OUT = 200;
+      var SPEED = 1.55, OPEN_AMT = 0.85, ASPECT = 389 / 149, playDir = 1;
+      var sr = stageEl.getBoundingClientRect();
+      var W = Math.max(4, sr.width), H = Math.max(4, sr.height);
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var bandW = Math.min(W, H * 0.58 * ASPECT);
+      var bandH = bandW / ASPECT;
+      var bandL = (W - bandW) / 2;
+      band.style.left = bandL.toFixed(1) + 'px';
+      band.style.top = ((H - bandH) / 2).toFixed(1) + 'px';
+      band.style.width = bandW.toFixed(1) + 'px';
+      band.style.height = bandH.toFixed(1) + 'px';
+      var sparks = [];
+
+      function rnd(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+      function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+      function sstep(a, b, x) { var t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); }
+      function strokePoints(pts) {
+        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+        for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.stroke();
+      }
+      var FILAMENTS = [];
+      (function () {
+        for (var i = 0; i < 26; i++) {
+          var u = rnd(i * 3 + 1) * 2 - 1;
+          var off = (u < 0 ? -1 : 1) * Math.pow(Math.abs(u), 1.3);
+          var central = 1 - Math.abs(off);
+          var r, g;
+          if (central < 0.55) { var s = central / 0.55; r = 34 + 36 * s; g = 96 + 128 * s; }
+          else { var s2 = (central - 0.55) / 0.45; r = 70 + 178 * s2; g = 224 + 31 * s2; }
+          FILAMENTS.push({
+            off: off, central: central,
+            rgb: Math.round(r) + ',' + Math.round(g) + ',255',
+            a1: 0.12 + rnd(i * 5 + 2) * 0.26, k1: 0.009 + rnd(i * 7 + 3) * 0.013,
+            w1: 2.4 + rnd(i * 11 + 4) * 3.6, p1: rnd(i * 13 + 5) * Math.PI * 2,
+            a2: 0.035 + rnd(i * 17 + 6) * 0.09, k2: 0.028 + rnd(i * 19 + 7) * 0.034,
+            w2: 4.5 + rnd(i * 23 + 8) * 5.5, p2: rnd(i * 29 + 9) * Math.PI * 2,
+            weaveW: 0.55 + rnd(i * 31 + 10) * 1.35, weaveP: rnd(i * 37 + 11) * Math.PI * 2,
+            width: 0.75 + rnd(i * 41 + 12) * 1.45, bright: 0.4 + rnd(i * 43 + 13) * 0.6
+          });
+        }
+      })();
+      function drawBand(lo, hi, cy, T, alpha, animT, opts) {
+        if (alpha <= 0.004 || T <= 0.4 || hi - lo < 4) return;
+        var fade = opts.fade, seed = opts.seed || 0, mirror = opts.mirror || 1;
+        var flow = playDir, span = hi - lo;
+        var step = Math.max(6, span / 170);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        function env(x) {
+          if (fade === 'head') return 0.30 + 0.70 * sstep(0, 80, hi - x);
+          if (fade === 'tail') return 0.25 + 0.75 * sstep(0, 110, x - lo);
+          if (fade === 'edges') {
+            var out = x < bandL ? bandL - x : x > bandL + bandW ? x - (bandL + bandW) : 0;
+            return 1 - 0.45 * sstep(0, 130, out);
+          }
+          return 1;
+        }
+        function style(rgb, a) {
+          if (fade === 'none') return 'rgba(' + rgb + ',' + a.toFixed(3) + ')';
+          var g = ctx.createLinearGradient(lo, 0, hi, 0);
+          function stop(pos, mul) {
+            g.addColorStop(clamp01(pos), 'rgba(' + rgb + ',' + (a * mul).toFixed(3) + ')');
+          }
+          if (fade === 'edges') {
+            stop(0, 0.08); stop((bandL - lo) / span, 1);
+            stop((bandL + bandW - lo) / span, 1); stop(1, 0.08);
+          } else if (fade === 'head') { stop(0, 0.5); stop(0.75, 0.9); stop(1, 1); }
+          else { stop(0, 0.05); stop(0.35, 0.85); stop(1, 1); }
+          return g;
+        }
+        function points(yFn, plo, phi) {
+          var pts = [];
+          for (var x = plo; ; x += step) {
+            var xx = Math.min(x, phi);
+            pts.push([xx, yFn(xx)]);
+            if (xx >= phi) break;
+          }
+          return pts;
+        }
+        var glow = [
+          [4.2, '14,44,228', 0.042], [3.2, '18,72,248', 0.050],
+          [2.4, '22,110,255', 0.058], [1.8, '28,150,255', 0.066],
+          [1.35, '44,196,255', 0.075], [1.0, '76,228,255', 0.090],
+          [0.68, '168,244,255', 0.105], [0.40, '246,255,255', 0.125]
+        ];
+        var centreY = function (x) {
+          return cy + mirror * T * env(x) * (
+            0.055 * Math.sin(0.0085 * x - flow * 3.1 * animT + seed * 2.39) +
+            0.030 * Math.sin(0.023 * x - flow * 5.7 * animT + seed * 4.17));
+        };
+        for (var gi = 0; gi < glow.length; gi++) {
+          var glo = lo, ghi = hi;
+          var inset = glow[gi][0] * T * 0.30;
+          if (fade === 'head') ghi = Math.max(lo + 4, hi - inset);
+          else if (fade === 'tail') glo = Math.min(hi - 4, lo + inset * 1.2);
+          ctx.lineWidth = Math.max(1, glow[gi][0] * T);
+          ctx.strokeStyle = style(glow[gi][1], glow[gi][2] * alpha);
+          strokePoints(points(centreY, glo, ghi));
+        }
+        var widthScale = 0.55 + Math.min(1.15, T / 34);
+        for (var i = 0; i < FILAMENTS.length; i++) {
+          var fil = FILAMENTS[i];
+          var offNow = fil.off *
+            (0.25 + 0.75 * Math.cos(animT * fil.weaveW + fil.weaveP + seed * 1.71));
+          var yFn = (function (f, o) {
+            return function (x) {
+              return cy + mirror * env(x) * T * (
+                0.5 * o +
+                f.a1 * Math.sin(f.k1 * x - flow * f.w1 * animT + f.p1 + seed * 2.39) +
+                f.a2 * Math.sin(f.k2 * x - flow * f.w2 * animT + f.p2 + seed * 4.17));
+            };
+          })(fil, offNow);
+          var pts = points(yFn, lo, hi);
+          var baseA = alpha * fil.bright;
+          var w = fil.width * widthScale;
+          ctx.lineWidth = w * 3.4;
+          ctx.strokeStyle = style('30,140,255', baseA * 0.07);
+          strokePoints(pts);
+          ctx.lineWidth = w * 1.55;
+          ctx.strokeStyle = style(fil.rgb, baseA * 0.22);
+          strokePoints(pts);
+          if (fil.central > 0.38) {
+            ctx.lineWidth = Math.max(0.6, w * 0.62);
+            ctx.strokeStyle = style('248,255,255', baseA * 0.55 * fil.central);
+            strokePoints(pts);
+          }
+        }
+        ctx.restore();
+      }
+      function drawWisps(cy, T, alpha, animT, side, seed, limitX) {
+        if (alpha <= 0.004) return;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        for (var i = 0; i < 9; i++) {
+          var beat = 0.5 + 0.5 * Math.sin(
+            animT * (1.6 + rnd(i * 7 + seed) * 1.8) + rnd(i * 13 + seed) * Math.PI * 2);
+          var a = alpha * Math.pow(beat, 2.2) * 0.55;
+          if (a < 0.02) continue;
+          var ax = bandL + rnd(i * 53 + seed * 7) * bandW;
+          if (limitX !== undefined && ax > limitX) continue;
+          var len = (95 + rnd(i * 59 + seed) * 170) * (0.5 + 0.5 * beat);
+          var lift = T * (1.5 + rnd(i * 61 + seed) * 2.2) * (0.45 + 0.55 * beat);
+          var pts = [];
+          for (var sI = 0; sI <= 16; sI++) {
+            var s = sI / 16;
+            pts.push([
+              ax + playDir * len * s,
+              cy + side * (T * 0.30 + lift * s * s) +
+                Math.sin(s * 5.2 - animT * 6.5 + i * 2.1 + seed) * 5 * s
+            ]);
+          }
+          ctx.lineWidth = 4.8;
+          ctx.strokeStyle = 'rgba(60,190,255,' + (a * 0.16).toFixed(3) + ')';
+          strokePoints(pts);
+          ctx.lineWidth = 1.75;
+          ctx.strokeStyle = 'rgba(210,248,255,' + (a * 0.6).toFixed(3) + ')';
+          strokePoints(pts);
+        }
+        ctx.restore();
+      }
+      function spawnSparks(count, xFn, yFn) {
+        for (var i = 0; i < count && sparks.length < 160; i++) {
+          var a = Math.random() * Math.PI * 2;
+          var sp = 26 + Math.random() * 120;
+          sparks.push({
+            x: xFn(), y: yFn(),
+            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.7,
+            life: 0, max: 0.3 + Math.random() * 0.45,
+            size: 0.7 + Math.random() * 1.2
+          });
+        }
+      }
+      function updateSparks(dt) {
+        ctx.lineCap = 'round';
+        for (var i = sparks.length - 1; i >= 0; i--) {
+          var s = sparks[i];
+          s.life += dt;
+          if (s.life >= s.max) { sparks.splice(i, 1); continue; }
+          s.x += s.vx * dt; s.y += s.vy * dt;
+          s.vy += 36 * dt; s.vx *= (1 - 1.6 * dt);
+          var a = 1 - s.life / s.max;
+          ctx.strokeStyle = 'rgba(190,240,255,' + (a * 0.85).toFixed(3) + ')';
+          ctx.lineWidth = s.size;
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s.x - s.vx * 0.035, s.y - s.vy * 0.035);
+          ctx.stroke();
+        }
+      }
+      function easeOutCubic(p) { return 1 - Math.pow(1 - p, 3); }
+      function easeInCubic(p) { return p * p * p; }
+      function easeOutBack(p) {
+        var s = 1.35, q = p - 1;
+        return 1 + (s + 1) * q * q * q + s * q * q;
+      }
+      function render(t, dt) {
+        var b1 = RUN, b2 = b1 + OPEN, b3 = b2 + HOLD, b4 = b3 + CLOSE, b5 = b4 + OUT;
+        var cy = H / 2, phase, p;
+        if (t < b1) { phase = 'run'; p = t / RUN; }
+        else if (t < b2) { phase = 'open'; p = (t - b1) / OPEN; }
+        else if (t < b3) { phase = 'hold'; p = (t - b2) / HOLD; }
+        else if (t < b4) { phase = 'close'; p = (t - b3) / CLOSE; }
+        else { phase = 'out'; p = Math.min(1, (t - b4) / OUT); }
+        var f = 0;
+        if (phase === 'open') f = clamp01(OPEN_AMT * easeOutBack(p));
+        else if (phase === 'hold') f = OPEN_AMT;
+        else if (phase === 'close') f = OPEN_AMT * (1 - easeInCubic(p));
+        var half = f * bandH / 2;
+        if (f > 0.002) {
+          band.style.visibility = 'visible';
+          var inset = ((1 - f) / 2 * 100).toFixed(2);
+          clip.style.clipPath = 'inset(' + inset + '% 0 ' + inset + '% 0)';
+        } else {
+          band.style.visibility = 'hidden';
+        }
+        var scale = 1.12, tx = -playDir * 26;
+        if (phase === 'open') {
+          var e = easeOutCubic(p);
+          scale = 1.12 - 0.12 * e; tx = -playDir * 26 * (1 - e);
+        } else if (phase === 'hold') { scale = 1 + 0.035 * p; tx = 0; }
+        else if (phase === 'close') { scale = 1.035 + 0.05 * p; tx = playDir * 10 * p; }
+        img.style.transform =
+          'translateX(' + tx.toFixed(1) + 'px) scale(' + scale.toFixed(4) + ')';
+        var dimA = 0.5;
+        if (phase === 'run') dimA = 0.5 * Math.min(1, p * 2.2);
+        else if (phase === 'close') dimA = 0.5 * (1 - p * 0.7);
+        else if (phase === 'out') dimA = 0.15 * (1 - p);
+        dim.style.opacity = dimA.toFixed(3);
+        var flashA = 0;
+        if (phase === 'open' && p < 0.28) flashA = 0.32 * (1 - p / 0.28);
+        else if (phase === 'close' && p < 0.3) flashA = 0.16 * (1 - p / 0.3);
+        flash.style.opacity = flashA.toFixed(3);
+        ctx.clearRect(0, 0, W, H);
+        var animT = t / 1000;
+        var centerT = Math.min(78, Math.max(26, bandH * 0.30));
+        var edgeT = Math.min(29, Math.max(10, bandH * 0.11));
+        if (phase === 'run') {
+          var headX = W * Math.pow(p, 0.8);
+          var runT = 3 + (centerT - 3) * Math.pow(p, 0.45);
+          drawBand(0, headX, cy, runT, 0.55 + 0.45 * p, animT,
+            { fade: 'head', seed: 0 });
+          drawWisps(cy, runT, 0.55 * p, animT, -1, 3, headX);
+          drawWisps(cy, runT, 0.55 * p, animT, 1, 4, headX);
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          var headR = 24 + 40 * p;
+          var rg = ctx.createRadialGradient(headX, cy, 0, headX, cy, headR);
+          rg.addColorStop(0, 'rgba(240,253,255,.95)');
+          rg.addColorStop(0.3, 'rgba(140,228,255,.45)');
+          rg.addColorStop(0.65, 'rgba(40,130,255,.16)');
+          rg.addColorStop(1, 'rgba(40,130,255,0)');
+          ctx.fillStyle = rg;
+          ctx.beginPath(); ctx.arc(headX, cy, headR, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          spawnSparks(Math.round(dt * (50 + 130 * p)),
+            function () { return headX; }, function () { return cy; });
+        } else if (phase === 'open' || phase === 'hold' || phase === 'close') {
+          var flicker = 0.94 + 0.06 * Math.sin(animT * 17.3) * Math.sin(animT * 7.1 + 1.3);
+          var centreA = phase === 'open' ? Math.pow(1 - p, 1.35)
+            : phase === 'close' ? Math.pow(p, 1.2) * 0.9 : 0;
+          var centreT = centerT * (phase === 'open' ? 1 - 0.32 * p
+            : phase === 'close' ? 0.68 + 0.32 * p : 1);
+          if (centreA > 0.02) {
+            drawBand(0, W, cy, centreT, centreA * flicker, animT,
+              { fade: 'edges', seed: 0 });
+          }
+          var edgeA = (phase === 'open' ? clamp01(p * 1.7)
+            : phase === 'close' ? 1 - 0.3 * p : 1) * flicker;
+          var eT = edgeT * (phase === 'open' ? 0.55 + 0.45 * p
+            : phase === 'close' ? 1 - 0.22 * p : 1);
+          drawBand(0, W, cy - half, eT, edgeA, animT,
+            { fade: 'edges', seed: 1, mirror: 1 });
+          drawBand(0, W, cy + half, eT, edgeA, animT,
+            { fade: 'edges', seed: 2, mirror: -1 });
+          drawWisps(cy - half, eT, edgeA * 0.85, animT, -1, 5);
+          drawWisps(cy + half, eT, edgeA * 0.85, animT, 1, 6);
+          if (half > 2) {
+            spawnSparks(Math.round(dt * (phase === 'hold' ? 34 : 105)),
+              function () { return bandL + Math.random() * bandW; },
+              function () { return cy + (Math.random() < 0.5 ? -half : half); });
+          }
+        } else {
+          var q = easeInCubic(p);
+          drawBand(W * q, W, cy, centerT * 0.42 * (1 - p) + 2.5, 1 - p,
+            animT, { fade: 'tail', seed: 0 });
+        }
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        updateSparks(dt);
+        ctx.restore();
+        return b5;
+      }
+      var tEff = 0, lastTs = null;
+      function frame(ts) {
+        if (!layer.isConnected) { cutinRaf = null; return; }
+        if (lastTs === null) lastTs = ts;
+        var dtMs = Math.min(50, ts - lastTs);
+        lastTs = ts;
+        tEff += dtMs * SPEED;
+        var total = render(tEff, dtMs * SPEED / 1000);
+        if (tEff >= total) {
+          cutinRaf = null;
+          if (layer.parentNode) layer.parentNode.removeChild(layer);
+          return;
+        }
+        cutinRaf = requestAnimationFrame(frame);
+      }
+      cutinRaf = requestAnimationFrame(frame);
     }
     /* ---------- beam saber slash fx ----------
        ●ビームサーベル(袈裟斬り)：実験スペースで確定した機構（案E、2026-12-05）の組み込み。
@@ -4027,6 +4415,448 @@
       later(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, 3000);
     }
 
+    /* ---------- beam ray fx (●光線140小20青10) ----------
+       実験室（bimusaberushi-yan-supesu）で確定した貫通ビームの移植。
+       コード・数値は実験室の光線実験そのまま（横断240ms・抜け240ms・
+       閃光先行90ms・うねり上限9・閃光は太さ連動で255が最大）。
+       angle＝開始角度（時計回り360度、0=真上）、thick＝太さ8〜255、
+       color＝青赤緑黄紫桃、ms＝表示時間。音は size small＝ビームライフル、
+       large＝ビームキャノン（発火側で既存SEを鳴らす）。
+       遮蔽物＝表示中の絵（機体限定ではない。layer3の#msRow・全身図
+       #figureBox・右下揃え／一過性の絵を含む）があれば貫通: 前半分は絵の
+       手前、通過点（真ん中より舞台幅の4%左）から先は絵の背後に描き、
+       層の切れ目は同色の●で隠し、通過点で閃光＋火花（閃光は絵の手前）。
+       絵がなければ射出位置で閃光が先に弾け、
+       ビームは途切れずに出る（尾は射出位置に固定、常時グロー）。
+       消え方は移動（尾が追って抜ける）。 */
+    var BEAMRAY_COLORS = {
+      '青': { glow: '24,96,255',  mid: '56,180,255',  light: '150,230,255', core: '245,253,255' },
+      '赤': { glow: '255,32,24',  mid: '255,84,40',   light: '255,160,110', core: '255,246,240' },
+      '緑': { glow: '16,200,96',  mid: '64,235,140',  light: '170,255,205', core: '245,255,248' },
+      '黄': { glow: '255,170,0',  mid: '255,205,48',  light: '255,236,150', core: '255,252,235' },
+      '紫': { glow: '140,52,255', mid: '190,110,255', light: '228,190,255', core: '252,246,255' },
+      '桃': { glow: '255,48,150', mid: '255,110,190', light: '255,190,225', core: '255,246,251' }
+    };
+    var beamRayRaf = null, beamRayLayers = null;
+    function stopBeamRay() {
+      if (beamRayRaf !== null) { cancelAnimationFrame(beamRayRaf); beamRayRaf = null; }
+      if (beamRayLayers) {
+        beamRayLayers.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+        beamRayLayers = null;
+      }
+    }
+    function fireBeamRay(e) {
+      if (!settings.fxOn || reducedMotion()) return;
+      stopBeamRay();
+      var angle = (typeof e.angle === 'number' && isFinite(e.angle)) ? e.angle : 270;
+      var thick = Math.min(255, Math.max(8, (typeof e.thick === 'number' && isFinite(e.thick)) ? e.thick : 20));
+      var col = BEAMRAY_COLORS[e.color] || BEAMRAY_COLORS['青'];
+      var hold = (typeof e.ms === 'number' && e.ms > 0) ? e.ms : 1000;
+      var msRow = layer3El.querySelector('#msRow');
+      /* 遮蔽物＝表示中の絵全般（#msRow の機体・全身図 #figureBox・
+         右下揃え／一過性の絵）。全身図の占有幅だけの透明ゴーストは除く。
+         四散中の絵（#msRow 内の .shatterBox、img無し）も遮蔽物に数える */
+      var obstacle = !!((msRow && msRow.childNodes.length > 0) ||
+        layer3El.querySelector('img:not(.ghost)'));
+      var W = stageEl.clientWidth || 450, H = stageEl.clientHeight || 600;
+      if (W < 4 || H < 4) return;
+      var backCanvas = document.createElement('canvas');
+      backCanvas.className = 'beamRayBack';
+      backCanvas.setAttribute('aria-hidden', 'true');
+      var frontCanvas = document.createElement('canvas');
+      frontCanvas.className = 'beamRayFront';
+      frontCanvas.setAttribute('aria-hidden', 'true');
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      [backCanvas, frontCanvas].forEach(function (c) {
+        c.width = Math.round(W * dpr);
+        c.height = Math.round(H * dpr);
+        /* CSS寸法は舞台いっぱいに固定（属性寸法の dpr 倍がそのまま
+           CSS寸法になると実機で描画が拡大・ずれる。CSS側でも指定済み） */
+        c.style.width = '100%';
+        c.style.height = '100%';
+        c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+      var bctx = backCanvas.getContext('2d');
+      var fctx = frontCanvas.getContext('2d');
+      stageEl.appendChild(backCanvas);
+      stageEl.appendChild(frontCanvas);
+      beamRayLayers = [backCanvas, frontCanvas];
+
+      var TRAVEL = 240, OUT = 240, FLASH_LEAD = 90;
+      var MARGIN = 80, TAPER_END = 0.20;
+      var sparks = [], flashAt = -1e9, flashFired = false, prevHeadU = null;
+      var tEff = 0, lastTs = null;
+
+      function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+      function sstep(a, b, x) {
+        var t = clamp01((x - a) / (b - a));
+        return t * t * (3 - 2 * t);
+      }
+      /* u measures position along the beam: 0 at the pass
+         point, negative on the entry side. The pass point
+         sits 4% of the stage width left of centre (dead
+         centre tends to graze the enemy; the lab and the
+         device also render pictures at different sizes).
+         The layer switch, seam dot and flash all sit at
+         u = 0, so they follow the pass point. angle is the
+         entry direction, clockwise from the top. */
+      function geom() {
+        var theta = angle / 360 * Math.PI * 2;
+        var ex = Math.sin(theta), ey = -Math.cos(theta); /* pass point -> entry */
+        var dx = -ex, dy = -ey;                          /* travel direction */
+        var cx = W / 2 - W * 0.04, cy = H / 2;
+        /* distance from the pass point to the stage edge,
+           against travel (entry side) and along it (exit) */
+        function edgeDist(vx, vy) {
+          var d = Infinity;
+          if (vx > 1e-6) d = Math.min(d, (W - cx) / vx);
+          else if (vx < -1e-6) d = Math.min(d, cx / -vx);
+          if (vy > 1e-6) d = Math.min(d, (H - cy) / vy);
+          else if (vy < -1e-6) d = Math.min(d, cy / -vy);
+          return d;
+        }
+        var entryDist = edgeDist(ex, ey), exitDist = edgeDist(dx, dy);
+        return {
+          cx: cx, cy: cy, dx: dx, dy: dy, nx: -dy, ny: dx,
+          entryDist: entryDist,
+          entryU: -(entryDist + MARGIN), exitU: exitDist + MARGIN
+        };
+      }
+      function widthAt(g, u) {
+        var frac = (u - g.entryU) / (g.exitU - g.entryU);
+        return thick * Math.pow(TAPER_END, frac);
+      }
+      function drawSegment(ctx, g, u0, u1, alpha, animT, opts) {
+        if (u1 - u0 < 2 || alpha <= 0.004) return;
+        var pulse = 1 + 0.045 * Math.sin(animT * 34);
+        function halfW(u) {
+          var w = widthAt(g, u) * pulse / 2;
+          if (opts.headTaper) w *= 0.12 + 0.88 * sstep(0, 64, u1 - u);
+          if (opts.tailTaper) w *= 0.18 + 0.82 * sstep(0, 56, u - u0);
+          return w;
+        }
+        function pt(u, off) {
+          return [g.cx + g.dx * u + g.nx * off,
+                  g.cy + g.dy * u + g.ny * off];
+        }
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        var layers = [
+          [2.7, col.glow, 0.10],
+          [1.8, col.glow, 0.16],
+          [1.18, col.mid, 0.30],
+          [0.74, col.light, 0.55],
+          [0.38, col.core, 0.95]
+        ];
+        var N = 56, i, u, p;
+        for (var li = 0; li < layers.length; li++) {
+          var mul = layers[li][0];
+          ctx.beginPath();
+          for (i = 0; i <= N; i++) {
+            u = u0 + (u1 - u0) * i / N;
+            p = pt(u, halfW(u) * mul);
+            if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+          }
+          for (i = N; i >= 0; i--) {
+            u = u0 + (u1 - u0) * i / N;
+            p = pt(u, -halfW(u) * mul);
+            ctx.lineTo(p[0], p[1]);
+          }
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(' + layers[li][1] + ',' +
+            (layers[li][2] * alpha).toFixed(3) + ')';
+          ctx.fill();
+        }
+        /* filaments: thin strands weaving inside the beam.
+           The weave amplitude is capped (9px effective width,
+           ~2.7px peak excursion), not scaled with the width,
+           so even a 255-thick beam's axis reads straight. */
+        if (thick >= 12) {
+          for (var fi = 0; fi < 9; fi++) {
+            var seed = fi * 2.399;
+            var offFrac = Math.sin(seed * 3.7) * 0.62;
+            var bright = fi % 3 === 0;
+            ctx.beginPath();
+            for (i = 0; i <= N; i++) {
+              u = u0 + (u1 - u0) * i / N;
+              var w = halfW(u);
+              var wob = Math.min(w, 9);
+              var off = offFrac * w +
+                Math.sin(u * 0.045 - animT * 26 + seed * 5.1) * wob * 0.22 +
+                Math.sin(u * 0.13 - animT * 41 + seed * 9.3) * wob * 0.08;
+              p = pt(u, off);
+              if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+            }
+            ctx.lineWidth = bright ? 1.7 : 1.1;
+            ctx.strokeStyle = 'rgba(' + (bright ? col.core : col.light) + ',' +
+              ((bright ? 0.5 : 0.3) * alpha).toFixed(3) + ')';
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+      /* Seam disc (●): same-colour circle at the pass point,
+         sized to the beam's width at the piercing point,
+         covering the cut where the layers switch. */
+      function drawSeamDot(g, headU, tailU, alpha, animT, opts) {
+        if (headU < 0 || tailU > 0 || alpha <= 0.004) return;
+        var pulse = 1 + 0.045 * Math.sin(animT * 34);
+        var r = widthAt(g, 0) * pulse / 2;
+        if (opts.headTaper) r *= 0.12 + 0.88 * sstep(0, 64, headU);
+        if (opts.tailTaper) r *= 0.18 + 0.82 * sstep(0, 56, -tailU);
+        r = Math.max(r, 2);
+        fctx.save();
+        fctx.globalCompositeOperation = 'lighter';
+        var halo = [
+          [2.7, col.glow, 0.10],
+          [1.8, col.glow, 0.16],
+          [1.18, col.mid, 0.30]
+        ];
+        for (var i = 0; i < halo.length; i++) {
+          fctx.beginPath();
+          fctx.arc(g.cx, g.cy, r * halo[i][0], 0, Math.PI * 2);
+          fctx.fillStyle = 'rgba(' + halo[i][1] + ',' +
+            (halo[i][2] * alpha).toFixed(3) + ')';
+          fctx.fill();
+        }
+        var rg = fctx.createRadialGradient(g.cx, g.cy, 0, g.cx, g.cy, r * 1.04);
+        rg.addColorStop(0, 'rgba(' + col.core + ',' + (0.98 * alpha).toFixed(3) + ')');
+        rg.addColorStop(0.38, 'rgba(' + col.light + ',' + (0.92 * alpha).toFixed(3) + ')');
+        rg.addColorStop(0.74, 'rgba(' + col.mid + ',' + (0.88 * alpha).toFixed(3) + ')');
+        rg.addColorStop(1, 'rgba(' + col.glow + ',' + (0.72 * alpha).toFixed(3) + ')');
+        fctx.beginPath();
+        fctx.arc(g.cx, g.cy, r * 1.04, 0, Math.PI * 2);
+        fctx.fillStyle = rg;
+        fctx.fill();
+        fctx.restore();
+      }
+      function drawHeadGlow(g, headU, alpha) {
+        var x = g.cx + g.dx * headU, y = g.cy + g.dy * headU;
+        var r = Math.max(26, widthAt(g, headU) * 1.5);
+        fctx.save();
+        fctx.globalCompositeOperation = 'lighter';
+        var rg = fctx.createRadialGradient(x, y, 0, x, y, r);
+        rg.addColorStop(0, 'rgba(' + col.core + ',' + (0.95 * alpha).toFixed(3) + ')');
+        rg.addColorStop(0.32, 'rgba(' + col.light + ',' + (0.5 * alpha).toFixed(3) + ')');
+        rg.addColorStop(0.68, 'rgba(' + col.glow + ',' + (0.18 * alpha).toFixed(3) + ')');
+        rg.addColorStop(1, 'rgba(' + col.glow + ',0)');
+        fctx.fillStyle = rg;
+        fctx.beginPath();
+        fctx.arc(x, y, r, 0, Math.PI * 2);
+        fctx.fill();
+        fctx.restore();
+      }
+      /* flash size is linked to thickness: full size at 255 */
+      function flashScale() { return thick / 255; }
+      function drawFlash(g, ageMs, fx, fy) {
+        if (ageMs < 0 || ageMs > 560) return;
+        var p = ageMs / 560;
+        var a = Math.pow(1 - p, 1.35);
+        var ease = 1 - Math.pow(1 - p, 2);
+        var fs = flashScale();
+        var r = (46 + 240 * ease) * fs;
+        fctx.save();
+        fctx.globalCompositeOperation = 'lighter';
+        fctx.lineCap = 'round';
+        var halo = fctx.createRadialGradient(fx, fy, 0, fx, fy, r * 1.7);
+        halo.addColorStop(0, 'rgba(' + col.light + ',' + (0.30 * a).toFixed(3) + ')');
+        halo.addColorStop(0.55, 'rgba(' + col.glow + ',' + (0.14 * a).toFixed(3) + ')');
+        halo.addColorStop(1, 'rgba(' + col.glow + ',0)');
+        fctx.fillStyle = halo;
+        fctx.beginPath();
+        fctx.arc(fx, fy, r * 1.7, 0, Math.PI * 2);
+        fctx.fill();
+        var rg = fctx.createRadialGradient(fx, fy, 0, fx, fy, r);
+        rg.addColorStop(0, 'rgba(255,255,255,' + (1.0 * a).toFixed(3) + ')');
+        rg.addColorStop(0.22, 'rgba(' + col.light + ',' + (0.80 * a).toFixed(3) + ')');
+        rg.addColorStop(0.58, 'rgba(' + col.glow + ',' + (0.36 * a).toFixed(3) + ')');
+        rg.addColorStop(1, 'rgba(' + col.glow + ',0)');
+        fctx.fillStyle = rg;
+        fctx.beginPath();
+        fctx.arc(fx, fy, r, 0, Math.PI * 2);
+        fctx.fill();
+        fctx.beginPath();
+        fctx.arc(fx, fy, r * 0.30 * (1 - p * 0.45), 0, Math.PI * 2);
+        fctx.fillStyle = 'rgba(255,255,255,' + (0.95 * a).toFixed(3) + ')';
+        fctx.fill();
+        var base = Math.atan2(g.dy, g.dx) + p * 0.45;
+        var lens = [2.2, 0.95, 0.75, 1.3, 0.75, 0.95,
+                    1.8, 0.95, 0.75, 1.3, 0.75, 0.95];
+        for (var i = 0; i < 12; i++) {
+          var ang = base + i * Math.PI / 6;
+          var len = r * lens[i];
+          var ex = fx + Math.cos(ang) * len;
+          var ey = fy + Math.sin(ang) * len;
+          var grad = fctx.createLinearGradient(fx, fy, ex, ey);
+          grad.addColorStop(0, 'rgba(255,255,255,' + (0.95 * a).toFixed(3) + ')');
+          grad.addColorStop(0.45, 'rgba(' + col.light + ',' + (0.55 * a).toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(' + col.glow + ',0)');
+          fctx.strokeStyle = grad;
+          fctx.lineWidth = Math.max(0.6,
+            (i % 3 === 0 ? 7 : 3.5) * fs * (1 - p * 0.55));
+          fctx.beginPath();
+          fctx.moveTo(fx, fy);
+          fctx.lineTo(ex, ey);
+          fctx.stroke();
+        }
+        var rings = [[1.12, 0], [0.72, 0.16]];
+        for (var ri = 0; ri < rings.length; ri++) {
+          var rp = clamp01((p - rings[ri][1]) / (1 - rings[ri][1]));
+          if (rp <= 0) continue;
+          var rr = r * rings[ri][0] * (0.35 + 0.85 * rp);
+          fctx.beginPath();
+          fctx.arc(fx, fy, rr, 0, Math.PI * 2);
+          fctx.strokeStyle = 'rgba(' + col.light + ',' +
+            ((1 - rp) * 0.55 * a).toFixed(3) + ')';
+          fctx.lineWidth = Math.max(0.6, (5 * (1 - rp) + 1) * fs);
+          fctx.stroke();
+        }
+        for (var ai = 0; ai < 7; ai++) {
+          var aang = Math.random() * Math.PI * 2;
+          var alen = r * (0.9 + Math.random() * 0.7);
+          var ax = Math.cos(aang), ay = Math.sin(aang);
+          fctx.beginPath();
+          fctx.moveTo(fx, fy);
+          for (var si = 1; si <= 5; si++) {
+            var d = alen * si / 5;
+            var jit = (si === 5) ? 0 : (Math.random() - 0.5) * r * 0.22;
+            fctx.lineTo(fx + ax * d - ay * jit,
+                        fy + ay * d + ax * jit);
+          }
+          fctx.strokeStyle = 'rgba(' +
+            (ai % 2 ? col.light : '255,255,255') + ',' +
+            (0.75 * a).toFixed(3) + ')';
+          fctx.lineWidth = Math.max(0.5, (ai % 2 ? 1.6 : 2.4) * fs);
+          fctx.stroke();
+        }
+        fctx.restore();
+      }
+      function spawnSparks(g, sx, sy) {
+        var fs = flashScale();
+        var count = Math.max(6, Math.round(64 * fs));
+        for (var i = 0; i < count; i++) {
+          var ang = Math.random() * Math.PI * 2;
+          var sp = (80 + Math.random() * 430) * fs;
+          sparks.push({
+            x: sx, y: sy,
+            vx: Math.cos(ang) * sp + g.dx * 130 * fs,
+            vy: Math.sin(ang) * sp * 0.8 + g.dy * 130 * fs,
+            grav: 130 * fs,
+            life: 0, max: 0.35 + Math.random() * 0.6,
+            size: Math.max(0.5, (0.8 + Math.random() * 1.9) * fs),
+            white: i % 3 === 0
+          });
+        }
+      }
+      function updateSparks(dt) {
+        if (!sparks.length) return;
+        fctx.save();
+        fctx.globalCompositeOperation = 'lighter';
+        fctx.lineCap = 'round';
+        for (var i = sparks.length - 1; i >= 0; i--) {
+          var s = sparks[i];
+          s.life += dt;
+          if (s.life >= s.max) { sparks.splice(i, 1); continue; }
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.vx *= (1 - 2.2 * dt);
+          s.vy = s.vy * (1 - 2.2 * dt) + s.grav * dt;
+          var a = 1 - s.life / s.max;
+          fctx.strokeStyle = 'rgba(' +
+            (s.white ? '255,255,255' : col.light) + ',' +
+            (a * 0.9).toFixed(3) + ')';
+          fctx.lineWidth = s.size;
+          fctx.beginPath();
+          fctx.moveTo(s.x, s.y);
+          fctx.lineTo(s.x - s.vx * 0.03, s.y - s.vy * 0.03);
+          fctx.stroke();
+        }
+        fctx.restore();
+      }
+      function render(t, dt) {
+        var g = geom();
+        /* emission point: just inside the entry edge */
+        var emitU = -g.entryDist + 6;
+        var startU = obstacle ? g.entryU : emitU;
+        var lead = obstacle ? 0 : FLASH_LEAD;
+        var b1 = lead + TRAVEL, b2 = b1 + hold, b3 = b2 + OUT;
+        var phase, headU, tailU;
+        if (t < b1) {
+          phase = 'travel';
+          var p = clamp01((t - lead) / TRAVEL);
+          headU = startU + (g.exitU - startU) * p;
+          tailU = startU;
+        } else if (t < b2) {
+          phase = 'hold';
+          headU = g.exitU;
+          tailU = startU;
+        } else {
+          phase = 'out';
+          var q = Math.min(1, (t - b2) / OUT);
+          headU = g.exitU;
+          tailU = startU + (g.exitU - startU) * q;
+        }
+        /* flash point: pass point (piercing) or emission point */
+        var flashU = obstacle ? 0 : emitU;
+        var fx = g.cx + g.dx * flashU, fy = g.cy + g.dy * flashU;
+        if (obstacle) {
+          if (prevHeadU !== null && prevHeadU < 0 && headU >= 0) {
+            flashAt = t;
+            flashFired = true;
+            spawnSparks(g, fx, fy);
+          }
+        } else if (!flashFired) {
+          /* no obstacle: flash first, at the emission
+             point, before the beam emerges */
+          flashAt = t;
+          flashFired = true;
+          spawnSparks(g, fx, fy);
+        }
+        prevHeadU = headU;
+        var animT = t / 1000;
+        var flicker = 0.94 + 0.06 * Math.sin(animT * 47) * Math.sin(animT * 13.7 + 1.3);
+        var opts = {
+          headTaper: phase === 'travel',
+          tailTaper: phase === 'out'
+        };
+        bctx.clearRect(0, 0, W, H);
+        fctx.clearRect(0, 0, W, H);
+        if (obstacle) {
+          /* rear half first (behind the picture), then front */
+          drawSegment(bctx, g, Math.max(tailU, 0), headU, flicker, animT, opts);
+          drawSegment(fctx, g, tailU, Math.min(headU, 0), flicker, animT, opts);
+          drawSeamDot(g, headU, tailU, flicker, animT, opts);
+        } else {
+          /* one unbroken beam out of the emission point */
+          drawSegment(fctx, g, tailU, headU, flicker, animT, opts);
+        }
+        if (phase === 'travel' && t >= lead) drawHeadGlow(g, headU, 1);
+        /* no obstacle: a steady glow at the emission point
+           anchors the stream while it pours out */
+        if (!obstacle && phase !== 'out') drawHeadGlow(g, emitU, 0.9);
+        drawFlash(g, t - flashAt, fx, fy);
+        updateSparks(dt);
+        return b3;
+      }
+      function frame(ts) {
+        if (!frontCanvas.isConnected) { beamRayRaf = null; return; }
+        if (lastTs === null) lastTs = ts;
+        var dtMs = Math.min(50, ts - lastTs);
+        lastTs = ts;
+        tEff += dtMs;
+        var total = render(tEff, dtMs / 1000);
+        if (tEff >= total) { stopBeamRay(); return; }
+        beamRayRaf = requestAnimationFrame(frame);
+      }
+      beamRayRaf = requestAnimationFrame(frame);
+      /* 保険：何があっても層を残さない */
+      later(function () {
+        if (beamRayLayers && beamRayLayers[0] === backCanvas) stopBeamRay();
+      }, FLASH_LEAD + TRAVEL + hold + OUT + 1500);
+    }
+
     /* ---------- arrival effects (旧 到達時エフェクトの移植) ---------- */
     function fireArrivalEffects() {
       var e = entryAt(idx);
@@ -4043,7 +4873,9 @@
       }
       if (isBeamRifleFx(e)) { playSe('beam', e.count || 1); fireBeamVisual(true); }
       if (e.t === 'fx' && e.kind === 'saberSlash') { playSe('saber'); fireSaberSlash(); }
+      if (e.t === 'fx' && e.kind === 'cutin') fireCutin(e.who);
       if (e.t === 'fx' && e.kind === 'lockon') { playSe('lockon'); fireLockon(); }
+      if (e.t === 'fx' && e.kind === 'beamRay') { playSe(e.size === 'large' ? 'beamCannon' : 'beam'); fireBeamRay(e); }
       if (e.t === 'fx' && e.kind === 'shake' && settings.shakeOn) playShake(stageEl, e.size || '小', e.length || '短');
       if (e.t === 'bgm') playBgm(e.track);
       if (e.t === 'bgmvol') fadeBgmVolume(e.op);
