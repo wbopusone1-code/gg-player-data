@@ -924,15 +924,10 @@
   },
   {
    "t": "scene",
-   "tx": "廃墟",
+   "tx": "廃墟■コックピット(1)",
    "label": "廃墟",
-   "bg": "ruins"
-  },
-  {
-   "t": "scene",
-   "tx": "コックピット(1)",
-   "label": "コックピット",
-   "bg": "cockpit"
+   "bg": "ruins",
+   "frame": "cockpitFrame"
   },
   {
    "t": "say",
@@ -979,15 +974,10 @@
   },
   {
    "t": "scene",
-   "tx": "廃墟",
+   "tx": "廃墟■コックピット(1)",
    "label": "廃墟",
-   "bg": "ruins"
-  },
-  {
-   "t": "scene",
-   "tx": "コックピット(1)",
-   "label": "コックピット",
-   "bg": "cockpit"
+   "bg": "ruins",
+   "frame": "cockpitFrame"
   },
   {
    "t": "say",
@@ -1524,15 +1514,10 @@
   },
   {
    "t": "scene",
-   "tx": "デッキ",
+   "tx": "デッキ■コックピット(1)",
    "label": "デッキ",
-   "bg": "deck2"
-  },
-  {
-   "t": "scene",
-   "tx": "コックピット(1)",
-   "label": "コックピット",
-   "bg": "cockpit"
+   "bg": "deck2",
+   "frame": "cockpitFrame"
   },
   {
    "t": "say",
@@ -1651,15 +1636,10 @@
   },
   {
    "t": "scene",
-   "tx": "ドック",
+   "tx": "ドック■コックピット(1)",
    "label": "ドック",
-   "bg": "deck"
-  },
-  {
-   "t": "scene",
-   "tx": "コックピット(1)",
-   "label": "コックピット",
-   "bg": "cockpit"
+   "bg": "deck",
+   "frame": "cockpitFrame"
   },
   {
    "t": "se",
@@ -1786,15 +1766,10 @@
   },
   {
    "t": "scene",
-   "tx": "デッキ",
+   "tx": "デッキ■コックピット(1)",
    "label": "デッキ",
-   "bg": "deck2"
-  },
-  {
-   "t": "scene",
-   "tx": "コックピット(1)",
-   "label": "コックピット",
-   "bg": "cockpit"
+   "bg": "deck2",
+   "frame": "cockpitFrame"
   },
   {
    "t": "say",
@@ -1862,15 +1837,10 @@
   },
   {
    "t": "scene",
-   "tx": "宇宙",
+   "tx": "宇宙■コックピット(1)",
    "label": "宇宙",
-   "bg": "space"
-  },
-  {
-   "t": "scene",
-   "tx": "コックピット(1)",
-   "label": "コックピット",
-   "bg": "cockpit"
+   "bg": "space",
+   "frame": "cockpitFrame"
   },
   {
    "t": "say",
