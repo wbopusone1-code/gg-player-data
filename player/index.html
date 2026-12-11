@@ -128,18 +128,23 @@
       /* beam rifle fire fx (ソードケイン(構え)の銃口から) */
       .beamFx { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
       .beamBar {
-        position: absolute; height: 52px; transform-origin: 0 50%; transform: rotate(220deg);
-        background: linear-gradient(90deg, rgba(205,240,255,0.95) 0%, rgba(160,220,255,0.55) 42%, rgba(150,215,255,0) 85%);
-        filter: blur(5px); opacity: 0;
+        position: absolute; height: 64px; transform-origin: 0 50%; transform: rotate(220deg);
+        background: linear-gradient(90deg, rgba(215,245,255,0.98) 0%, rgba(165,225,255,0.75) 42%, rgba(150,215,255,0) 92%);
+        filter: blur(3px); opacity: 0;
       }
       .beamCore {
-        position: absolute; height: 15px; transform-origin: 0 50%; transform: rotate(220deg);
-        background: linear-gradient(90deg, rgba(255,255,255,0.98) 0%, rgba(190,232,255,0.6) 45%, rgba(170,225,255,0) 85%);
-        filter: blur(2px); opacity: 0;
+        position: absolute; height: 20px; transform-origin: 0 50%; transform: rotate(220deg);
+        background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(205,240,255,0.85) 45%, rgba(170,225,255,0) 92%);
+        filter: blur(1px); opacity: 0;
+      }
+      .beamMuzzle {
+        position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(190,235,255,0.85) 26%, rgba(140,210,255,0.35) 52%, rgba(140,210,255,0) 72%);
+        opacity: 0;
       }
       .beamRipple {
-        position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px;
-        border: 3px solid rgba(165,222,255,0.9); border-radius: 50%; opacity: 0;
+        position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px;
+        border: 2px solid rgba(165,222,255,0.75); border-radius: 50%; opacity: 0;
       }
       /* beam saber slash fx (●ビームサーベル(袈裟斬り))
          実験スペースで確定した機構（案E）を舞台全体に被せる層として組み込んだ物。
@@ -1203,12 +1208,28 @@
       return s;
     }
     /* 背景スクロール（■背景名スクロール矢印数字）: 最後の場面エントリの scroll
-       指定が効く。次の場面に移れば消える（scroll の無い場面エントリで解除） */
+       指定が効く。次の場面に移れば消える（scroll の無い場面エントリで解除）。
+       箱のデータ形式は scroll:"right"（方向の文字列）＋ scrollMs（絵1枚分が
+       流れる時間＝数字×0.1秒、無記は15＝1500ms）。旧形式の
+       scroll:{dir,per} も同じ意味として読む。ここで {dir,per} に正規化しないと
+       方向も周期も undefined になり、アニメーションが生成されず静止する */
+    var BG_SCROLL_DIRS = { 'left': [-1, 0], 'right': [1, 0], 'up': [0, -1], 'down': [0, 1],
+      'up-left': [-1, -1], 'up-right': [1, -1], 'down-left': [-1, 1], 'down-right': [1, 1] };
+    function normalizeBgScroll(e) {
+      if (!e || !e.scroll) return null;
+      var dir, per;
+      if (typeof e.scroll === 'string') { dir = e.scroll; per = e.scrollMs; }
+      else { dir = e.scroll.dir; per = e.scroll.per || e.scroll.ms || e.scroll.scrollMs || e.scrollMs; }
+      if (!BG_SCROLL_DIRS[dir]) return null;
+      per = Number(per);
+      if (!(per > 0)) per = 1500;
+      return { dir: dir, per: Math.max(200, per) };
+    }
     function sceneScrollAt(i) {
       var s = null;
       for (var k = 0; k <= i && k < TOTAL; k++) {
         var e = entryAt(k); if (!e) break;
-        if (e.t === 'scene') s = e.scroll || null;
+        if (e.t === 'scene') s = normalizeBgScroll(e);
         else if (isInterstitial(e)) s = null;
       }
       return s;
@@ -1220,16 +1241,18 @@
     function stopBgScroll() {
       if (bgScrollAnims) { bgScrollAnims.forEach(function (a) { try { a.cancel(); } catch (err) {} }); bgScrollAnims = null; }
       bgScrollKey = null;
-      if (bg1cEl) bg1cEl.style.display = 'none';
+      if (bg1cEl) { bg1cEl.style.display = 'none'; bg1cEl.style.left = ''; bg1cEl.style.top = ''; }
     }
     function startBgScroll(src, spec, scale) {
-      var dir = spec.dir, horiz = dir === 'left' || dir === 'right';
+      var dir = spec.dir, v = BG_SCROLL_DIRS[dir] || [1, 0];
+      /* 複製は進行方向の反対側に隣り合わせて置く（→なら左隣）。両方を同じ
+         周期で絵1枚分だけ流し続けると、外へ出た分が反対側から入り続ける */
       bg1cEl.src = src;
       bg1cEl.style.display = '';
-      bg1cEl.style.left = horiz ? (dir === 'right' ? '-100%' : '100%') : '0px';
-      bg1cEl.style.top = horiz ? '0px' : (dir === 'down' ? '-100%' : '100%');
+      bg1cEl.style.left = (-v[0] * 100) + '%';
+      bg1cEl.style.top = (-v[1] * 100) + '%';
       var sc = scale !== 1 ? ' scale(' + scale + ')' : '';
-      var a1 = dir === 'right' ? 'translateX(100%)' : dir === 'left' ? 'translateX(-100%)' : dir === 'down' ? 'translateY(100%)' : 'translateY(-100%)';
+      var a1 = 'translate(' + (v[0] * 100) + '%, ' + (v[1] * 100) + '%)';
       bgScrollAnims = [];
       if (typeof bg1El.animate === 'function') {
         var opts = { duration: spec.per, iterations: Infinity, easing: 'linear' };
@@ -1307,6 +1330,23 @@
       if (item.zoom && item.move && !item.pass && item.enter !== 'fall') { var d = MOVE_DELTA[item.move.dir] || [0, 0]; x += d[0]; y += d[1]; }
       var so = msSlotOff(item); x += so[0]; y += so[1];
       return [x, y];
+    }
+    /* ●ビームライフル（演出）: 書式は●で、データでは fx エントリとして届く。
+       ♪ビームライフル（se、画面外の射撃音）とは別物で、こちらは表示中の
+       ソードケインが構えのまま撃つ演出。kind の綴り揺れはここで吸収する */
+    function isBeamRifleFx(e) {
+      return !!e && e.t === 'fx' && (e.kind === 'beamRifle' || e.kind === 'beam' || e.kind === 'beamFire');
+    }
+    /* ●ビームライフルの構え保持: 表示中のソードケインを構え絵・右下揃えの
+       構図に固定する。脚本で（構え）が省略された入り（□ソードケイン↖5 等）でも
+       立ち姿に戻らず、続く移動・退場行（□ソードケイン↘10 等）も指定が無ければ
+       この構えのまま引く。場面が変われば items ごと消えるので持ち越さない */
+    function applyBeamRiflePose(items) {
+      if (!EP || !EP.msReady || !EP.msReady.swordcane) return;
+      for (var n = 0; n < items.length; n++) {
+        var m = items[n];
+        if (m.ms === 'swordcane' && m.bright == null && !m.boomPose) { m.pose = 'ready'; m.anchorBR = true; }
+      }
     }
     function activeMs(i) {
       var items = [];
@@ -1417,6 +1457,7 @@
         else if (e.t === 'msclear') items = items.filter(function (m) { return m.ms !== e.ms || (e.unit && m.unit !== e.unit); }); // □（名前）消す: その絵を一瞬で消す（unit 指定時はその個体だけ）
         else if (e.t === 'picclear' || e.t === 'msallclear' || e.t === 'allclear') items = []; // □絵クリア: 絵を全部消す
         else if (e.t === 'boom') { var tg = destroyTarget(e); if (tg) removeOne(tg); }
+        else if (isBeamRifleFx(e)) applyBeamRiflePose(items); // ●ビームライフル: 以後の表示も構えを保持する
         // □人物なし（clear）／□人物クリア（peopleclear）は絵には触れない
       }
       var cur = entryAt(i);
@@ -1469,6 +1510,7 @@
         if (destroying) { destroyKind = 'shatter'; removeOne(destroying); }
       }
       if (cur && cur.t === 'scene') items = [];
+      if (isBeamRifleFx(cur)) applyBeamRiflePose(items); // 撃つ瞬間そのものも構えで見せる
       return { items: items, destroying: destroying, destroyKind: destroyKind, transient: transient };
     }
     /* 全身図も機体も同じ「絵」: 状態は activeMs が同一の経路で管理する（全身図は stageFigures） */
@@ -1532,7 +1574,7 @@
         : e.t === 'picclear' ? '絵クリア'
         : e.t === 'msallclear' ? '絵クリア'
         : e.t === 'allclear' ? 'クリア'
-        : e.t === 'fx' ? (e.kind === 'speedlines' ? '効果線' : e.kind === 'speedlinesStop' ? '効果線止' : '画面効果')
+        : e.t === 'fx' ? (e.kind === 'speedlines' ? '効果線' : e.kind === 'speedlinesStop' ? '効果線止' : isBeamRifleFx(e) ? 'ビームライフル' : '画面効果')
         : e.t === 'wait' ? 'ウエイト'
         : e.t === 'enter' ? '登場：' + e.sp
         : e.t === 'dir' ? 'ト書き：' + e.tx
@@ -1642,6 +1684,7 @@
         if (e && e.t === 'win') { var wa = castOf(e.sp); if (wa) push(wa.img); }
         if (e && e.t === 'figure') { push(figureSrc(e.who)); push(EP.figures.harry); }
         if (e && e.t === 'fx' && e.kind === 'msBoom' && e.ms) push(EP.ms[e.ms]);
+        if (isBeamRifleFx(e) && EP.msReady) push(EP.msReady.swordcane); // ●ビームライフルは構え絵で撃つ
         if (e && e.t === 'fx' && e.kind === 'lockon') {
           push('assets/images/common/ef_front.webp');
           push('assets/images/common/ef_square.webp');
@@ -3026,6 +3069,8 @@
               primeImg(img, itemSrc);
               var bfR = brightCss(item.bright); if (bfR) img.style.filter = bfR;
               row.appendChild(img);
+              // 右下揃えでない構え絵でも、ビームの銃口はこの絵から取る
+              if (item.ms === 'swordcane' && item.pose === 'ready') caneStageEl = img;
               applyMsMotion(img, item);
             }
           });
@@ -3114,6 +3159,7 @@
           if (item.composite) pImg.style.transform = msTransform(item, item.px || 0, item.py || 0, 1);
           var bfP = brightCss(item.bright); if (bfP) pImg.style.filter = bfP;
           layer3El.appendChild(pImg);
+          if (item.ms === 'swordcane' && item.pose === 'ready') caneStageEl = pImg;
           animateMsMove(pImg, item);
         });
         if (e && e.t === 'boom' && !msState.destroying) { var bWrap = makeExplosion(!!e.big, false); layer3El.appendChild(bWrap); animateFxMove(bWrap, e.move, ''); }
@@ -3333,7 +3379,7 @@
       if (e.t === 'win') return e.close ? (e.close === 'fold' ? 400 : 400) : 850;
       if (e.t === 'fx') {
         if (e.kind === 'speedlinesStop') return 450; // ●効果線止: 線が消えたら長居しない
-        var fw = e.kind === 'fadeout' ? fadeMsOf(e) + 250 : e.kind === 'saberSlash' ? 700 : e.kind === 'lockon' ? 2000 : e.kind === 'msBoom' ? 1250 : 850;
+        var fw = e.kind === 'fadeout' ? fadeMsOf(e) + 250 : e.kind === 'saberSlash' ? 700 : e.kind === 'lockon' ? 2000 : e.kind === 'msBoom' ? 1250 : isBeamRifleFx(e) ? 900 : 850;
         if (e.move && e.move.ms && e.move.ms + 250 > fw) fw = e.move.ms + 250; // ●演出の移動はその所要を見届ける
         return fw;
       }
@@ -3380,61 +3426,91 @@
     }
 
     /* ---------- beam rifle fire fx ----------
-       ♪ビーム／♪ビームライフルの位置で、ソードケイン(構え)表示中なら銃口から銃身の軸（約40度・左上）へ
-       輪郭のない柔らかい閃光のビームを出し、発射の瞬間に画面を水色にフラッシュさせ、
-       銃口から水色の波紋をひとつ、ビームよりわずかに遅れて速く広げる（試作v8で決定の形）。
-       銃口位置は swordcane_ready 画像内の比率（実測：左上付近）。 */
+       ●ビームライフル（演出）と、ソードケイン(構え)表示中の♪ビームライフルの位置で、
+       銃口から銃身の軸（約40度・左上）へ閃光のビーム（太いグロー＋白い芯＋銃口の発光）を出し、
+       発射の瞬間に画面を水色にフラッシュさせ、構え絵に反動をひとつ入れ、
+       銃口から水色の波紋をひとつ、ビームよりわずかに遅れて速く広げる。
+       暗い宇宙背景でも一目で分かる明るさ・太さ・持続にする（従来は淡く短く、音だけに見えた）。
+       銃口位置は swordcane_ready 画像内の比率（実測：左上付近）。
+       flashOnly（●演出で構え絵が舞台に無い時）は画面フラッシュだけを出す。 */
     var MUZZLE_FRAC = [0.035, 0.09];
     var beamLayer = null, beamTimer = null;
-    function fireBeamVisual() {
+    function fireBeamVisual(flashOnly) {
       if (!settings.fxOn || reducedMotion()) return;
       var img = caneStageEl;
-      if (!img || !img.isConnected) return;
-      var sr = stageEl.getBoundingClientRect(), ir = img.getBoundingClientRect();
-      if (ir.width < 4 || sr.width < 4) return;
-      var mx = ir.left - sr.left + ir.width * MUZZLE_FRAC[0];
-      var my = ir.top - sr.top + ir.height * MUZZLE_FRAC[1];
+      var hasCane = !!(img && img.isConnected);
+      if (!hasCane && !flashOnly) return;
+      var sr = stageEl.getBoundingClientRect();
+      var ir = hasCane ? img.getBoundingClientRect() : null;
+      if (sr.width < 4 || (hasCane && ir.width < 4)) return;
       // 前の発射の層が残っていると重なって太く見えるため、必ず1層だけにする。
       // 太さは全発で同じ寸法をインラインで固定する（位置の計算は従来通り銃口基準）
       if (beamLayer && beamLayer.parentNode) beamLayer.parentNode.removeChild(beamLayer);
       beamLayer = null;
       if (beamTimer) { clearTimeout(beamTimer); beamTimer = null; }
       clearFxTimers();
-      setCurtain('#a8dcff', 0.5, 55);
-      later(function () { setCurtain('#a8dcff', 0, 430); }, 130);
+      setCurtain('#a8dcff', 0.55, 55);
+      later(function () { setCurtain('#a8dcff', 0, 500); }, 140);
+      if (!hasCane) return;
+      var mx = ir.left - sr.left + ir.width * MUZZLE_FRAC[0];
+      var my = ir.top - sr.top + ir.height * MUZZLE_FRAC[1];
+      /* 反動: 構え絵その物を射線と反対（右下）へ小さく跳ねさせて戻す。
+         静止 transform を土台にして足すので、位置指定のある表示でもずれない */
+      if (typeof img.animate === 'function') {
+        var baseT = img.style.transform || 'translate(0px, 0px)';
+        try {
+          img.animate([
+            { transform: baseT },
+            { transform: baseT + ' translate(7px, 5px)', offset: 0.22 },
+            { transform: baseT }
+          ], { duration: 380, easing: 'ease-out' });
+        } catch (err) {}
+      }
       var layer = document.createElement('div');
       layer.className = 'beamFx';
       var len = Math.ceil(Math.hypot(mx, my)) + 260;
+      /* 起点は銃口より射線の後ろへ少し戻し、ビームの根元が銃口に重なるようにする
+         （銃口ちょうどから始めると、根元の切り口が銃口から離れて見える） */
+      var bx = mx + 18, by = my + 15;
       var bar = document.createElement('div');
       bar.className = 'beamBar';
-      bar.style.width = len + 'px'; bar.style.height = '52px';
-      bar.style.left = mx + 'px'; bar.style.top = (my - 26) + 'px';
+      bar.style.width = len + 'px'; bar.style.height = '64px';
+      bar.style.left = bx + 'px'; bar.style.top = (by - 32) + 'px';
       layer.appendChild(bar);
       var core = document.createElement('div');
       core.className = 'beamCore';
-      core.style.width = len + 'px'; core.style.height = '15px';
-      core.style.left = mx + 'px'; core.style.top = (my - 7) + 'px';
+      core.style.width = len + 'px'; core.style.height = '20px';
+      core.style.left = bx + 'px'; core.style.top = (by - 10) + 'px';
       layer.appendChild(core);
+      var muz = document.createElement('div');
+      muz.className = 'beamMuzzle';
+      muz.style.left = mx + 'px'; muz.style.top = my + 'px';
+      layer.appendChild(muz);
       var rip = document.createElement('div');
       rip.className = 'beamRipple';
       rip.style.left = mx + 'px'; rip.style.top = my + 'px';
       layer.appendChild(rip);
       stageEl.appendChild(layer);
       var flashFrames = [
-        { opacity: '0' }, { opacity: '1', offset: 0.16 }, { opacity: '1', offset: 0.55 }, { opacity: '0' }
+        { opacity: '0' }, { opacity: '1', offset: 0.14 }, { opacity: '1', offset: 0.62 }, { opacity: '0' }
       ];
-      fxAnimate(bar, flashFrames, { duration: 300, easing: 'ease-out', fill: 'forwards' });
-      fxAnimate(core, flashFrames, { duration: 280, easing: 'ease-out', fill: 'forwards' });
+      fxAnimate(bar, flashFrames, { duration: 440, easing: 'ease-out', fill: 'forwards' });
+      fxAnimate(core, flashFrames, { duration: 400, easing: 'ease-out', fill: 'forwards' });
+      fxAnimate(muz, [
+        { transform: 'scale(0.35)', opacity: '1' },
+        { transform: 'scale(0.9)', opacity: '1', offset: 0.4 },
+        { transform: 'scale(1.15)', opacity: '0' }
+      ], { duration: 380, easing: 'ease-out', fill: 'forwards' });
       fxAnimate(rip, [
-        { transform: 'scale(0.12)', opacity: '0.95' },
+        { transform: 'scale(0.12)', opacity: '0.8' },
         { transform: 'scale(1)', opacity: '0' }
-      ], { duration: 330, delay: 75, easing: 'ease-out', fill: 'forwards' });
+      ], { duration: 340, delay: 70, easing: 'ease-out', fill: 'forwards' });
       beamLayer = layer;
       beamTimer = setTimeout(function () {
         if (layer.parentNode) layer.parentNode.removeChild(layer);
         if (beamLayer === layer) beamLayer = null;
         beamTimer = null;
-      }, 780);
+      }, 900);
     }
     /* ---------- beam saber slash fx ----------
        ●ビームサーベル(袈裟斬り)：実験スペースで確定した機構（案E、2026-12-05）の組み込み。
@@ -3925,6 +4001,7 @@
         if (e.shake && settings.shakeOn) playShake(stageEl, '中', '短');
         if (e.se === 'beam') fireBeamVisual();
       }
+      if (isBeamRifleFx(e)) { playSe('beam', e.count || 1); fireBeamVisual(true); }
       if (e.t === 'fx' && e.kind === 'saberSlash') { playSe('saber'); fireSaberSlash(); }
       if (e.t === 'fx' && e.kind === 'lockon') { playSe('lockon'); fireLockon(); }
       if (e.t === 'fx' && e.kind === 'shake' && settings.shakeOn) playShake(stageEl, e.size || '小', e.length || '短');
