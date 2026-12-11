@@ -377,7 +377,10 @@
       #endBtns .mbtn.sub { border-color: #3a3a3a; }
 
       /* ---------- curtain / panels ---------- */
-      #curtain { position: fixed; inset: 0; z-index: 20; pointer-events: none; background: #000; opacity: 0; }
+      /* カーテン（フェイドアウト／ホワイトアウト／フラッシュ／フェイドイン）は
+         表示画面（舞台）の中だけに収める。セリフ枠・ボタン・外枠は覆わない。
+         舞台内の最上層（幕間 z7 の上）に置く */
+      #curtain { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: #000; opacity: 0; }
       .panel {
         position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.95);
         display: none; flex-direction: column;
@@ -513,6 +516,7 @@
                 <video id="eyeVideo" playsinline preload="auto" style="display:none"></video>
                 <div id="eyeFallback"><span class="play-mark">▶︎</span><p>タップで再生（音が出ます）</p></div>
               </div>
+              <div id="curtain"></div>
             </div>
           </div>
           <div id="msgWin">
@@ -540,8 +544,6 @@
 
       </div>
     </div>
-
-    <div id="curtain"></div>
 
     <div id="confirmBox" style="display:none">
       <div id="confirmCard">
@@ -2830,7 +2832,9 @@
       var inter = isInterstitial(e);
       // background (■のフェイドチェンジ指定は bg2 レイヤーで前の背景からクロスフェイド。
       // 背景の拡大 scale も同じ経路で運ぶ: 同じ背景でも拡大率が変わればクロスフェイドする。
-      // ■のワイプチェンジ指定は bg2 レイヤーを clip-path の縁（エッジ）で開いて見せる)
+      // ■のワイプチェンジ指定は bg2 レイヤーを clip-path の縁（エッジ）で開いて見せる。
+      // ■のスライドチェンジ指定は古い絵（bg1）そのものが矢印方向へ滑って退き、
+      // 新しい絵（bg2）は動かずにその場に現れる)
       var bgKey = bgAt(idx);
       var bgSrc = bgKey !== 'none' && EP.bg[bgKey] ? EP.bg[bgKey] : null;
       var bgScale = bgScaleAt(idx);
@@ -2841,6 +2845,8 @@
         !!lastBgSrc && !!bgSrc && lastBgSrc !== bgSrc;
       var wantPush = !!e && e.t === 'scene' && e.fx === 'push' && settings.fxOn && !reducedMotion() &&
         !!lastBgSrc && !!bgSrc && lastBgSrc !== bgSrc;
+      var wantSlide = !!e && e.t === 'scene' && e.fx === 'slide' && settings.fxOn && !reducedMotion() &&
+        !!lastBgSrc && !!bgSrc && lastBgSrc !== bgSrc;
       var splitNow = inter ? null : sceneSplitAt(idx);
       var scrollSpec = (!splitNow && !inter) ? sceneScrollAt(idx) : null;
       var scrollKey = scrollSpec && bgSrc ? bgSrc + '|' + scrollSpec.dir + '|' + scrollSpec.per + '|' + bgScale : null;
@@ -2849,6 +2855,7 @@
         // 境界はバストアップの分断ライン（斜めクリップ＋白線）と同一の舞台定数
         stopBgScroll();
         bgFadeToken++; bgFading = null;
+        if (typeof bg1El.getAnimations === 'function') bg1El.getAnimations().forEach(function (a) { a.cancel(); });
         var spMainSrc = EP.bg[splitNow.main] || null, spPartSrc = EP.bg[splitNow.partner] || null;
         if (spPartSrc) { if (bg1El.getAttribute('src') !== spPartSrc) bg1El.src = spPartSrc; bg1El.style.display = ''; }
         else bg1El.style.display = 'none';
@@ -2867,16 +2874,18 @@
         if (scrollKey !== bgScrollKey) {
           stopBgScroll();
           bgFadeToken++; bgFading = null;
+          if (typeof bg1El.getAnimations === 'function') bg1El.getAnimations().forEach(function (a) { a.cancel(); });
           bg1El.style.clipPath = ''; bg2El.style.clipPath = ''; bg2El.style.zIndex = '';
           bg2El.style.display = 'none'; bg2El.style.opacity = '0'; bg2El.style.transition = 'none'; bg2El.style.transform = '';
           if (bg1El.getAttribute('src') !== bgSrc) bg1El.src = bgSrc;
           bg1El.style.display = ''; bg1El.style.transform = '';
           startBgScroll(bgSrc, scrollSpec, bgScale);
         }
-      } else if (wantCross || wantWipe || wantPush) {
+      } else if (wantCross || wantWipe || wantPush || wantSlide) {
         var crossFrom = lastBgSrc, crossTo = bgSrc, crossTok = ++bgFadeToken, crossScale = bgScale;
         bgFading = crossTo;
         stopBgScroll();
+        if (typeof bg1El.getAnimations === 'function') bg1El.getAnimations().forEach(function (a) { a.cancel(); });
         bg1El.style.clipPath = ''; bg2El.style.clipPath = ''; bg2El.style.zIndex = '';
         if (bg1El.getAttribute('src') !== crossFrom) bg1El.src = crossFrom;
         bg1El.style.transform = lastBgScale !== 1 ? 'scale(' + lastBgScale + ')' : '';
@@ -2886,9 +2895,24 @@
         bg2El.style.transform = crossScale !== 1 ? 'scale(' + crossScale + ')' : '';
         bg2El.style.transition = 'none';
         bg2El.style.display = 'block';
-        if (wantPush) {
+        if (wantSlide) {
+          // スライド: 古い絵（bg1）そのものが矢印方向へ滑って退き、新しい絵（bg2）は
+          // 動かずにその場に現れる。ワイプ（境界だけ動き絵は両方止まる）・
+          // プッシュ（両方一緒に動く）とは別物。新しい絵は古い絵の下に置く
+          var sDir = e.dir || 'right';
+          var sTo = sDir === 'left' ? 'translateX(-100%)' : sDir === 'up' ? 'translateY(-100%)' : sDir === 'down' ? 'translateY(100%)' : 'translateX(100%)';
+          var sSc0 = lastBgScale !== 1 ? ' scale(' + lastBgScale + ')' : '';
+          bg2El.style.zIndex = '0';
+          bg2El.style.opacity = '1';
+          bg2El.style.clipPath = '';
+          if (typeof bg1El.animate === 'function') {
+            if (typeof bg1El.getAnimations === 'function') bg1El.getAnimations().forEach(function (a) { a.cancel(); });
+            bg1El.animate([{ transform: 'translate(0%, 0%)' + sSc0 }, { transform: sTo + sSc0 }],
+              { duration: fadeMsOf(e), easing: 'ease-in-out', fill: 'forwards' });
+          }
+        } else if (wantPush) {
           // プッシュ: 2枚がくっついたまま一緒に矢印方向へ動き、古い絵が押し出され、
-          // 新しい絵が所定位置に収まる（ワイプは古い絵だけが動く点が違う）
+          // 新しい絵が所定位置に収まる（スライドは古い絵だけが動く点が違う）
           var pDir = e.dir || 'right';
           var pFrom = pDir === 'left' ? 'translateX(100%)' : pDir === 'up' ? 'translateY(100%)' : pDir === 'down' ? 'translateY(-100%)' : 'translateX(-100%)';
           var pTo = pDir === 'left' ? 'translateX(-100%)' : pDir === 'up' ? 'translateY(-100%)' : pDir === 'down' ? 'translateY(100%)' : 'translateX(100%)';
@@ -2932,7 +2956,7 @@
           if (typeof bg1El.getAnimations === 'function') bg1El.getAnimations().forEach(function (a) { a.cancel(); });
           bg1El.src = crossTo; bg1El.style.display = '';
           bg1El.style.transform = crossScale !== 1 ? 'scale(' + crossScale + ')' : '';
-          bg2El.style.display = 'none'; bg2El.style.opacity = '0'; bg2El.style.transition = 'none'; bg2El.style.clipPath = ''; bg2El.style.transform = '';
+          bg2El.style.display = 'none'; bg2El.style.opacity = '0'; bg2El.style.transition = 'none'; bg2El.style.clipPath = ''; bg2El.style.transform = ''; bg2El.style.zIndex = '';
         }, fadeMsOf(e) + 50);
       } else if (bgFading && bgSrc === bgFading) {
         // クロスフェイド継続中（同じ背景のまま）: レイヤーには触らない
@@ -2940,6 +2964,8 @@
         bgFadeToken++;
         bgFading = null;
         stopBgScroll();
+        if (typeof bg1El.getAnimations === 'function') bg1El.getAnimations().forEach(function (a) { a.cancel(); });
+        if (typeof bg2El.getAnimations === 'function') bg2El.getAnimations().forEach(function (a) { a.cancel(); });
         bg1El.style.clipPath = '';
         bg2El.style.display = 'none'; bg2El.style.opacity = '0'; bg2El.style.transition = 'none'; bg2El.style.clipPath = ''; bg2El.style.transform = ''; bg2El.style.zIndex = '';
         if (bgSrc) { if (bg1El.getAttribute('src') !== bgSrc) bg1El.src = bgSrc; bg1El.style.display = ''; bg1El.style.transform = bgScaleCss; }
@@ -3350,6 +3376,8 @@
     function stageWaitMs(e, i) {
       if (e.t === 'title' || e.t === 'card') return 1900;
       if (e.t === 'scene') {
+        /* スライドチェンジ場面は、古い絵が滑って退き切るまで（fadeMs）見届けてから進む */
+        if (e.fx === 'slide' && settings.fxOn && !reducedMotion()) return fadeMsOf(e) + 250;
         /* スクロール指定のある場面（自動ドア・ハッチ等）の直後がまた場面だと、
            既定の500msではスライドが終わる前に次の場面へ切り替わってしまう。
            その形の時だけ、スクロール時間（scrollMs、無記は1500ms）＋余裕300ms
@@ -4748,7 +4776,8 @@
       EP_ID = id;
       var ep = episodeById(id);
       if (!ep) { episodeLoadError(id, new Error('目次にこの話がありません')); return Promise.resolve(); }
-      return fetch(EPISODE_BASE + ep.file)
+      /* 脚本本体も目次と同じくキャッシュ無効で読む。箱を更新したら実機へ即座に届く */
+      return fetch(EPISODE_BASE + ep.file, { cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (data) {
           data = resolveDataAssets(data);
