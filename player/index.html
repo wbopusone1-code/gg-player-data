@@ -3347,8 +3347,20 @@
       }
       waitTimer = setTimeout(function () { waitTimer = null; advance(); }, sec * 1000);
     }
-    function stageWaitMs(e) {
+    function stageWaitMs(e, i) {
       if (e.t === 'title' || e.t === 'card') return 1900;
+      if (e.t === 'scene') {
+        /* スクロール指定のある場面（自動ドア・ハッチ等）の直後がまた場面だと、
+           既定の500msではスライドが終わる前に次の場面へ切り替わってしまう。
+           その形の時だけ、スクロール時間（scrollMs、無記は1500ms）＋余裕300ms
+           滞在して、開き切ってから次へ進む。
+           後続がセリフ・演出の場面（宇宙スクロール等）は背景が流れ続けるのが
+           本意なので、従来通り500msで進み、スクロールはそのまま継続させる */
+        var spec = normalizeBgScroll(e);
+        var next = (typeof i === 'number') ? entryAt(i + 1) : null;
+        if (spec && next && next.t === 'scene') return spec.per + 300;
+        return 500;
+      }
       if (e.t === 'enter') return 700; // セリフなしバストアップ（無印）は一瞬表示
       if (e.t === 'boom') return Math.max(1250, e.move && e.move.ms ? e.move.ms + 250 : 0); // ●演出の移動はその所要を見届ける
       if (e.t === 'ms') {
@@ -3398,7 +3410,7 @@
           stageTimer = null;
           if (fxBusy) { scheduleStage(); return; }
           advance();
-        }, e.hold ? 4000 : stageWaitMs(e));
+        }, e.hold ? 4000 : stageWaitMs(e, idx));
         return;
       }
       if (!isStageOnlyIdx(idx)) return;
@@ -3407,7 +3419,7 @@
         stageTimer = null;
         if (fxBusy) { scheduleStage(); return; }
         advance();
-      }, stageWaitMs(e));
+      }, stageWaitMs(e, idx));
     }
     function maybeAuto() {
       clearAutoTimer();
