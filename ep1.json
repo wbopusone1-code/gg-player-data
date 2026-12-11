@@ -803,6 +803,7 @@
    "t": "ms",
    "ms": "swordcane",
    "tx": "ソードケイン(屈み)明度-78拡大21↓下5",
+   "pose": "crouch",
    "scale": 1.21,
    "bright": -78,
    "move": {
