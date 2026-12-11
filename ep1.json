@@ -55,7 +55,8 @@
   "hangar": "assets/images/ep1/bg_hangar_author_anime_v2.webp",
   "briefing": "assets/images/ep1/bg_briefing.webp",
   "settlement": "assets/images/ep1/bg_settlement.webp",
-  "door": "assets/images/ep1/bg_door.webp"
+  "door": "assets/images/ep1/bg_door.webp",
+  "hatch": "assets/images/ep1/bg_hatch.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1672,6 +1673,20 @@
   },
   {
    "t": "scene",
+   "tx": "ハッチスクロール↑",
+   "label": "ハッチ",
+   "bg": "hatch",
+   "scroll": "up",
+   "scrollMs": 1500
+  },
+  {
+   "t": "scene",
+   "tx": "宇宙",
+   "label": "宇宙",
+   "bg": "space"
+  },
+  {
+   "t": "scene",
    "tx": "ブリッジ",
    "label": "ブリッジ",
    "bg": "bridge"
@@ -2314,8 +2329,7 @@
   {
    "t": "nar",
    "sp": "ダニエル",
-   "tx": "",
-   "hold": true
+   "tx": ""
   },
   {
    "t": "nar",
