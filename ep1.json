@@ -888,12 +888,14 @@
    "scale": 1.24
   },
   {
-   "t": "se",
-   "se": "beam"
-  },
-  {
-   "t": "dir",
-   "tx": "アベル達をかばいながら敵を撃破するＡＪ。"
+   "t": "fx",
+   "kind": "beamRay",
+   "angle": 140,
+   "size": "small",
+   "thick": 20,
+   "color": "青",
+   "ms": 1000,
+   "tx": "光線140小20青10"
   },
   {
    "t": "ms",
@@ -901,6 +903,10 @@
    "tx": "ボルドー(爆発)拡大24",
    "boomPose": true,
    "scale": 1.24
+  },
+  {
+   "t": "dir",
+   "tx": "アベル達をかばいながら敵を撃破するＡＪ。"
   },
   {
    "t": "dir",
@@ -1070,8 +1076,14 @@
    "tx": "レティクル"
   },
   {
-   "t": "se",
-   "se": "beam"
+   "t": "fx",
+   "kind": "beamRay",
+   "angle": 140,
+   "size": "small",
+   "thick": 20,
+   "color": "青",
+   "ms": 1000,
+   "tx": "光線140小20青10"
   },
   {
    "t": "fx",
@@ -1205,7 +1217,7 @@
   {
    "t": "say",
    "sp": "キャロライン",
-   "tx": "はっ、ダグラス長官。今回のＧＬ計画を成功させ、何としてもアフラマズダとクレイドルを出し抜きしましょう",
+   "tx": "はっ、ダグラス長官。今回のＧＬ計画を成功させ、何としてもアフラマズダとクレイドルを出し抜きましょう",
    "slot": 2
   },
   {
@@ -1997,6 +2009,16 @@
    }
   },
   {
+   "t": "fx",
+   "kind": "beamRay",
+   "angle": 140,
+   "size": "small",
+   "thick": 20,
+   "color": "青",
+   "ms": 1000,
+   "tx": "光線140小20青10"
+  },
+  {
    "t": "boom",
    "tx": "バーガンディ爆発→20",
    "move": {
@@ -2099,19 +2121,29 @@
    "art": "アベル(P)"
   },
   {
+   "t": "fx",
+   "kind": "beamRay",
+   "angle": 140,
+   "size": "small",
+   "thick": 20,
+   "color": "青",
+   "ms": 1000,
+   "tx": "光線140小20青10"
+  },
+  {
    "t": "boom",
    "tx": "バーガンディ爆発",
    "target": "burgundy"
   },
   {
-   "t": "ms",
-   "ms": "burgundy",
-   "tx": "バーガンディ(b)→3",
-   "slot": "b",
-   "move": {
-    "dir": "right",
-    "ms": 300
-   }
+   "t": "fx",
+   "kind": "beamRay",
+   "angle": 140,
+   "size": "small",
+   "thick": 20,
+   "color": "青",
+   "ms": 1000,
+   "tx": "光線140小20青10"
   },
   {
    "t": "boom",
@@ -2190,8 +2222,14 @@
    "tx": "レティクル"
   },
   {
-   "t": "se",
-   "se": "beam"
+   "t": "fx",
+   "kind": "beamRay",
+   "angle": 80,
+   "size": "small",
+   "thick": 20,
+   "color": "青",
+   "ms": 1000,
+   "tx": "光線80小20青10"
   },
   {
    "t": "boom",
@@ -2230,9 +2268,17 @@
   },
   {
    "t": "scene",
-   "tx": "宇宙",
+   "tx": "宇宙スクロール↘",
    "label": "宇宙",
-   "bg": "space"
+   "bg": "space",
+   "scroll": "down-right",
+   "scrollMs": 1500
+  },
+  {
+   "t": "fx",
+   "kind": "speedlines",
+   "tx": "効果線↖",
+   "dir": "up-left"
   },
   {
    "t": "bgm",
@@ -2259,19 +2305,41 @@
    "art": "アベル(P)"
   },
   {
+   "t": "fx",
+   "kind": "beamRay",
+   "angle": 70,
+   "size": "small",
+   "thick": 20,
+   "color": "青",
+   "ms": 1000,
+   "tx": "光線70小20青10"
+  },
+  {
    "t": "boom",
    "tx": "バーガンディ爆発",
    "target": "burgundy"
   },
   {
+   "t": "scene",
+   "tx": "宇宙スクロール↓7",
+   "label": "宇宙",
+   "bg": "space",
+   "scroll": "down",
+   "scrollMs": 700
+  },
+  {
+   "t": "fx",
+   "kind": "speedlines",
+   "tx": "効果線↑",
+   "dir": "up"
+  },
+  {
    "t": "ms",
    "ms": "burgundy",
-   "tx": "バーガンディ(構え)↙8",
+   "tx": "バーガンディ(構え)↑8",
    "pose": "ready",
-   "move": {
-    "dir": "down-left",
-    "ms": 800
-   }
+   "enter": "rise",
+   "dur": 800
   },
   {
    "t": "say",
@@ -2305,7 +2373,8 @@
   {
    "t": "nar",
    "sp": "ダニエル",
-   "tx": ""
+   "tx": "",
+   "hold": true
   },
   {
    "t": "nar",
@@ -2691,23 +2760,13 @@
   {
    "t": "ms",
    "ms": "odysseia",
-   "tx": "オデッセイア←10",
+   "tx": "オデッセイア←←40",
    "move": {
     "dir": "left",
-    "ms": 1000
+    "ms": 4000
    },
+   "pass": true,
    "size": "ship"
-  },
-  {
-   "t": "ms",
-   "ms": "odysseia",
-   "tx": "オデッセイア←20",
-   "move": {
-    "dir": "left",
-    "ms": 2000
-   },
-   "size": "ship",
-   "exit": true
   },
   {
    "t": "fx",
