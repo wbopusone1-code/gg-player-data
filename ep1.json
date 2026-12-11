@@ -1361,17 +1361,18 @@
   },
   {
    "t": "scene",
-   "tx": "自動ドア(1)スクロール→10",
+   "tx": "自動ドア",
    "label": "自動ドア",
-   "bg": "door",
-   "scroll": "right",
-   "scrollMs": 1000
+   "bg": "door"
   },
   {
    "t": "scene",
-   "tx": "艦内廊下",
+   "tx": "艦内廊下ワイプチェンジ→10",
    "label": "艦内廊下",
-   "bg": "corridor"
+   "bg": "corridor",
+   "fx": "wipe",
+   "dir": "right",
+   "fadeMs": 1000
   },
   {
    "t": "enter",
@@ -1673,17 +1674,18 @@
   },
   {
    "t": "scene",
-   "tx": "ハッチスクロール↑",
+   "tx": "ハッチ",
    "label": "ハッチ",
-   "bg": "hatch",
-   "scroll": "up",
-   "scrollMs": 1500
+   "bg": "hatch"
   },
   {
    "t": "scene",
-   "tx": "宇宙",
+   "tx": "宇宙ワイプチェンジ↑",
    "label": "宇宙",
-   "bg": "space"
+   "bg": "space",
+   "fx": "wipe",
+   "dir": "up",
+   "fadeMs": 1500
   },
   {
    "t": "scene",
