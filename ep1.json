@@ -2041,11 +2041,13 @@
   {
    "t": "ms",
    "ms": "swordcane",
-   "tx": "ソードケイン↖5",
+   "tx": "ソードケイン(構え)↖5",
+   "pose": "ready",
    "move": {
     "dir": "up-left",
     "ms": 500
-   }
+   },
+   "anchorBR": true
   },
   {
    "t": "se",
@@ -2058,11 +2060,13 @@
   {
    "t": "ms",
    "ms": "swordcane",
-   "tx": "ソードケイン↘5",
+   "tx": "ソードケイン(構え)↘5",
+   "pose": "ready",
    "move": {
     "dir": "down-right",
     "ms": 500
-   }
+   },
+   "anchorBR": true
   },
   {
    "t": "ms",
