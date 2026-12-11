@@ -801,7 +801,7 @@
   {
    "t": "ms",
    "ms": "swordcane",
-   "tx": "ソードケイン明度-78拡大21↓下5",
+   "tx": "ソードケイン(屈み)明度-78拡大21↓下5",
    "scale": 1.21,
    "bright": -78,
    "move": {
@@ -923,7 +923,13 @@
   },
   {
    "t": "scene",
-   "tx": "コックピット",
+   "tx": "廃墟",
+   "label": "廃墟",
+   "bg": "ruins"
+  },
+  {
+   "t": "scene",
+   "tx": "コックピット(1)",
    "label": "コックピット",
    "bg": "cockpit"
   },
@@ -972,14 +978,15 @@
   },
   {
    "t": "scene",
-   "tx": "コックピット(窓から見える背景は廃墟と、その手前にボルドーの銃構え)",
+   "tx": "廃墟",
+   "label": "廃墟",
+   "bg": "ruins"
+  },
+  {
+   "t": "scene",
+   "tx": "コックピット(1)",
    "label": "コックピット",
-   "frame": "cockpitFrame",
-   "bg": "ruins",
-   "comp": {
-    "ms": "bordeaux",
-    "size": "big"
-   }
+   "bg": "cockpit"
   },
   {
    "t": "say",
@@ -1023,15 +1030,9 @@
   },
   {
    "t": "scene",
-   "tx": "背景は廃墟にボルドー(銃構え)",
+   "tx": "廃墟",
    "label": "廃墟",
    "bg": "ruins"
-  },
-  {
-   "t": "ms",
-   "ms": "bordeaux",
-   "tx": "ボルドー(銃構え)",
-   "pose": "ready"
   },
   {
    "t": "say",
@@ -1521,10 +1522,15 @@
   },
   {
    "t": "scene",
-   "tx": "デッキ、手前にコックピット",
+   "tx": "デッキ",
    "label": "デッキ",
-   "bg": "deck2",
-   "frame": "cockpitFrame"
+   "bg": "deck2"
+  },
+  {
+   "t": "scene",
+   "tx": "コックピット(1)",
+   "label": "コックピット",
+   "bg": "cockpit"
   },
   {
    "t": "say",
@@ -1643,10 +1649,15 @@
   },
   {
    "t": "scene",
-   "tx": "ドックに重ねて、ソードケインのコックピット",
-   "label": "コックピット",
-   "frame": "cockpitFrame",
+   "tx": "ドック",
+   "label": "ドック",
    "bg": "deck"
+  },
+  {
+   "t": "scene",
+   "tx": "コックピット(1)",
+   "label": "コックピット",
+   "bg": "cockpit"
   },
   {
    "t": "se",
@@ -1758,10 +1769,15 @@
   },
   {
    "t": "scene",
-   "tx": "デッキに重ねて、ソードケインのコックピット",
-   "label": "コックピット",
-   "frame": "cockpitFrame",
+   "tx": "デッキ",
+   "label": "デッキ",
    "bg": "deck2"
+  },
+  {
+   "t": "scene",
+   "tx": "コックピット(1)",
+   "label": "コックピット",
+   "bg": "cockpit"
   },
   {
    "t": "say",
@@ -1829,10 +1845,15 @@
   },
   {
    "t": "scene",
-   "tx": "ソードケインのコックピット(その背景は宇宙)",
-   "label": "コックピット",
-   "frame": "cockpitFrame",
+   "tx": "宇宙",
+   "label": "宇宙",
    "bg": "space"
+  },
+  {
+   "t": "scene",
+   "tx": "コックピット(1)",
+   "label": "コックピット",
+   "bg": "cockpit"
   },
   {
    "t": "say",
@@ -2149,9 +2170,17 @@
   },
   {
    "t": "scene",
-   "tx": "宇宙",
+   "tx": "宇宙スクロール→15",
    "label": "宇宙",
-   "bg": "space"
+   "bg": "space",
+   "scroll": "right",
+   "scrollMs": 1500
+  },
+  {
+   "t": "fx",
+   "kind": "speedlines",
+   "tx": "効果線←",
+   "dir": "left"
   },
   {
    "t": "clear"
@@ -2281,6 +2310,15 @@
    "tx": "ブリッジ",
    "label": "ブリッジ",
    "bg": "bridge"
+  },
+  {
+   "t": "nar",
+   "sp": "ダニエル",
+   "tx": ""
+  },
+  {
+   "t": "nar",
+   "tx": "タイマーは4:15をカウントしている。"
   },
   {
    "t": "say",
