@@ -65,7 +65,8 @@
   "bordeaux": "assets/images/common/t_bordeaux04.webp",
   "settlement": "assets/images/ep1/bg_settlement.webp",
   "odysseia": "assets/images/common/odysseia.webp",
-  "suzaku": "assets/images/ep2/b_suzaku02.webp"
+  "suzaku": "assets/images/ep2/b_suzaku02.webp",
+  "zangai": "assets/images/common/ef_zangai_arm.webp"
  },
  "msReady": {
   "swordcane": "assets/images/common/swordcane_ready.webp",
@@ -79,7 +80,8 @@
   "bordeaux": "ボルドー",
   "settlement": "セツルメント",
   "odysseia": "オデッセイア",
-  "suzaku": "スザク"
+  "suzaku": "スザク",
+  "zangai": "残骸"
  },
  "figures": {
   "euniceFull": "assets/images/common/t_eunice03.webp",
@@ -465,7 +467,7 @@
   {
    "t": "ms",
    "ms": "swordcane",
-   "tx": "ソードケイン拡大80スクロール下",
+   "tx": "ソードケイン拡大80スクロール↓",
    "scale": 1.8,
    "scroll": "down",
    "mag": 80
@@ -473,7 +475,7 @@
   {
    "t": "ms",
    "ms": "vortex",
-   "tx": "ヴォーテックス拡大127スクロール上",
+   "tx": "ヴォーテックス拡大127スクロール↑",
    "scale": 2.27,
    "scroll": "up",
    "mag": 127
@@ -847,6 +849,15 @@
    "sp": "ＡＪ",
    "tx": "子供・・・！？ まだ民間人がいたのか。この辺りは焼け落ちるぞ。早く逃げろ",
    "slot": 1
+  },
+  {
+   "t": "scene",
+   "tx": "廃墟1プッシュ←",
+   "label": "廃墟1",
+   "bg": "ruins",
+   "fx": "push",
+   "dir": "left",
+   "fadeMs": 1500
   },
   {
    "t": "clear"
@@ -2071,10 +2082,6 @@
    "se": "beam"
   },
   {
-   "t": "se",
-   "se": "beam"
-  },
-  {
    "t": "ms",
    "ms": "swordcane",
    "tx": "ソードケイン(構え)↘5",
@@ -2088,9 +2095,10 @@
   {
    "t": "ms",
    "ms": "burgundy",
-   "tx": "バーガンディ(構え)(a)←5",
+   "tx": "バーガンディ(構え)(a)←5拡大30",
    "pose": "ready",
    "slot": "a",
+   "scale": 1.3,
    "move": {
     "dir": "left",
     "ms": 500
@@ -2120,16 +2128,16 @@
   {
    "t": "fx",
    "kind": "beamRay",
-   "angle": 95,
+   "angle": 92,
    "size": "small",
    "thick": 20,
    "color": "青",
    "ms": 1000,
-   "tx": "光線95小20青10"
+   "tx": "光線92小20青10"
   },
   {
    "t": "boom",
-   "tx": "バーガンディ爆発",
+   "tx": "バーガンディ爆発拡大30",
    "target": "burgundy"
   },
   {
@@ -2350,6 +2358,40 @@
    "t": "boom",
    "tx": "バーガンディ爆発",
    "target": "burgundy"
+  },
+  {
+   "t": "scene",
+   "tx": "宇宙スクロール↘40",
+   "label": "宇宙",
+   "bg": "space",
+   "scroll": "down-right",
+   "scrollMs": 4000
+  },
+  {
+   "t": "ms",
+   "ms": "swordcane",
+   "tx": "ソードケイン(構え)↖10",
+   "pose": "ready",
+   "move": {
+    "dir": "up-left",
+    "ms": 1000
+   },
+   "anchorBR": true
+  },
+  {
+   "t": "ms",
+   "ms": "zangai",
+   "tx": "残骸→30",
+   "move": {
+    "dir": "right",
+    "ms": 3000
+   }
+  },
+  {
+   "t": "enter",
+   "sp": "アベル(ps)",
+   "slot": 1,
+   "hold": true
   },
   {
    "t": "scene",
