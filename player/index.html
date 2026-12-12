@@ -122,8 +122,9 @@
       #msRow > img.ms-settlement { width: min(94%, 900px); height: auto; top: 44%; bottom: auto; translate: -50% -50%; }
       #msRow > img.ms-ship { height: 62%; max-width: 92vw; top: 44%; bottom: auto; translate: -50% -50%; }
 
-      /* 舞台より大きい絵のスクロール表示: 絵そのものが上へスクロールして絵の中を見せる */
-      .ms-scroll { position: absolute; left: 50%; top: 0; width: auto; object-fit: contain; display: block; }
+      /* 拡大スクロール表示: 舞台中央を基準に置き、指定方向へ絵そのものを流して絵の中を見せる
+         （開始・終了のずれは描画側が方向と実寸から決める） */
+      .ms-scroll { position: absolute; left: 50%; top: 50%; width: auto; object-fit: contain; display: block; }
 
       /* beam rifle fire fx (ソードケイン(構え)の銃口から) */
       .beamFx { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
@@ -1497,7 +1498,7 @@
         for (var xn2 = 0; xn2 < items.length; xn2++) { if (items[xn2].ms === cur.ms && (items[xn2].unit || null) === (cur.unit || null) && (items[xn2].slot || null) === (cur.slot || null)) { exIt = items[xn2]; break; } }
         if (exIt) { var rpE = msRestPos(exIt); transient.push({ ms: exIt.ms, size: exIt.size, enter: null, bright: exIt.bright, boomPose: false, pose: exIt.pose, at: i, move: cur.move || null, anchorBR: false, exit: true, unit: exIt.unit || null, slot: exIt.slot || null, px: rpE[0], py: rpE[1] }); removeOne(exIt); }
       }
-      else if (cur && cur.t === 'ms' && cur.scroll) transient.push({ ms: cur.ms, size: cur.size, enter: null, bright: null, boomPose: false, pose: cur.pose, at: i, move: null, anchorBR: false, scroll: cur.scroll, mag: cur.mag || 0, scrollMs: cur.scrollMs || null, unit: null, px: 0, py: 0 });
+      else if (cur && cur.t === 'ms' && cur.scroll) transient.push({ ms: cur.ms, size: cur.size, enter: null, bright: null, boomPose: false, pose: cur.pose, at: i, move: null, anchorBR: false, scroll: cur.scroll, mag: cur.mag || 0, scale: (typeof cur.scale === 'number') ? cur.scale : null, scrollMs: cur.scrollMs || null, unit: null, px: 0, py: 0 });
       else if (cur && cur.t === 'ms' && cur.pass) transient.push({ ms: cur.ms, size: cur.size, enter: cur.enter, bright: (typeof cur.bright === 'number') ? cur.bright : null, boomPose: cur.boomPose, pose: cur.pose, at: i, move: cur.move || null, move2: cur.move2 || null, anchorBR: false, pass: true, unit: cur.unit || null, slot: cur.slot || null, px: 0, py: 0 });
       else if (cur && cur.t === 'ms' && cur.zoom && cur.move && !cur.unit && !cur.enter) {
         // unit なしの接近+矢印の複合行: その都度新しい1機が接近し、矢印方向へ
@@ -3177,24 +3178,55 @@
         // フェイドアウトする絵：そのエントリの間だけ表示する
         (msState.transient || []).forEach(function (item) {
           if (item.scroll) {
-            // 舞台より大きい絵は、絵の中をスクロールして見せる（絵そのものが上へ進む）。
+            // 拡大スクロール（□絵名拡大Nスクロール矢印）: 絵そのものを指定方向へ流して
+            // 絵の中を見せる。scroll:'down' は下へ、'up' は上へ、'left'/'right'（斜め含む）も
+            // 同じ規則で流れる。開始位置は進行方向と反対側の辺が舞台の辺に合う位置、
+            // 終了位置は進行方向側の辺が合う位置（中央基準で ±|絵−舞台|/2）。
+            // 絵が舞台より小さい軸でも辺から辺へ流れるので、方向は必ず見える。
             // 高さは標準（74%）×拡大、所要時間は拡大の数値に比例する
             // （拡大40で10＝1.0秒。速度の明示があればそちらを優先）
+            var sDir = typeof item.scroll === 'string' ? item.scroll : (item.scroll && item.scroll.dir);
+            var sVec = BG_SCROLL_DIRS[sDir] || [0, -1];
+            var sMag = item.mag || (item.scale ? Math.round((item.scale - 1) * 100) : 0);
             var sImg = document.createElement('img');
             sImg.src = msSrcFor(item); sImg.alt = EP.msNames[item.ms] || item.ms; sImg.draggable = false;
             sImg.className = 'ms-scroll';
-            var sH = 74 * (1 + (item.mag || 0) / 100);
-            sImg.style.height = sH + '%';
+            sImg.style.height = (74 * (item.scale || (1 + sMag / 100))) + '%';
             primeImg(sImg, msSrcFor(item));
+            var sDur = item.scrollMs || Math.max(0, Math.round(sMag * 25));
+            function sTransform(ox, oy) {
+              return 'translate(calc(-50% + ' + ox.toFixed(2) + 'px), calc(-50% + ' + oy.toFixed(2) + 'px))';
+            }
+            sImg.style.transform = sTransform(0, 0);
+            var sStarted = false;
+            function startScroll() {
+              if (sStarted || sImg.isConnected === false) return;
+              // 自然寸法が未確定のまま測ると幅が取れず方向の移動量が狂うので、読込を待つ
+              if (!imgNatural[msSrcFor(item)] && !(sImg.complete && sImg.naturalWidth > 0)) return;
+              var sr = stageEl.getBoundingClientRect();
+              var r = sImg.getBoundingClientRect();
+              if (!(sr.width > 0 && sr.height > 0 && r.width > 0 && r.height > 0)) return;
+              sStarted = true;
+              var dx = Math.abs(r.width - sr.width) / 2 * sVec[0];
+              var dy = Math.abs(r.height - sr.height) / 2 * sVec[1];
+              if (!reducedMotion() && typeof sImg.animate === 'function' && sDur > 0 && (dx || dy)) {
+                sImg.animate([
+                  { transform: sTransform(-dx, -dy) },
+                  { transform: sTransform(dx, dy) }
+                ], { duration: sDur, easing: 'ease-in-out', fill: 'both' });
+              } else {
+                sImg.style.transform = sTransform(-dx, -dy);
+              }
+            }
             layer3El.appendChild(sImg);
-            var sDur = item.scrollMs || Math.max(0, Math.round((item.mag || 0) * 25));
-            if (!reducedMotion() && typeof sImg.animate === 'function' && sH > 100 && sDur > 0) {
-              var endY = -((sH - 100) / sH * 100);
-              sImg.animate([
-                { transform: 'translate(-50%, 0%)' },
-                { transform: 'translate(-50%, ' + endY.toFixed(2) + '%)' }
-              ], { duration: sDur, easing: 'ease-in-out', fill: 'both' });
-            } else sImg.style.transform = 'translate(-50%, 0%)';
+            startScroll();
+            if (!sStarted) {
+              sImg.addEventListener('load', function () {
+                noteNatural(msSrcFor(item), sImg);
+                primeImg(sImg, msSrcFor(item));
+                startScroll();
+              });
+            }
             return;
           }
           if (item.fadeout) {
@@ -3436,7 +3468,7 @@
       if (e.t === 'enter') return 700; // セリフなしバストアップ（無印）は一瞬表示
       if (e.t === 'boom') return Math.max(1250, e.move && e.move.ms ? e.move.ms + 250 : 0); // ●演出の移動はその所要を見届ける
       if (e.t === 'ms') {
-        if (e.scroll) return (e.scrollMs || Math.max(0, Math.round((e.mag || 0) * 25))) + 300;
+        if (e.scroll) return (e.scrollMs || Math.max(0, Math.round((e.mag || (e.scale ? Math.round((e.scale - 1) * 100) : 0)) * 25))) + 300;
         if (e.enter === 'rise') return (e.dur || 2000) + 250;
         var w = 1000;
         // 接近（+）エントリは、その所要（複合時は move.ms、単独時は zoom×100ms）が
