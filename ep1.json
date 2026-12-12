@@ -2472,12 +2472,12 @@
   {
    "t": "fx",
    "kind": "beamRay",
-   "angle": 60,
+   "angle": 120,
    "size": "large",
    "thick": 255,
    "color": "黄",
    "ms": 1600,
-   "tx": "光線60大255黄16"
+   "tx": "光線120大255黄16"
   },
   {
    "t": "wait",
