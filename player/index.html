@@ -1357,17 +1357,9 @@
     function isBeamRifleFx(e) {
       return !!e && e.t === 'fx' && (e.kind === 'beamRifle' || e.kind === 'beam' || e.kind === 'beamFire');
     }
-    /* ●ビームライフルの構え保持: 表示中のソードケインを構え絵・右下揃えの
-       構図に固定する。脚本で（構え）が省略された入り（□ソードケイン↖5 等）でも
-       立ち姿に戻らず、続く移動・退場行（□ソードケイン↘10 等）も指定が無ければ
-       この構えのまま引く。場面が変われば items ごと消えるので持ち越さない */
-    function applyBeamRiflePose(items) {
-      if (!EP || !EP.msReady || !EP.msReady.swordcane) return;
-      for (var n = 0; n < items.length; n++) {
-        var m = items[n];
-        if (m.ms === 'swordcane' && m.bright == null && !m.boomPose) { m.pose = 'ready'; m.anchorBR = true; }
-      }
-    }
+    /* ソードケイン(構え)は別絵 swordcane_ready として通常の絵表示経路で出す
+       （2026-12-12）。●ビームライフルで無印ソードケインを構えへ差し替える
+       強制処理は廃止した。構えで撃つ場面は脚本の □ソードケイン(構え) が決める */
     function activeMs(i) {
       var items = [];
       function addMs(e, at) {
@@ -1487,7 +1479,6 @@
         else if (e.t === 'msclear') items = items.filter(function (m) { return m.ms !== e.ms || (e.unit && m.unit !== e.unit) || (e.slot && (m.slot || null) !== e.slot); }); // □（名前）消す: その絵を一瞬で消す（unit 指定時はその個体だけ）
         else if (e.t === 'picclear' || e.t === 'msallclear' || e.t === 'allclear') items = []; // □絵クリア: 絵を全部消す
         else if (e.t === 'boom') { var tg = destroyTarget(e); if (tg) removeOne(tg); }
-        else if (isBeamRifleFx(e)) applyBeamRiflePose(items); // ●ビームライフル: 以後の表示も構えを保持する
         // □人物なし（clear）／□人物クリア（peopleclear）は絵には触れない
       }
       var cur = entryAt(i);
@@ -1540,7 +1531,6 @@
         if (destroying) { destroyKind = 'shatter'; removeOne(destroying); }
       }
       if (cur && cur.t === 'scene') items = [];
-      if (isBeamRifleFx(cur)) applyBeamRiflePose(items); // 撃つ瞬間そのものも構えで見せる
       return { items: items, destroying: destroying, destroyKind: destroyKind, transient: transient };
     }
     /* 全身図も機体も同じ「絵」: 状態は activeMs が同一の経路で管理する（全身図は stageFigures） */
@@ -1667,7 +1657,8 @@
     }
 
     /* ---------- ポーズ絵の差し替え ----------
-       pose:'ready'（構え）は話データの msReady 表、pose:'crouch'（屈み）は
+       pose:'ready'（構え。バーガンディ等）は話データの msReady 表、
+       pose:'crouch'（屈み）は
        話データの msCrouch 表があればそれを、無ければ箱に登録済みの
        ソードケイン屈み絵を使う。pose:'gun'（銃構え）は従来通り通常絵。
        戻り値は解決済みURL（話データ側は読み込み時に解決済み、直書き分はここで解決） */
@@ -1730,7 +1721,7 @@
         if (e && e.t === 'win') { var wa = castOf(e.sp); if (wa) push(wa.img); }
         if (e && e.t === 'figure') { push(figureSrc(e.who)); push(EP.figures.harry); }
         if (e && e.t === 'fx' && e.kind === 'msBoom' && e.ms) push(EP.ms[e.ms]);
-        if (isBeamRifleFx(e) && EP.msReady) push(EP.msReady.swordcane); // ●ビームライフルは構え絵で撃つ
+        if (isBeamRifleFx(e)) push(EP.ms.swordcane_ready); // ●ビームライフルは構え絵（別絵）で撃つ
         if (e && e.t === 'fx' && e.kind === 'cutin' && CUTIN_IMAGES[e.who]) push(CUTIN_IMAGES[e.who]);
         if (e && e.t === 'fx' && e.kind === 'lockon') {
           push('assets/images/common/ef_front.webp');
@@ -2400,7 +2391,6 @@
           // 抜け側の終了点は exitEndFor の幾何で書かれた方向へ取る。
           // 継ぎ目の割合は実際の距離で配分し、所要時間は move.ms 全体を使う。
           // 寸法が測れない場合だけ固定ステップ量に倒す（2区間の最終手段と同じ作法）
-          var REV_DIR = { 'left': 'right', 'right': 'left', 'up': 'down', 'down': 'up', 'up-left': 'down-right', 'up-right': 'down-left', 'down-left': 'up-right', 'down-right': 'up-left' };
           var dd = MOVE_DELTA[item.move.dir] || [0, 0];
           startLaw(img, img, src, 1, function (pm1) {
             var cxp = item.px || 0, cyp = item.py || 0;
@@ -2428,12 +2418,8 @@
           });
         }
       } else {
-        // 止まる移動：矢印方向へ滑り込んで最終位置で止まる
-        var from = item.move.dir === 'left' ? 'translateX(46%)' : item.move.dir === 'right' ? 'translateX(-46%)'
-          : item.move.dir === 'up' ? 'translateY(30%)' : item.move.dir === 'down' ? 'translateY(-30%)' : 'translateX(46%)';
-        img.animate([
-          { transform: from }, { transform: 'translate(0px, 0px)' }
-        ], { duration: dur, easing: 'ease-out' });
+        // 止まる移動（一重矢印の入場）: 全方向とも画面外から入って静止位置で止まる
+        animateLawEntry(img, item, item.px || 0, item.py || 0, item.scale || item.grow || 1, dur);
       }
     }
     /* 表示物の transform（蓄積位置＋拡大）を組み立てる */
@@ -2625,6 +2611,35 @@
       var E = exitEndFor(m, m.cx, m.cy, dir, baseSc);
       var dx = E.x - m.cx, dy = E.y - m.cy;
       return function (p) { return { dx: dx * p, dy: dy * p, s: baseSc + (E.s - baseSc) * p }; };
+    }
+    var REV_DIR = { 'left': 'right', 'right': 'left', 'up': 'down', 'down': 'up', 'up-left': 'down-right', 'up-right': 'down-left', 'down-left': 'up-right', 'down-right': 'up-left' };
+    /* 一重矢印の入場（中央で止まる移動）: 全方向とも画面外から現れる
+       （2026-12-12 作者決定）。← は既定の法則（画面外右・−3%の線・90%）のまま。
+       他方向は通り抜け（pass）の入り側と同じ幾何で、矢印と反対側へ exitEndFor を
+       適用した「実体全体が画面外に出切る点」から静止位置へ入る。
+       寸法が最後まで測れない場合だけ舞台基準の距離で画面外から入れる */
+    function animateLawEntry(img, item, epx, epy, baseSc, dur) {
+      var dir = item.move.dir;
+      startLaw(img, img, msSrcFor(item), baseSc, function (lm) {
+        if (lm && dir === 'left') {
+          img.animate(lawFrames(lm, epx, epy, lawLeftIn(lm, baseSc), null),
+            { duration: dur, easing: 'linear' });
+        } else if (lm) {
+          var S = exitEndFor(lm, lm.cx, lm.cy, REV_DIR[dir] || 'right', baseSc);
+          var sdx = S.x - lm.cx, sdy = S.y - lm.cy;
+          img.animate(lawFrames(lm, epx, epy, function (q) {
+            return { dx: sdx * (1 - q), dy: sdy * (1 - q), s: S.s + (baseSc - S.s) * q };
+          }, null), { duration: dur, easing: 'linear' });
+        } else {
+          var dl = MOVE_DELTA[dir] || [-34, 0];
+          var ox = dl[0] ? (dl[0] > 0 ? -62 : 62) : 0;
+          var oy = dl[1] ? (dl[1] > 0 ? -62 : 62) : 0;
+          img.animate([
+            { transform: msTransform(item, epx, epy, baseSc) + ' translate(' + ox + 'vw, ' + oy + 'vh)' },
+            { transform: msTransform(item, epx, epy, baseSc) }
+          ], { duration: dur, easing: 'ease-out' });
+        }
+      });
     }
     /* ============ 「+」接近と複合形の正構造（実験室で実機確定した物） ============
        全位置は slice で見えている領域 visRegion から計算し、拡大率は高さの
@@ -2837,28 +2852,8 @@
           }
         });
       } else if (item.move && !item.pass) {
-        // ← の入り（特記なき場合）は既定の法則: 画面外右・−3%の線・90% から中央で止まる。
-        // 寸法が最後まで取れない時だけ従来の滑り込みに倒す
-        if (item.move.dir === 'left') {
-          startLaw(img, img, msSrcFor(item), baseSc, function (lm) {
-            if (lm) {
-              img.animate(lawFrames(lm, epx, epy, lawLeftIn(lm, baseSc), null),
-                { duration: item.move.ms || 1000, easing: 'linear' });
-            } else {
-              var dl = MOVE_DELTA[item.move.dir] || [-34, 0];
-              img.animate([
-                { transform: msTransform(item, epx - dl[0] * 1.35, epy - dl[1] * 1.35, baseSc) },
-                { transform: msTransform(item, epx, epy, baseSc) }
-              ], { duration: item.move.ms || 1000, easing: 'ease-out' });
-            }
-          });
-        } else {
-          var dl2 = MOVE_DELTA[item.move.dir] || [-34, 0];
-          img.animate([
-            { transform: msTransform(item, epx - dl2[0] * 1.35, epy - dl2[1] * 1.35, baseSc) },
-            { transform: msTransform(item, epx, epy, baseSc) }
-          ], { duration: item.move.ms || 1000, easing: 'ease-out' });
-        }
+        // 一重矢印の入場は全方向とも画面外から、中央（静止位置）で止まる
+        animateLawEntry(img, item, epx, epy, baseSc, item.move.ms || 1000);
       } else if (item.enter === 'rise') {
         // コロニーの浮上: 舞台基準の距離を下からせり上がる（不透明度は終始100%。
         // 旧実装は 0.2→1 の透明度ランプ＋要素比の小さな上昇でフェイドに見えた）
@@ -3114,7 +3109,7 @@
           // 行を先に舞台（layer3）へ接続してから各機体の動きを開始する（drawDisp と同じ順序）。
           // 未接続の要素は寸法が測れず、法則の開始が遅延した挙句に棄却されてしまう
           layer3El.appendChild(row);
-          rowItems.forEach(function (item) {
+          rowItems.forEach(function (item, itemIdx) {
             if (item.anchorBR) return;
             var cls = msSizeClass(item.size);
             var itemSrc = msSrcFor(item);
@@ -3127,6 +3122,7 @@
               primeImg(im, itemSrc);
               var bfB = brightCss(item.bright); if (bfB) im.style.filter = bfB;
               if (item.scale && item.scale !== 1) wrapB.style.transform = 'scale(' + item.scale + ')';
+              wrapB.style.zIndex = String(itemIdx + 1); // 出た順が前後関係（後の絵が手前）
               wrapB.appendChild(im);
               wrapB.appendChild(makeExplosion(false, true));
               row.appendChild(wrapB);
@@ -3139,9 +3135,10 @@
               (function (el2, u) { el2.addEventListener('load', function () { noteNatural(u, el2); }); })(img, itemSrc);
               primeImg(img, itemSrc);
               var bfR = brightCss(item.bright); if (bfR) img.style.filter = bfR;
+              img.style.zIndex = String(itemIdx + 1); // 出た順が前後関係（後の絵が手前）
               row.appendChild(img);
-              // 右下揃えでない構え絵でも、ビームの銃口はこの絵から取る
-              if (item.ms === 'swordcane' && item.pose === 'ready') caneStageEl = img;
+              // 構え絵（別絵）が通常表示の場合も、ビームの銃口はこの絵から取る
+              if (item.ms === 'swordcane_ready') caneStageEl = img;
               applyMsMotion(img, item);
             }
           });
@@ -3161,7 +3158,9 @@
             if (e && e.t === 'boom') animateFxMove(shBox, e.move, shBox.style.transform);
           }
         }
-        // 右下揃えの機体（ソードケイン構え等）：絵の右端・下端を舞台の右下隅に合わせる
+        // 右下揃えの機体（ソードケイン(構え)等）：絵の右端・下端を舞台の右下隅に合わせる。
+        // 前後関係は右下揃えかどうかで決めず、出た順（rowItems の順）で決める。
+        // これが無いと右下揃えの絵が常に最前面になり、後から出た残骸が背後に隠れる
         msState.items.forEach(function (item) {
           if (!item.anchorBR) return;
           var aImg = document.createElement('img');
@@ -3170,8 +3169,9 @@
           aImg.style.cssText = 'position:absolute; right:0; bottom:0; height:' + msHeightPct(item.size) + '; width:auto; max-width:88%; object-fit:contain;';
           primeImg(aImg, msSrcFor(item));
           var bfA = brightCss(item.bright); if (bfA) aImg.style.filter = bfA;
+          aImg.style.zIndex = String(rowItems.indexOf(item) + 1);
           layer3El.appendChild(aImg);
-          if (item.ms === 'swordcane' && item.pose === 'ready') caneStageEl = aImg;
+          if (item.ms === 'swordcane_ready') caneStageEl = aImg;
           applyMsMotion(aImg, item);
         });
         // 通り過ぎる絵（移動記法の pass）・退場する絵・スクロールする絵・
@@ -3261,7 +3261,7 @@
           if (item.composite) pImg.style.transform = msTransform(item, item.px || 0, item.py || 0, 1);
           var bfP = brightCss(item.bright); if (bfP) pImg.style.filter = bfP;
           layer3El.appendChild(pImg);
-          if (item.ms === 'swordcane' && item.pose === 'ready') caneStageEl = pImg;
+          if (item.ms === 'swordcane_ready') caneStageEl = pImg;
           animateMsMove(pImg, item);
         });
         if (e && e.t === 'boom' && !msState.destroying) { var bWrap = makeExplosion(!!e.big, false); layer3El.appendChild(bWrap); animateFxMove(bWrap, e.move, ''); }
@@ -5187,6 +5187,13 @@
       bt.type = 'button';
       bt.addEventListener('click', function () { backToTitle(); });
       wrap.appendChild(bt);
+      var br = el('button', 'pbtn', '最新データに更新（セーブ消去）');
+      br.type = 'button';
+      br.addEventListener('click', function () {
+        playClick();
+        openConfirm('セーブ（進行と読了）を消して、最新データを読み直しますか？設定は消えません。', refreshLatestData);
+      });
+      wrap.appendChild(br);
       body.appendChild(wrap);
     }
     function renderAdminPanel(body) {
@@ -5358,20 +5365,43 @@
       body.appendChild(wrap);
     }
     $('panelClose').addEventListener('click', function () { closePanel(); });
-    /* 「↻ はじめから」: 必ず確認文を出し、承認された場合のみ先頭へ戻る */
+    /* 確認ダイアログ: 「↻ はじめから」とリフレッシュで共用する。
+       必ず確認文を出し、承認された場合のみ実行する */
     var confirmOpen = false;
-    function openConfirm() {
+    var confirmAction = null;
+    function openConfirm(msg, action) {
       confirmOpen = true;
+      confirmAction = action || function () { startAt(0); };
+      $('confirmMsg').textContent = msg || 'はじめから読み直しますか？';
       clearStageTimer(); clearAutoTimer(); clearWaitTimer();
       $('confirmBox').style.display = 'flex';
     }
     function closeConfirm() {
       confirmOpen = false;
+      confirmAction = null;
       $('confirmBox').style.display = 'none';
       if (screen === 'game' && !overlay) { scheduleStage(); scheduleWait(); maybeAuto(); }
     }
+    /* リフレッシュ: セーブ（進行＋読了。旧形式の読み替え元も含む）だけを消し、
+       版印を現在時刻に替えて読み直す。設定（gg-settings）と管理モードは消さない */
+    function refreshLatestData() {
+      try {
+        localStorage.removeItem(SAVE_KEY_V2);
+        localStorage.removeItem(SAVE_KEY);
+        localStorage.removeItem(LEGACY_SAVE_KEY);
+        localStorage.removeItem(CLEARED_KEY);
+      } catch (e) {}
+      storeCache = null;
+      var u = new URL(location.href);
+      u.searchParams.set('v', String(Date.now()));
+      location.replace(u.toString());
+    }
     $('btnRestart').addEventListener('click', function () { if (screen === 'game' && !overlay) openConfirm(); });
-    $('confirmYes').addEventListener('click', function () { closeConfirm(); startAt(0); });
+    $('confirmYes').addEventListener('click', function () {
+      var action = confirmAction;
+      closeConfirm();
+      if (action) action();
+    });
     $('confirmNo').addEventListener('click', function () { closeConfirm(); });
     $('btnAuto').addEventListener('click', function () { setAutoMode(!autoMode); });
     $('btnAudio').addEventListener('click', function () { openPanel('audio'); });
