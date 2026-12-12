@@ -66,10 +66,10 @@
   "settlement": "assets/images/ep1/bg_settlement.webp",
   "odysseia": "assets/images/common/odysseia.webp",
   "suzaku": "assets/images/ep2/b_suzaku02.webp",
-  "zangai": "assets/images/common/ef_zangai_arm.webp"
+  "zangai": "assets/images/common/ef_zangai_arm.webp",
+  "swordcane_ready": "assets/images/common/swordcane_ready.webp"
  },
  "msReady": {
-  "swordcane": "assets/images/common/swordcane_ready.webp",
   "burgundy": "assets/images/common/ms_bourgogne_3.webp",
   "bordeaux": "assets/images/common/t_bordeaux04.webp"
  },
@@ -81,7 +81,8 @@
   "settlement": "セツルメント",
   "odysseia": "オデッセイア",
   "suzaku": "スザク",
-  "zangai": "残骸"
+  "zangai": "残骸",
+  "swordcane_ready": "ソードケイン(構え)"
  },
  "figures": {
   "euniceFull": "assets/images/common/t_eunice03.webp",
@@ -1965,9 +1966,8 @@
   },
   {
    "t": "ms",
-   "ms": "swordcane",
+   "ms": "swordcane_ready",
    "tx": "ソードケイン(構え)←5",
-   "pose": "ready",
    "move": {
     "dir": "left",
     "ms": 500
@@ -1987,9 +1987,8 @@
   },
   {
    "t": "ms",
-   "ms": "swordcane",
+   "ms": "swordcane_ready",
    "tx": "ソードケイン(構え)↘10",
-   "pose": "ready",
    "move": {
     "dir": "down-right",
     "ms": 1000
@@ -2068,9 +2067,8 @@
   },
   {
    "t": "ms",
-   "ms": "swordcane",
+   "ms": "swordcane_ready",
    "tx": "ソードケイン(構え)↖5",
-   "pose": "ready",
    "move": {
     "dir": "up-left",
     "ms": 500
@@ -2083,9 +2081,8 @@
   },
   {
    "t": "ms",
-   "ms": "swordcane",
+   "ms": "swordcane_ready",
    "tx": "ソードケイン(構え)↘5",
-   "pose": "ready",
    "move": {
     "dir": "down-right",
     "ms": 500
@@ -2147,9 +2144,8 @@
   },
   {
    "t": "ms",
-   "ms": "swordcane",
+   "ms": "swordcane_ready",
    "tx": "ソードケイン(構え)↖5",
-   "pose": "ready",
    "move": {
     "dir": "up-left",
     "ms": 500
@@ -2369,9 +2365,8 @@
   },
   {
    "t": "ms",
-   "ms": "swordcane",
+   "ms": "swordcane_ready",
    "tx": "ソードケイン(構え)↖10",
-   "pose": "ready",
    "move": {
     "dir": "up-left",
     "ms": 1000
