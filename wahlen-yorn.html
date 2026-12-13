@@ -311,6 +311,7 @@ var ARMOR_SP=[["聖騎士の鎧","VIT+AGI"],["大地の鎧","VIT*0.8"],["幸運�
 var ITEM_DEFS=[
  {id:"seal",name:"勇者の印",desc:"特別な品。鍛冶屋・防具屋・神殿・教会で別の物と交換できる。商人ギルドでは500枚で売れる。"},
  {id:"rabbit",name:"ラビットフット",desc:"逃走が必ず成功する。"},
+ {id:"rope",name:"万能ロープ",desc:"落とし穴に落ちず、安全に降りられる。縦穴も無事に登れる。"},
  {id:"thiefking",name:"盗賊王の鍵",desc:"鍵も罠も両方無効化する。永続。宝箱を100%安全に開けられる。"},
  {id:"masterkey",name:"マスターキー",desc:"全ての鍵を開けられる。罠は防がない。永続。"},
  {id:"remover",name:"リムーバー",desc:"全ての罠を解除できる。鍵は開けない。永続。"},
@@ -905,6 +906,21 @@ function crackPath(ctx,px,py,r){
 /* 歩数シード：一歩進むたびに増える。地の色（r1）はエリア＋タイル位置で固定し、
    装飾チップ（草の房・小石・ひび等）の有無と配置だけを歩数で変える */
 var tileStep=0;
+/* タイルの描き込み（v53）：斑点・小石・縁の明暗・ひびを決定的に重ね、質感の細かさを倍にする */
+function tileDetail(ctx,tx,ty,seed){
+ var px=tx*32, py=ty*32;
+ for(var i=0;i<16;i++){
+  var hx=thash(tx*17+i,ty*13+i,seed+i*7), hy=thash(tx*11+i,ty*19+i,seed+100+i*11);
+  ctx.fillStyle=i%3===0?"rgba(255,255,255,0.13)":"rgba(0,0,0,0.16)";
+  ctx.fillRect(px+2+hx*27,py+2+hy*27,i%4===0?3:2,1.6);
+ }
+ ctx.fillStyle="rgba(255,255,255,0.10)"; ctx.fillRect(px,py,32,1.6); ctx.fillRect(px,py,1.6,32);
+ ctx.fillStyle="rgba(0,0,0,0.18)"; ctx.fillRect(px,py+30.4,32,1.6); ctx.fillRect(px+30.4,py,1.6,32);
+ var r=thash(tx,ty,seed+777);
+ if(r<0.35){ ctx.fillStyle="rgba(0,0,0,0.22)"; ctx.beginPath(); ctx.ellipse(px+7+r*50,py+9+thash(tx,ty,seed+778)*16,3.2,2,0.4,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,0.20)"; ctx.fillRect(px+5+r*50,py+7+thash(tx,ty,seed+778)*16,3,1.4); }
+ if(r>0.72){ ctx.strokeStyle="rgba(0,0,0,0.30)"; ctx.lineWidth=0.9; crackPath(ctx,px,py,thash(tx,ty,seed+779)); }
+}
 function drawTile(ctx,tx,ty,area){
  var px=tx*32, py=ty*32;
  var r1=thash(tx,ty,area*7+1);
@@ -991,6 +1007,7 @@ function drawTile(ctx,tx,ty,area){
   }
   if(r4<0.3){ ctx.strokeStyle="rgba(255,90,31,0.45)"; ctx.lineWidth=1; crackPath(ctx,px,py,r1); }
  }
+ tileDetail(ctx,tx,ty,area*31+5);
 }
 /* ダンジョン内のタイル：エリアごとに、そのダンジョンらしい地面を描く（汎用の暗転＋アーチは使わない） */
 /* ダンジョンの迷路レイアウト（10×7。v39で道幅を2マスに広げた）：壁タイル■と道タイル□の配置で迷路の道を作る。
@@ -1024,6 +1041,7 @@ function drawDungeonWall(ctx,px,py,area,r1,r2,r3,r4){
  ctx.strokeStyle=c[1]; ctx.lineWidth=1; ctx.strokeRect(px+0.5,py+0.5,31,31);
  if(area===6&&r2<0.4){ ctx.fillStyle="#8fd8ff"; ctx.beginPath(); ctx.moveTo(px+22,py+16); ctx.lineTo(px+24,py+8); ctx.lineTo(px+26,py+16); ctx.closePath(); ctx.fill(); }
  if(area===3&&r3<0.35){ ctx.fillStyle="#4d7a52"; ctx.fillRect(px+4+r2*18,py+24,7,3); }
+ tileDetail(ctx,px/32,py/32,area*41+9);
 }
 function drawDungeonTile(ctx,tx,ty,area){
  var px=tx*32, py=ty*32;
@@ -1079,6 +1097,7 @@ function drawDungeonTile(ctx,tx,ty,area){
   ctx.fillStyle="#4a4e57"; ctx.fillRect(px+3+r3*22,py+3+r4*22,3,2);
   if(r2<0.16){ ctx.strokeStyle="#a02c1e"; ctx.lineWidth=2; crackPath(ctx,px,py,r3); }
  }
+ tileDetail(ctx,tx,ty,area*43+13);
 }
 /* 街道のレンガ敷き（灰色）：8pxの段と、段ごとに半分ずらした縦目地がタイル間で繋がる */
 function drawBrick(ctx,px,py,r1,r2,r3,r4){
@@ -1102,6 +1121,7 @@ function drawRoadTile(ctx,tx,ty){
  var r1=thash(tx,ty,3);
  var r2=thash(tx,ty,5+tileStep*131), r3=thash(tx,ty,7+tileStep*197), r4=thash(tx,ty,9+tileStep*251);
  drawBrick(ctx,px,py,r1,r2,r3,r4);
+ tileDetail(ctx,tx,ty,17);
 }
 /* 食料発見の絵：エリアごとに違う食料を描く */
 function drawFood(ctx,area){
@@ -1341,33 +1361,50 @@ function drawAreaTileAt(ctx,tx,ty,area){
  else drawTile(ctx,tx,ty,area);
 }
 
-/* 移動予告の階段タイル（v52）：道の代わりに上階段／下階段を描く。街（居住区）へは道のまま。
-   中央2列×下段3行で一つの階段として繋がるよう、行位置（ty）で明暗を連続させる */
-function drawStairTile(ctx,tx,ty,down){
- var px=tx*32, py=ty*32, row=ty-4; /* 予告下段の何行目か（0..2） */
- /* 階段室の壁（左右の端だけ側壁、中央の境目は開く） */
- ctx.fillStyle=down?"#3d444d":"#565f69"; ctx.fillRect(px,py,32,32);
- if(tx===4){ ctx.fillStyle="#2c323a"; ctx.fillRect(px,py,4,32); ctx.fillStyle="#6d7885"; ctx.fillRect(px+4,py,2,32); }
- if(tx===5){ ctx.fillStyle="#2c323a"; ctx.fillRect(px+28,py,4,32); ctx.fillStyle="#6d7885"; ctx.fillRect(px+26,py,2,32); }
- /* 段：1タイルに4段。下階段は下へ行くほど暗く、上階段は上へ行くほど明るい */
- for(var i=0;i<4;i++){
-  var t=(row*4+i)/11; /* 階段全体での位置 0（上）..1（下） */
-  var light=down?(0.62-0.42*t):(0.30+0.45*(1-t));
-  var base=Math.round(70+120*light);
-  ctx.fillStyle="rgb("+base+","+(base+6)+","+(base+14)+")";
-  ctx.fillRect(px+6,py+i*8,20,8);
-  ctx.fillStyle="rgba(255,255,255,0.28)"; ctx.fillRect(px+6,py+i*8,20,2); /* 踏み面の明部 */
-  ctx.fillStyle="rgba(0,0,0,0.38)"; ctx.fillRect(px+6,py+i*8+6,20,2); /* 蹴込みの影 */
- }
- /* 奥の明かり／闇：上階段の最上段は光、下階段の最下段は闇 */
- if(!down&&row===0){ ctx.fillStyle="rgba(255,244,200,0.55)"; ctx.fillRect(px+6,py,20,7); }
- if(down&&row===2){ ctx.fillStyle="rgba(0,0,0,0.55)"; ctx.fillRect(px+6,py+25,20,7); }
- /* 方向の矢羽根（中央の境目を跨いで一つの印になるよう半分ずつ） */
- if(row===1){
-  ctx.fillStyle=down?"#ffd94a":"#bffbff";
-  var ay=py+(down?10:22), dir=down?1:-1;
-  if(tx===4){ ctx.beginPath(); ctx.moveTo(px+32,ay+8*dir); ctx.lineTo(px+14,ay-4*dir); ctx.lineTo(px+32,ay-4*dir); ctx.closePath(); ctx.fill(); }
-  else { ctx.beginPath(); ctx.moveTo(px,ay+8*dir); ctx.lineTo(px+18,ay-4*dir); ctx.lineTo(px,ay-4*dir); ctx.closePath(); ctx.fill(); }
+/* 移動予告の階段グラフィック（v53）：タイルではなく、ヨルンの横・画面右に階段そのものを出す。
+   登り階段は右上へ上がり、下階段は右下の闇へ降りていく */
+function drawStairsGraphic(ctx,down){
+ if(!down){
+  /* 奥の光と扉枠 */
+  ctx.fillStyle="rgba(255,240,190,0.85)"; ctx.fillRect(282,38,34,58);
+  ctx.strokeStyle="#3c4652"; ctx.lineWidth=5; ctx.strokeRect(282,38,34,58);
+  ctx.fillStyle="rgba(255,255,255,0.55)"; ctx.fillRect(288,44,8,46);
+  /* 側壁 */
+  ctx.fillStyle="#4b5663"; ctx.beginPath();
+  ctx.moveTo(214,178); ctx.lineTo(214,158); ctx.lineTo(282,84); ctx.lineTo(282,178); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="rgba(0,0,0,0.20)"; ctx.beginPath();
+  ctx.moveTo(214,178); ctx.lineTo(282,104); ctx.lineTo(282,178); ctx.closePath(); ctx.fill();
+  /* 段：手前（左下）から奥（右上）へ */
+  for(var i=0;i<7;i++){
+   var x=212+i*11, y=164-i*11, sh=118+i*13;
+   ctx.fillStyle="rgb("+sh+","+(sh+7)+","+(sh+16)+")";
+   ctx.fillRect(x,y,24,9);
+   ctx.fillStyle="rgba(255,255,255,0.38)"; ctx.fillRect(x,y,24,2.4);
+   ctx.fillStyle="rgba(0,0,0,0.42)"; ctx.fillRect(x,y+6.6,24,2.4);
+   ctx.fillStyle="rgba(0,0,0,0.25)"; ctx.fillRect(x+3,y+3,4,1.6); ctx.fillRect(x+14,y+4,5,1.4);
+  }
+  /* 手すり */
+  ctx.strokeStyle="#2e3742"; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(210,150); ctx.lineTo(284,76); ctx.stroke();
+  ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(222,150); ctx.lineTo(222,166); ctx.moveTo(252,120); ctx.lineTo(252,136); ctx.stroke();
+ } else {
+  /* 右下の降り口：縁石と闇 */
+  ctx.fillStyle="#39424c"; ctx.fillRect(208,138,108,82);
+  ctx.fillStyle="#11151b"; ctx.fillRect(216,146,92,68);
+  ctx.strokeStyle="#778392"; ctx.lineWidth=3; ctx.strokeRect(208,138,108,82);
+  ctx.fillStyle="rgba(255,255,255,0.18)"; ctx.fillRect(208,138,108,4); ctx.fillRect(208,138,4,82);
+  /* 段：左上から右下の闇へ、下るほど暗く */
+  for(var j=0;j<6;j++){
+   var x2=214+j*13, y2=150+j*10, sh2=132-j*18;
+   ctx.fillStyle="rgb("+sh2+","+(sh2+6)+","+(sh2+13)+")";
+   ctx.fillRect(x2,y2,30,9);
+   ctx.fillStyle="rgba(255,255,255,0.30)"; ctx.fillRect(x2,y2,30,2.2);
+   ctx.fillStyle="rgba(0,0,0,0.55)"; ctx.fillRect(x2,y2+6.8,30,2.2);
+  }
+  ctx.fillStyle="rgba(0,0,0,0.72)"; ctx.fillRect(278,192,30,22);
+  /* 縁のひびと小石 */
+  ctx.strokeStyle="rgba(0,0,0,0.45)"; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(214,142); ctx.lineTo(228,150); ctx.lineTo(240,146); ctx.stroke();
+  ctx.fillStyle="#8b96a3"; ctx.fillRect(300,132,7,5); ctx.fillRect(224,132,5,4);
  }
 }
 function previewStairDown(next){
@@ -1378,11 +1415,9 @@ function previewStairDown(next){
 /* 予告の下段（次のエリア側）：次のエリアが街道なら今のエリアを地に道を通し、
    今が街道ならB案として次のエリアを地に道を通す（次のエリアに道が通った絵） */
 function drawPreviewNextTile(ctx,tx,ty,next){
- if(next===0){ /* 街へは道のまま（v52） */
+ if(next===0&&G.area!==1){ /* 街へは道のまま。ただしB1から地上の街へは登り階段（v53） */
   if(tx===4||tx===5)drawRoadTile(ctx,tx,ty); else drawTile(ctx,tx,ty,G.area===0?(G.fromArea||1):G.area);
- } else if(tx===4||tx===5){ /* 移動前の道は廃止し、上階段／下階段を表示（v52） */
-  drawStairTile(ctx,tx,ty,previewStairDown(next));
- } else drawTile(ctx,tx,ty,next);
+ } else drawTile(ctx,tx,ty,next===0?1:next);
 }
 function drawScene(){
  if(!G)return;
@@ -1400,7 +1435,7 @@ function drawScene(){
   if(G.inDungeon){ drawDungeonTile(ctx,tx,ty,G.area); continue; }
   if(prev!=null){
    if(ty<4)drawAreaTileAt(ctx,tx,ty,G.area); /* 上段：今までのエリア（街道なら今の街道の絵） */
-   else if(G._previewDungeon){ if(tx===4||tx===5)drawStairTile(ctx,tx,ty,true); else drawDungeonTile(ctx,tx,ty,AREAS.length-1); } /* 下段：魔王城の石畳＋下階段（v52） */
+   else if(G._previewDungeon){ drawDungeonTile(ctx,tx,ty,AREAS.length-1); } /* 下段：魔王城の石畳（下階段は右下のグラフィック・v53） */
    else drawPreviewNextTile(ctx,tx,ty,prev); /* 下段：次のエリア */
    continue;
   }
@@ -1409,6 +1444,11 @@ function drawScene(){
    continue;
   }
   drawTile(ctx,tx,ty,G.area);
+ }
+ if(prev!=null){
+  if(G._previewDungeon)drawStairsGraphic(ctx,true);
+  else if(prev===0){ if(G.area===1)drawStairsGraphic(ctx,false); }
+  else drawStairsGraphic(ctx,previewStairDown(prev));
  }
  if(G.scene==="temple")drawTemple(ctx);
  else if(G.scene==="person"){ var pp=PERSON_PALS[G._personKind]||PAL_PERSON;
@@ -1599,12 +1639,13 @@ function exitDungeon(){
 function dungeonEntrance(){
  var a=AREAS[G.area];
  G.scene="dungeonGate"; /* ゲート状の表示は入り口と出口だけに出す */
- askPair(a.dungeon+"の入口がある。入りますか？",a.dungeon+"の入口がある。通り過ぎますか？",
+ log("隠し通路を見つけた！ 奥は"+a.dungeon+"だ。","info");
+ askPair("隠し通路の奥へ進みますか？","隠し通路を通り過ぎますか？",
   function(){ G.inDungeon=true; log(a.dungeon+"に入った。中の食料消費は半分だ。","info");
    /* 依頼所のダンジョン探索クエスト：受けたエリアのダンジョンに入った時点で達成 */
    questHit("dungeon",G.area===(G.quest?G.quest.area:-1));
    dungeonPrompt(); },
-  function(){ log("入口は通り過ぎた。","sys"); movePrompt(); });
+  function(){ log("隠し通路は通り過ぎた。","sys"); movePrompt(); });
 }
 /* 非常食チェーン：食料が尽きた時（消費のタイミングで食料が0の時）に自動で発動し、食料を上限まで回復する。
    非常食は消え、圧縮非常食は非常食に、超圧縮非常食は圧縮非常食に変わる。発動したら true */
@@ -1762,7 +1803,7 @@ function stepEvent(forceEvent,accUsed){
  if(G.area===0){
    /* 街道：「何も起こらない」17%（v36で20%→17%に下げ、空いた3%は施設に回した＝施設は約41.8%→約44.8%）。
       新イベント「街の終わり」に5%を当てる。
-      イベント帯の内訳は比率 エリア表示208：施設448：行商人41：人41：道に迷った21：ワープホール21（合計780）
+      イベント帯の内訳は比率 エリア表示208：施設448：行商人41：人41：道に迷った10：縦穴11：ワープホール10：落とし穴11（合計780、v53）
       で配分する。モンスター・泉・宝箱・食料発見・安全地帯・ダンジョンは出ない */
    /* クエストを達成しているが未報告の間だけ、「何も起こらない」17%→12%にし、差分の10%を
       依頼所の出現（施設抽選とは別枠）に回す。街の終わり5%はその間も据え置きで、
@@ -1777,13 +1818,15 @@ function stepEvent(forceEvent,accUsed){
    else if(er<656*kU){ facilityEvent(); }
    else if(er<697*kU){ merchantEvent(); }
    else if(er<738*kU){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else personEvent(); }
-   else if(er<759*kU){ lostEvent(); }
-   else if(er<kBand){ warpEvent(); }
+   else if(er<748*kU){ lostEvent(); }
+   else if(er<759*kU){ shaftEvent(); }
+   else if(er<769*kU){ warpEvent(); }
+   else if(er<kBand){ pitEvent(); }
    else if(er<kBand+streetP){ streetEndEvent(); }
    else { facQuestOffice(); }
    render(); return;
  }
- /* フィールドのイベント帯：エリア表示10%／敵 enc／宝箱1%／食料3%／泉2%／安全地帯1%／行商人1%／人1%／ダンジョン入口2%（仮置き）／道に迷った2%／ワープホール2%
+ /* フィールドのイベント帯：エリア表示10%／敵 enc／宝箱1%／食料3%／泉2%／安全地帯1%／行商人1%／人1%／ダンジョン入口2%（仮置き）／道に迷った1%／縦穴1%／ワープホール1%／落とし穴1%（v53）
     （宝箱は3%→1%に下げ、空いた2%は「何も起こらない」へ戻した。ダンジョンの宝箱3%は据え置き） */
  var band=0.42+(G.area-1)*0.02, nothing=1-band; /* 謎の泉2%は「何も起こらない」から削る（v33） */
  if(forceEvent){ er=Math.random()*band; } /* 反転問いの n： 「何も起こらない」を除いたイベント抽選 */
@@ -1799,8 +1842,10 @@ function stepEvent(forceEvent,accUsed){
  else if(er<0.20+enc){ merchantEvent(); }
  else if(er<0.21+enc){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else personEvent(); }
  else if(er<0.23+enc){ dungeonEntrance(); }
- else if(er<0.25+enc){ lostEvent(); }
- else { warpEvent(); }
+ else if(er<0.24+enc){ lostEvent(); }
+ else if(er<0.25+enc){ shaftEvent(); }
+ else if(er<0.26+enc){ warpEvent(); }
+ else { pitEvent(); }
  render();
 }
 /* 街道イベント「街の終わり」：問いなしで強制的に街道を抜け、行き先は通常の移動と同じ抽選で決まる */
@@ -1970,7 +2015,7 @@ function areaSighting(){
  var d=rollDestination();
  var name=destLabel(d);
  G._preview=d.area; G._previewDungeon=!!d.dungeon; /* 予告中はタイルの分割表示で行き先を描く。魔王城はエリア番号が魔界と同じなので、ダンジョンの区別も一緒に持つ */
- log("階段がある。この先は、"+name+"だ。","info");
+ log((d.area===0&&G.area!==1?"道がある。この先は、":"階段がある。この先は、")+name+"だ。","info");
  askPair("進みますか？",hereName()+"に戻りますか？",
    function(){ G._preview=null; G._previewDungeon=false; if(d.dungeon){ G.fromArea=G.area; enterMaoujou(); return; } G.fromArea=G.area; G.area=d.area; G._foodFrac=0; log(name+(d.area===0?"":"エリア")+"に足を踏み入れた。","info"); movePrompt(); },
    function(){ G._preview=null; G._previewDungeon=false; log(hereName()+"に戻った。","sys"); movePrompt(); });
@@ -1998,6 +2043,61 @@ function warpEvent(){
    movePrompt();
   },
   function(){ log("ワープホールは無視した。","sys"); movePrompt(); });
+}
+/* 現在の階層（街道は入ってきた階層基準） */
+function curFloor(){ return G.area===0?(G.fromArea||1):G.area; }
+/* 階層移動の共通処理。target=0は地上の街、dungeon=trueは魔王城（B7裏ダンジョン） */
+function moveToFloor(target,dungeon,msg){
+ G.fromArea=G.area; G._foodFrac=0;
+ if(dungeon){ enterMaoujou(); return; }
+ G.area=target; G.inDungeon=false;
+ log(msg||(hereName()+"に着いた。"),"info");
+ G.scene="field"; movePrompt(); render();
+}
+function fallDamage(){
+ var d=Math.max(1,Math.ceil(G.maxhp*0.10)); G.hp-=d;
+ log("HPが "+d+" 減った。","bad");
+ if(G.hp<=0){ onDeath(null); return false; }
+ return true;
+}
+/* 落とし穴（v53・1%）：罠と同じ回避判定（1/400をAGI回試行）。成功／万能ロープなら
+   「安全に降りますか？」と問え、降りてもHPは失わない。失敗は強制落下でHP10%を失い1階層下へ */
+function pitEvent(){
+ var cur=curFloor(), target=cur+1, dungeon=cur>=AREAS.length-1;
+ if(hasItem("rope")){
+  log("落とし穴だ！ しかし万能ロープがある。","warn");
+  askPair("安全に降りますか？","この階層に留まりますか？",
+   function(){ log("万能ロープで安全に降りた。","good"); moveToFloor(target,dungeon,dungeon?null:hereNameAfter(target)+"に降りた。"); },
+   function(){ log("この階層に留まった。","sys"); movePrompt(); });
+  return;
+ }
+ if(trial(400,eff("AGI"))){
+  SFX.evade(); log("落とし穴だ！ 間一髪で回避した。","warn");
+  askPair("安全に降りますか？","この階層に留まりますか？",
+   function(){ log("慎重に降りた。","good"); moveToFloor(target,dungeon,dungeon?null:hereNameAfter(target)+"に降りた。"); },
+   function(){ log("この階層に留まった。","sys"); movePrompt(); },
+   "降りてもHPは失わない");
+ } else {
+  log("落とし穴だ！ 回避できずに落ちた！","bad");
+  if(!fallDamage()){ render(); return; }
+  moveToFloor(target,dungeon,dungeon?null:hereNameAfter(target)+"に落ちた。");
+ }
+}
+function hereNameAfter(area){ return area===0?"地上の街":AREAS[area].name; }
+/* 縦穴（v53・1%）：上に繋がる。登るのは罠解除と同じ判定（1/trapDiffをDEX回試行、型特典あり）。
+   失敗でHP10%を失う。万能ロープがあれば無事に上がれる */
+function shaftEvent(){
+ var cur=curFloor(), target=cur>1?cur-1:0;
+ var depth=Math.max(0,cur-1);
+ var trapDiff=pick(depth<=1?[50]:(depth<=3?[50,70]:(depth<=5?[70,90]:[90,120])));
+ askPair("上に繋がる縦穴がある。登りますか？","上に繋がる縦穴がある。登るのをやめますか？",
+  function(){
+   if(hasItem("rope")){ log("万能ロープで無事に登った。","good"); moveToFloor(target,false,hereNameAfter(target)+"に上がった。"); return; }
+   if(trialP((1/trapDiff)*perkMul(),eff("DEX"))){ log("縦穴を登り切った。","good"); moveToFloor(target,false,hereNameAfter(target)+"に上がった。"); }
+   else { log("登る途中で滑り落ちた！","bad"); if(fallDamage())movePrompt(); render(); }
+  },
+  function(){ log("縦穴は見送った。","sys"); movePrompt(); },
+  hasItem("rope")?"万能ロープで無事に登れる":"登る判定：1/"+trapDiff+" をDEX回試行／失敗でHP10%を失う");
 }
 /* ================= 施設（街道の移動イベント） ================= */
 /* 施設は街道を歩いている時にだけ移動イベントとして発生する。1回のイベントとして完結し、
@@ -3061,7 +3161,7 @@ var CHEST_W=[
 var RARITY_ITEM={
  junk:1,silverbar:1,ration:1,ore3:1,glasskey:1,antitrap:1,
  compRation:2,crystalkey:2,thievstool:2,ore5:2,life:2,sheath:2,repair:2,guard:2,masterkey:2,
- superRation:3,remover:3,digtools:3,phantomtools:3,antimagic:3,kenja:3,corset:3,ore10:3,goldbar:3,gem:3,onsenegg:3,
+ superRation:3,rope:3,remover:3,digtools:3,phantomtools:3,antimagic:3,kenja:3,corset:3,ore10:3,goldbar:3,gem:3,onsenegg:3,
  seal:4,thiefking:4,rabbit:4,doll:4,cloak:4,mayuseki:4,powerb:4,belt:4,kabu:4,hiden:4,selfbook:4,ore30:4,
  houju:5,zukan:5,bomb:5,pass:5,garakuyu:5
 };
