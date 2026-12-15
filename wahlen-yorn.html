@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v68 -->
+<!-- ヴェーレンヨルン v69 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -455,7 +455,7 @@ function newGame(){
   shield:{name:"皮の盾",power:10,sp:null},
   armor:{name:"布の服",power:1,sp:null},
   item:{id:"seal",name:"勇者の印"},
-  area:0, fromArea:1, inDungeon:false, /* v56: スタート位置は地上の街 */ kills:{}, turns:0, wins:0,
+  area:0, fromArea:1, inDungeon:false, deepest:0, /* v56: スタート位置は地上の街 */ kills:{}, turns:0, wins:0,
   quest:null, /* 依頼所のクエスト：{type,area,target,reward,done}。同時に1件だけ */
   capBonus:{STR:0,VIT:0,AGI:0,DEX:0,INT:0,LUK:0}, /* 限界値ボーナス（能力ごと・特典の累積） */
   bossKills:{}, /* エリアごとのボス撃破回数（限界値特典の判定用） */
@@ -2278,9 +2278,11 @@ function rollDestination(stairs){
  /* v65: 階段だけB1と地上の割合を変える。ワープ・迷子・裏ダンジョン出口は現行のまま */
  var adjScale=1;
  if(stairs&&cur===1){
-  if(G.area===0){ streetP=0.85; adjScale=0.07/0.57; }
+  if(G.area===0){ streetP=0.89; adjScale=0.03/0.57; }
   else { streetP=0.55; adjScale=0.37/0.57; }
  }
+ var cap=Math.min(AREAS.length-1,(G.deepest||0)+1); /* v69: 未踏破+1が上限 */
+ if(stairs&&cur>cap)cap=cur;
  var r=Math.random();
  if(r<streetP)return G.area===0?{area:cur}:{area:0};
  r-=streetP;
@@ -2310,6 +2312,9 @@ function rollDestination(stairs){
   ow[byNear[0]]+=0.01; ow[byFar[0]]-=0.01; ow[byNear[1]]+=0.005; ow[byFar[1]]-=0.005;
  }
  others.forEach(function(i){ entries.push({area:i,dungeon:false,w:Math.max(0,ow[i])}); });
+ if(stairs){ entries=entries.filter(function(e){ return e.area<=cap; });
+   var tot=entries.reduce(function(s,e){return s+e.w;},0), rest=1-streetP;
+   if(tot>0)entries.forEach(function(e){ e.w*=rest/tot; }); }
  for(var j=0;j<entries.length;j++){
    if(r<entries[j].w)return {area:entries[j].area,dungeon:entries[j].dungeon};
    r-=entries[j].w;
@@ -2368,10 +2373,11 @@ function warpEvent(){
 /* 現在の階層（街道は入ってきた階層基準） */
 function curFloor(){ return G.area===0?(G.fromArea||1):G.area; }
 /* 階層移動の共通処理。target=0は地上の街、dungeon=trueは大魔王城（B8裏ダンジョン） */
+function noteDeepest(){ var f=curFloor(); if(f>(G.deepest||0))G.deepest=f; }
 function moveToFloor(target,dungeon,msg){
  G.fromArea=G.area; G._foodFrac=0;
  if(dungeon){ enterMaoujou(target); return; }
- G.area=target; G.inDungeon=false;
+ G.area=target; G.inDungeon=false; noteDeepest();
  log(msg||(hereName()+"に着いた。"),"info");
  G.scene="field"; movePrompt(); render();
 }
@@ -2812,8 +2818,8 @@ function facItemShop(){
    乗れば運賃を払って、イベントなしで一気にそのエリアへ移動する。金貨が足りなければ店と同じで乗れないだけ */
 function facCarriage(){
  G.scene="carriage";
- var dest=irnd(1,AREAS.length-1);
- var fare=dest*25;
+ var dest=irnd(1,Math.min(AREAS.length-1,(G.deepest||0)+1));
+ var fare=[0,10,21,33,46,60,75,91,108][dest];
  var dname=AREAS[dest].name;
  log(dname+"直通のゴンドラが来た。運賃は "+fare+"G。","info");
  askPair(dname+"直通のゴンドラが来た。運賃は "+fare+"G。乗りますか？",dname+"直通のゴンドラが来た。運賃は "+fare+"G。見送りますか？",
@@ -2821,7 +2827,7 @@ function facCarriage(){
     if(G.gold<fare){ log("金貨が足りない（"+fare+"枚必要）。ゴンドラには乗れない。","warn"); facilityDone(); }
     else {
       G.gold-=fare; SFX.coin();
-      G.fromArea=G.area; G.area=dest; G.inDungeon=false; G._foodFrac=0;
+      G.fromArea=G.area; G.area=dest; G.inDungeon=false; G._foodFrac=0; noteDeepest();
       log("ゴンドラに揺られて、"+dname+"に到着した。（-"+fare+"G）","good");
       facilityDone();
     }
@@ -3399,7 +3405,7 @@ function personEvent(){
  G._personKind=name;
  log(name+"が立っている。","info");
  /* おたずね者は100%、旅人系は30%で、会話ではなく要求イベントになる */
- if(name==="おたずね者"||(DEMANDERS.indexOf(name)>=0&&Math.random()<(name==="巡礼者"?0.70:0.30))){
+ if(name==="おたずね者"||(DEMANDERS.indexOf(name)>=0&&!(name==="異邦人"&&G.gold<=50)&&Math.random()<(name==="巡礼者"?0.70:0.30))){
    if(demandEvent(name))return;
  }
  askPair(name+"がいる。話しますか？",name+"がいる。無視しますか？",
@@ -3493,7 +3499,7 @@ function personTalk(name){
  }
  if(name==="盗賊娘"){
   if(G.gold<=0){ G.gold+=100; SFX.coin(); log("盗賊娘：「アタイは義賊だからね！」金貨を100枚くれた。","good"); personDone(); return; }
-  if(G.gold<=99){ personDone(); return; }
+  if(G.gold<=99){ log("盗賊娘：「アタイは義賊だからね。貧乏人からは盗らないよ」","info"); personDone(); return; }
   /* v58: 話し掛けると所持金の10〜50%を黙って盗む。メッセージは出ない */
   if(G.gold>0){ var stolen=Math.floor(G.gold*(0.10+Math.random()*0.40)); G.gold-=stolen; }
   personDone(); return;
