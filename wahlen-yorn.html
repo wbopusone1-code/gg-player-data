@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v64 -->
+<!-- ヴェーレンヨルン v65 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -2166,7 +2166,7 @@ function dungeonPathEvent(){
 /* 「地上への道」（任意版3%・v33追加）：行き先を先に示し、進むかどうかを問いで選べる（反転は既存の仕組みに従う）。
    行き先の決め方は強制版と同じ */
 function dungeonPathChoiceEvent(){
- var d=rollDestination();
+ var d=rollDestination(true);
  var name=destLabel(d);
  G.scene="dungeonExit";
  if(d.dungeon)log(name+"へと繋がる道だ。","info");
@@ -2270,10 +2270,16 @@ function trapChain(stage){
    隣接枠を妖精界と分け合い（各24.5%）、「次のエリア」分の+12%も乗って合計36.5%になる。
    街道から出発する時の抽選は、街道の元エリア（入ってきたエリア）の深度で率を決める
    （街道の名称・食料1/3と同じ元エリア基準）。その場合、街道枠が当たれば元エリアへ出る */
-function rollDestination(){
+function rollDestination(stairs){
  var cur=G.area===0?(G.fromArea||1):G.area;
  var depth=Math.max(0,cur-1); /* 0（草原）..6（魔界） */
  var streetP=0.35-0.02*depth;
+ /* v65: 階段だけB1と地上の割合を変える。ワープ・迷子・裏ダンジョン出口は現行のまま */
+ var adjScale=1;
+ if(stairs&&cur===1){
+  if(G.area===0){ streetP=0.75; adjScale=0.17/0.57; }
+  else { streetP=0.55; adjScale=0.37/0.57; }
+ }
  var r=Math.random();
  if(r<streetP)return G.area===0?{area:cur}:{area:0};
  r-=streetP;
@@ -2285,7 +2291,7 @@ function rollDestination(){
    neigh.push({area:cur+1});
  }
  var entries=[];
- var each=0.57/neigh.length, bonus=0.02*depth; /* v62: 他16%→8%、隣接へ */
+ var each=0.57*adjScale/neigh.length, bonus=(stairs&&cur===1)?0:0.02*depth; /* v62: 他16%→8%、隣接へ */
  neigh.forEach(function(n){
    var isNext=n.dungeon?(cur>=AREAS.length-1):(n.area===cur+1);
    entries.push({area:n.area,dungeon:!!n.dungeon,w:each+(isNext?bonus:0)});
