@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v62 -->
+<!-- ヴェーレンヨルン v63 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -274,35 +274,35 @@ var STAT_ORDER=["STR","VIT","INT","AGI","DEX","LUK"];
 var STAT_1={STR:"力",VIT:"体",INT:"知",AGI:"速",DEX:"技",LUK:"運"};
 var AREAS=[
  {name:"居住区",dungeon:null,corr:0,hpm:0.6,food:0,special:null,mon:[]},
- {name:"B1地下迷宮",dungeon:"裏・土の洞穴",corr:0,hpm:0.75,food:1,special:"偽勇者",mon:[
+ {name:"B1地下迷宮",dungeon:"隠し通路",corr:0,hpm:0.75,food:1,special:"偽勇者",mon:[
   ["スライム",10],["大イモムシ",15],["ツノウサギ",20],["剣甲虫",30],["鈎ネズミ",35],["Gスパイダー",40],["Gスネーク",45],
   ["ゴブリン",50],["コボルド",55],["オーク",60],["野盗",65],["リザードマン",70],
   ["オーガ",120],["アウルベア",150],["草原の暴君ライオネル",300]]},
- {name:"B2洞穴",dungeon:"裏・渓谷",corr:20,hpm:0.85,food:2,special:"シャドウマン",mon:[
+ {name:"B2洞穴",dungeon:"最奥洞穴",corr:20,hpm:0.85,food:2,special:"シャドウマン",mon:[
   ["砂ネズミ",30],["毒サソリ",42],["ハゲタカ",54],["砂スライム",66],["岩トカゲ",78],["ゴブリナ",90],["ランドフィッシュ",100],
   ["グール",115],["バジリスク",130],["ゴーレム",145],["ナーガ",160],["荒野の盗賊団",175],
   ["キメラ",195],["レッドオーガ",215],["荒野の王ストーンバック",320]]},
- {name:"B3地下森林",dungeon:"裏・鍾乳洞",corr:30,hpm:0.95,food:3,special:"ドッペルゲンガー",mon:[
+ {name:"B3地下森林",dungeon:"裏の迷宮",corr:30,hpm:0.95,food:3,special:"ドッペルゲンガー",mon:[
   ["木の精",40],["シュリーカー",50],["森ネズミ",60],["レッドキャップ",72],["森スライム",84],["ドリアード幼生",96],["リンクス",108],
   ["ウェアウルフ",125],["トレント",140],["ダークエルフ",155],["アルラウネ",170],["グリフォン幼体",185],
   ["ベヒーモス",205],["トロール",225],["森の主グリーンドラゴン",330]]},
- {name:"B4地下火山",dungeon:"裏・火山洞",corr:50,hpm:1.05,food:4,special:"シェイプシフター",mon:[
+ {name:"B4地下火山",dungeon:"秘密の道",corr:50,hpm:1.05,food:4,special:"シェイプシフター",mon:[
   ["ミノタウロス",60],["リッチ",72],["ビッキー",84],["ヒバゴン",96],["ハーピー",108],["フジツボ",120],["ケンタウラ",132],
   ["グリフォン",150],["メデューサ",165],["バーバリアン",180],["ブッチャー",195],["ワイバーン",210],
   ["キマイラ",225],["トラファルガー",240],["天空の覇者ロック鳥",350]]},
- {name:"B5地下砂漠",dungeon:"裏・砂の地下",corr:70,hpm:1.15,food:6,special:"ミラージュモンスター",mon:[
+ {name:"B5地下砂漠",dungeon:"古代帝国",corr:70,hpm:1.15,food:6,special:"ミラージュモンスター",mon:[
   ["ギャラガー",80],["サボテン男",92],["サンドシャーク",104],["エビライダー",116],["ミイラ",128],["バンシー",140],["サルコファガス",152],
   ["サンドワーム",170],["サンドクラブ",185],["リビングデッド",200],["ファントム",215],["イフリート",230],
   ["ジーニー",250],["フェニックス",265],["砂の王ファラオ",370]]},
- {name:"B6妖精界",dungeon:"裏・水晶洞",corr:80,hpm:1.35,food:2,special:"鏡面人間",mon:[
+ {name:"B6妖精界",dungeon:"紫水晶宮",corr:80,hpm:1.35,food:2,special:"鏡面人間",mon:[
   ["ピクシー",90],["ローパー",102],["ネコ娘",114],["ケルピー",126],["森の妖精",138],["リリィパッド",150],["サメ女",162],
   ["ロリコーン",180],["エルフの騎士",195],["セントール",210],["ゴースト",225],["聖獣キリン",240],
   ["エンシェントフェアリー",260],["白銀のユニコーン",275],["妖精王オベロン",380]]},
- {name:"B7地底王国",dungeon:"ロストワールド",corr:90,hpm:1.65,food:4,special:"心の闇",mon:
+ {name:"B7地底王国",dungeon:"最深王国",corr:90,hpm:1.65,food:4,special:"心の闇",mon:
   [["バウンダー",110],["アラクネ",122],["戦闘巫女",134],["ヴォーパルバニー",146],["メンヘラー",158],["サムライ",170],["修験者",182],
   ["禰宜",200],["ヘヴィウェポン",215],["ガーゴイル",230],["武者",245],["闇落ち勇者",260],
   ["テュポーン",280],["おでん",295],["ティアマト",400]]},
- {name:"B8最下層",dungeon:"魔王城",corr:120,hpm:1.85,food:8,special:"闇の勇者",mon:
+ {name:"B8最下層",dungeon:"大魔王城",corr:120,hpm:1.85,food:8,special:"闇の勇者",mon:
   [["インプ",110],["ドラゴニュート",122],["スケルトン",134],["ゾンビ",146],["プチデビル",158],["吸血コウモリ",170],["騙され女騎士",182],
   ["サキュバス",200],["マスターキュートー",215],["ヴァンパイア",230],["デーモン",245],["ラルヴァ",260],
   ["死の騎士",280],["悪の女大幹部",295],["魔王",400]]}
@@ -611,7 +611,7 @@ function townName(){ return (G.fromArea||1)===1?"地上の街":AREAS[G.fromArea]
 function hereName(){ return G.area===0?townName():AREAS[G.area].name; }
 /* 行き先の表示名：街道へ向かう場合は、入る元になる現在地（街道上にいる時は来歴）基準の「○○の街」 */
 function destName(idx){ if(idx!==0)return AREAS[idx].name; var fa=G.area===0?(G.fromArea||1):G.area; return fa===1?"地上の街":AREAS[fa].name+"居住区"; }
-/* 行き先抽選の結果オブジェクト版の表示名：魔王城は新エリアではなく魔界のダンジョンなので、名前はそのまま出す */
+/* 行き先抽選の結果オブジェクト版の表示名：大魔王城は新エリアではなく魔界のダンジョンなので、名前はそのまま出す */
 function destLabel(d){ return d.dungeon?AREAS[d.area].dungeon:destName(d.area); }
 /* 食料の所持上限＝最大HPの1/2（切り捨て）。独立した上限の仕組みは廃止し、最大HPに連動させる */
 function foodCap(){ return Math.floor(G.maxhp/2); }
@@ -1116,12 +1116,12 @@ function drawDungeonTile(ctx,tx,ty,area){
    ctx.fillStyle=r4<0.5?"#8fd8ff":"#b48ce8";
    ctx.beginPath(); ctx.moveTo(cx+8,cy+11); ctx.lineTo(cx+10,cy+4); ctx.lineTo(cx+12,cy+11); ctx.closePath(); ctx.fill();
   }
- } else if(area===7){ /* ロストワールド：土色の地底 */
+ } else if(area===7){ /* 最深王国：土色の地底 */
   ctx.fillStyle=r1<0.5?"#6e5638":"#634c30"; ctx.fillRect(px,py,32,32);
   ctx.fillStyle="#4a3822"; ctx.fillRect(px,py+12,32,2); ctx.fillRect(px,py+25,32,2);
   ctx.fillStyle="#8a6f48"; ctx.fillRect(px+6+r3*16,py+7+r4*16,5,3);
   if(r2<0.3){ ctx.fillStyle="#3e2f1e"; ctx.beginPath(); ctx.ellipse(px+16,py+18,7,4,0,0,Math.PI*2); ctx.fill(); }
- } else { /* 魔王城：石畳の床 */
+ } else { /* 大魔王城：石畳の床 */
   ctx.fillStyle=((tx+ty)%2===0)?"#3c3f46":"#34373e"; ctx.fillRect(px,py,32,32);
   ctx.strokeStyle="#26282e"; ctx.lineWidth=1;
   ctx.strokeRect(px+0.5,py+0.5,31,31);
@@ -1457,7 +1457,7 @@ function drawStairsGraphic(ctx,down){
  }
 }
 function previewStairDown(next){
- if(G._previewDungeon)return true; /* 魔王城へは下り */
+ if(G._previewDungeon)return true; /* 大魔王城へは下り */
  var cur=G.area===0?(G.fromArea||1):G.area;
  return next>=cur; /* 深い階層へは下階段、浅い階層へは上階段。同階層（街から出る等）は下り扱い */
 }
@@ -1700,7 +1700,7 @@ function drawScene(){
  /* エリア変換の予告中は分割表示（v33。境界はv38で1行下げた）：上段（4行）が今までのエリア、
     下段（3行）が次のエリア。旧来のランダム混合は廃止。街道が絡む場合はB案：下段は
     「次エリア・道・次エリア」（次のエリアに道が通った絵）にする。
-    行き先が魔王城の時はエリア番号が魔界と同じになるため、_previewDungeon でも分割する */
+    行き先が大魔王城の時はエリア番号が魔界と同じになるため、_previewDungeon でも分割する */
  var prev=(G.scene==="field"&&!G.inDungeon&&G._preview!=null&&(G._preview!==G.area||G._previewDungeon))?G._preview:null;
  /* v54: 背景＋床の構成。予告中は次のエリアの背景を出す（階段グラフィックで方向を示す） */
  /* v55: 移動予告で次の絵は表示しない。今の背景のまま階段だけ出す */
@@ -2071,7 +2071,7 @@ function stepEvent(forceEvent,accUsed){
    /* ダンジョン内は敵と宝箱と出口だけ。その他イベント（食料発見3%／泉2%／安全地帯1%／行商人1%／人1%＝計8%）は
       まるごと敵に回す。エリア表示も出ない。出口5%・罠1%・トラップ発見2%・地上への道3%は
       「何も起こらない」分から割り当てる */
-   var dEnc=enc+0.08, exitP=0.05, dBand=dEnc+0.03+exitP+0.01+0.02+0.02+0.03; /* 地上への道：強制2%＋任意3%（v33） */
+   var dEnc=enc+0.08, exitP=0.08, dBand=dEnc+0.03+exitP+0.01+0.02+0.02; /* v63: 地上への道廃止、出口+3%、アイテム拾い2% */ /* 地上への道：強制2%＋任意3%（v33） */
    if(forceEvent){ er=Math.random()*dBand; }
    else if(r<dBand){ er=r; }
    else { nothingOutcome(forceEvent,accUsed); render(); return; }
@@ -2080,8 +2080,7 @@ function stepEvent(forceEvent,accUsed){
    else if(er<dEnc+0.03+exitP){ exitEvent(); }
    else if(er<dEnc+0.03+exitP+0.01){ dungeonTrapEvent(); }
    else if(er<dEnc+0.03+exitP+0.03){ trapFindEvent(1); }
-   else if(er<dEnc+0.03+exitP+0.05){ dungeonPathEvent(); }
-   else { dungeonPathChoiceEvent(); }
+   else { itemPickupEvent(); }
    render(); return;
  }
  if(G.area===0){
@@ -2112,23 +2111,24 @@ function stepEvent(forceEvent,accUsed){
  }
  /* フィールドのイベント帯：エリア表示10%／敵 enc／宝箱1%／食料3%／泉2%／安全地帯1%／行商人1%／人1%／ダンジョン入口2%（仮置き）／道に迷った1%／縦穴1%／ワープホール1%／落とし穴1%（v53）
     （宝箱は3%→1%に下げ、空いた2%は「何も起こらない」へ戻した。ダンジョンの宝箱3%は据え置き） */
- var band=0.42+(G.area-1)*0.02, nothing=1-band; /* 謎の泉2%は「何も起こらない」から削る（v33） */
+ var band=0.47+(G.area-1)*0.02, nothing=1-band; /* v63: 何も起こらないから5%を移動へ */ /* 謎の泉2%は「何も起こらない」から削る（v33） */
  if(forceEvent){ er=Math.random()*band; } /* 反転問いの n： 「何も起こらない」を除いたイベント抽選 */
  else if(r<nothing){ nothingOutcome(forceEvent,accUsed); render(); return; }
  else er=r-nothing;
- if(er<0.10){ areaSighting(); }
- else if(er<0.10+enc){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else encounter(); }
- else if(er<0.11+enc){ chestEvent(false); }
- else if(er<0.14+enc){ foodEvent(); }
- else if(er<0.16+enc){ springEvent(); }
- else if(er<0.18+enc){ mysterySpringEvent(); }
- else if(er<0.19+enc){ safeEvent(); }
- else if(er<0.20+enc){ merchantEvent(); }
- else if(er<0.21+enc){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else personEvent(); }
- else if(er<0.23+enc){ dungeonEntrance(); }
- else if(er<0.24+enc){ lostEvent(); }
- else if(er<0.25+enc){ shaftEvent(); }
- else if(er<0.26+enc){ warpEvent(); }
+ if(er<0.15){ areaSighting(); }
+ else if(er<0.15+enc){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else encounter(); }
+ else if(er<0.16+enc){ chestEvent(false); }
+ else if(er<0.19+enc){ foodEvent(); }
+ else if(er<0.21+enc){ springEvent(); }
+ else if(er<0.22+enc){ mysterySpringEvent(); }
+ else if(er<0.23+enc){ goddessDirectEvent(); }
+ else if(er<0.24+enc){ safeEvent(); }
+ else if(er<0.25+enc){ merchantEvent(); }
+ else if(er<0.26+enc){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else personEvent(); }
+ else if(er<0.28+enc){ dungeonEntrance(); }
+ else if(er<0.29+enc){ lostEvent(); }
+ else if(er<0.30+enc){ shaftEvent(); }
+ else if(er<0.31+enc){ warpEvent(); }
  else { pitEvent(); }
  render();
 }
@@ -2249,7 +2249,7 @@ function trapChain(stage){
    （残りのエリアで均等に分ける）。エリアを進むごとに街道を2%ずつ減らし、減らした分は
    「次のエリア」（進行方向の隣＝より深いエリア）1つの取り分に加算する
    （街道率：草原35%／荒野33%／森31%／山道29%／砂漠27%／妖精界25%／魔界23%）。
-   魔界の隣接は「魔王城」と「妖精界」の2つ。魔王城は新エリアではなく魔界のダンジョンで、
+   魔界の隣接は「大魔王城」と「妖精界」の2つ。大魔王城は新エリアではなく魔界のダンジョンで、
    隣接枠を妖精界と分け合い（各24.5%）、「次のエリア」分の+12%も乗って合計36.5%になる。
    街道から出発する時の抽選は、街道の元エリア（入ってきたエリア）の深度で率を決める
    （街道の名称・食料1/3と同じ元エリア基準）。その場合、街道枠が当たれば元エリアへ出る */
@@ -2260,7 +2260,7 @@ function rollDestination(){
  var r=Math.random();
  if(r<streetP)return G.area===0?{area:cur}:{area:0};
  r-=streetP;
- /* 隣接（魔界だけ隣接の片方が魔王城＝魔界のダンジョン） */
+ /* 隣接（魔界だけ隣接の片方が大魔王城＝魔界のダンジョン） */
  var neigh=[];
  if(cur>=AREAS.length-1){ neigh.push({area:AREAS.length-2}); neigh.push({area:AREAS.length-1,dungeon:true}); }
  else {
@@ -2293,7 +2293,7 @@ function rollDestination(){
  var last=entries[entries.length-1];
  return {area:last.area,dungeon:last.dungeon};
 }
-/* 魔王城への入場：行き先抽選で魔王城が当たった時の移動は、エリア移動ではなく
+/* 大魔王城への入場：行き先抽選で大魔王城が当たった時の移動は、エリア移動ではなく
    魔界のダンジョンへの入場として処理する */
 function enterMaoujou(area){
  G.area=(area==null?AREAS.length-1:area); G.inDungeon=true; G._foodFrac=0;
@@ -2305,7 +2305,7 @@ function enterMaoujou(area){
 function areaSighting(){
  var d=rollDestination();
  var name=destLabel(d);
- G._preview=d.area; G._previewDungeon=!!d.dungeon; /* 予告中はタイルの分割表示で行き先を描く。魔王城はエリア番号が魔界と同じなので、ダンジョンの区別も一緒に持つ */
+ G._preview=d.area; G._previewDungeon=!!d.dungeon; /* 予告中はタイルの分割表示で行き先を描く。大魔王城はエリア番号が魔界と同じなので、ダンジョンの区別も一緒に持つ */
  log((d.area===0&&G.area!==1?"道がある。この先は、":"階段がある。この先は、")+name+"だ。","info");
  askPair("進みますか？",hereName()+"に戻りますか？",
    function(){ G._preview=null; G._previewDungeon=false; if(d.dungeon){ G.fromArea=G.area; enterMaoujou(d.area); return; } G.fromArea=G.area; G.area=d.area; G._foodFrac=0; log(name+(d.area===0?"":"エリア")+"に足を踏み入れた。","info"); movePrompt(); },
@@ -2343,7 +2343,7 @@ function warpEvent(){
 }
 /* 現在の階層（街道は入ってきた階層基準） */
 function curFloor(){ return G.area===0?(G.fromArea||1):G.area; }
-/* 階層移動の共通処理。target=0は地上の街、dungeon=trueは魔王城（B8裏ダンジョン） */
+/* 階層移動の共通処理。target=0は地上の街、dungeon=trueは大魔王城（B8裏ダンジョン） */
 function moveToFloor(target,dungeon,msg){
  G.fromArea=G.area; G._foodFrac=0;
  if(dungeon){ enterMaoujou(target); return; }
@@ -3216,10 +3216,11 @@ function goddessRefusal(targets){
  targets.forEach(function(s){ addCapBonus(s,-1); });
  log("女神の怒りを買った。潜在能力が少し失われた気がする。","bad");
 }
-function springGoddess(k,mystery,bad){
+function goddessDirectEvent(){ G.scene="spring"; springGoddess(pick(STATS),false,false,true); render(); }
+function springGoddess(k,mystery,bad,direct){
  /* 出現率：通常の泉は1/5。謎の泉は75%、中身がハズレ（毒）の場合は90%（別扱い）。
     効果の対象付けは中身の泉の正体に従う */
- var rate=mystery?(bad?0.90:0.75):0.2;
+ var rate=direct?1:(mystery?(bad?0.90:0.75):0.2);
  if(Math.random()>=rate){ movePrompt(); return; }
  G._goddess=true; /* 女神が出現した間は、泉の場面に女神のスプライトを出す */
  var targets=goddessTargets(k);
@@ -3787,6 +3788,17 @@ function trapFireC(C,cont,msg){
  log(msg||"罠が作動した！","bad");
  if(trial(400,eff("AGI"))){ SFX.evade(); log("罠を回避した！","good"); cont(); return; }
  applyTrapEffect(C.trapType,afterChest);
+}
+function itemPickupEvent(){
+ /* v63: 宝箱の過程なしで直接アイテムを拾う */
+ var pool=chestLootPool().filter(function(o){ return o.t==="item"||o.t==="junk"; });
+ var w=CHEST_W[rollChestRarity()]||CHEST_W[1], tot=0;
+ pool.forEach(function(o){ tot+=w[o.r-1]; });
+ var x=Math.random()*tot, loot=pool[pool.length-1];
+ for(var i=0;i<pool.length;i++){ x-=w[pool[i].r-1]; if(x<0){ loot=pool[i]; break; } }
+ log("アイテムが落ちているのを見つけた。","info");
+ offerItem(loot.t==="junk"?{id:"junk"}:loot.obj,function(){ G.scene="dungeonIn"; dungeonPrompt(); });
+ render();
 }
 function openChest(fromEnemy,chestR){
  SFX.chest();
