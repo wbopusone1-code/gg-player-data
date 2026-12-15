@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v66 -->
+<!-- ヴェーレンヨルン v67 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -3401,7 +3401,7 @@ function personEvent(){
  G._personKind=name;
  log(name+"が立っている。","info");
  /* おたずね者は100%、旅人系は30%で、会話ではなく要求イベントになる */
- if(name==="おたずね者"||(DEMANDERS.indexOf(name)>=0&&Math.random()<0.30)){
+ if(name==="おたずね者"||(DEMANDERS.indexOf(name)>=0&&Math.random()<(name==="巡礼者"?0.70:0.30))){
    if(demandEvent(name))return;
  }
  askPair(name+"がいる。話しますか？",name+"がいる。無視しますか？",
@@ -3435,7 +3435,7 @@ function demandEvent(name){
 function giveDemand(name,kind,amt){
  if(kind==="food"){ G.food-=amt; log("食料を "+amt+" 分けた。","sys"); }
  else { G.gold-=amt; SFX.coin(); log("金貨を "+amt+" 枚渡した。","sys"); }
- if(Math.random()<0.50){ demandReward(name); return; }
+ if(Math.random()<(name==="巡礼者"?0.70:0.50)){ demandReward(name); return; }
  log(name+"は礼を言って去っていった。","sys");
  personDone();
 }
@@ -3444,7 +3444,7 @@ function demandReward(name){
  if(r<0.25){ var h=Math.max(1,Math.round(G.maxhp*0.3)); G.hp=Math.min(G.maxhp,G.hp+h); SFX.heal(); log("見返りに傷を癒してもらった。HPが "+h+" 回復した。","good");
    /* 行者と巡礼者の見返りには、マナ回復（上限の30%）も加わる */
    if(name==="行者"||name==="巡礼者"){
-     var mg=Math.floor(manaMax()*0.3), mb=manaNow();
+     var mg=(name==="巡礼者")?manaMax():Math.floor(manaMax()*0.3), mb=manaNow();
      G.mana=Math.min(manaMax(),mb+mg);
      if(mg>0)log("マナも "+mg+" 回復してもらった。","good");
    }
@@ -3466,6 +3466,29 @@ function wantedBattle(){
  fight(e,false);
 }
 function personTalk(name){
+ if(name==="薬売り"){
+  askPair("傷の手当てをしましょうか？","傷の手当てをしなくていいんですか？",
+   function(){
+     if(G.gold<1){ log("金貨が足りない（1枚必要）。","warn"); personDone(); return; }
+     G.gold-=1; var heal=irnd(0,100)+eff("VIT");
+     G.hp=Math.min(G.maxhp,G.hp+heal); SFX.heal();
+     log("薬売りに傷の手当てをしてもらった。HPが "+heal+" 回復した。（-1G）","good");
+     personDone();
+   },
+   function(){ log("手当ては断った。","sys"); personDone(); },
+   "料金 1G ／ 回復量 ランダム100+VIT");
+  return;
+ }
+ if(name==="村娘"&&G.area!==0){
+  askPair("私の町まで案内しようか？","私の町に来ないの？",
+   function(){
+     var cur=curFloor(); G.fromArea=cur; G.area=0; G.inDungeon=false; G._foodFrac=0;
+     log("村娘に案内されて、"+hereName()+"に着いた。","good");
+     G.scene="field"; movePrompt(); render();
+   },
+   function(){ log("案内は断った。","sys"); personDone(); });
+  return;
+ }
  if(name==="盗賊娘"){
   /* v58: 話し掛けると所持金の10〜50%を黙って盗む。メッセージは出ない */
   if(G.gold>0){ var stolen=Math.floor(G.gold*(0.10+Math.random()*0.40)); G.gold-=stolen; }
