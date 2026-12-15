@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v60 -->
+<!-- ヴェーレンヨルン v61 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -2100,7 +2100,7 @@ function stepEvent(forceEvent,accUsed){
    else if(er<697*kU){ merchantEvent(); }
    else if(er<738*kU){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else personEvent(); }
    else if(er<748*kU){ lostEvent(); }
-   else if(er<759*kU){ shaftEvent(); }
+   else if(er<759*kU){ if((G.fromArea||1)===1){ nothingOutcome(forceEvent,accUsed); } else shaftEvent(); } /* v61: 地上の街では縦穴なし */
    else if(er<769*kU){ warpEvent(); }
    else if(er<kBand){ if((G.fromArea||1)===1){ nothingOutcome(forceEvent,accUsed); } else pitEvent(); } /* v58: 地上の街では落とし穴なし */
    else if(er<kBand+streetP){ streetEndEvent(); }
@@ -2131,8 +2131,8 @@ function stepEvent(forceEvent,accUsed){
 }
 /* 街道イベント「街の終わり」：問いなしで強制的に街道を抜け、行き先は通常の移動と同じ抽選で決まる */
 function streetEndEvent(){
- /* v58: 街の終わりの行き先はB1・B2だけ */
- var dest=Math.random()<0.5?1:2;
+ /* v61: 街の終わりの行き先はその階層の迷宮 */
+ var dest=curFloor();
  var name=AREAS[dest].name;
  log("街の終わりに辿り着いた。道はそのまま、"+name+"へと続いている。","info");
  G.fromArea=dest; G.area=dest; G.inDungeon=false; G._foodFrac=0;
@@ -3866,7 +3866,7 @@ function pickEnemy(){
  /* 出現配分はエリアごとにずれる：ザコから2%が中堅へ、中堅から1%が強敵へ、強敵から0.5%がボスへ。
     草原 ザコ50/中堅36/強敵8/ボス2 → 魔界 38/42/11/5。特殊4%は全エリア据え置き。格内は均等。
     街道（エリア0）は梯子の対象外（モンスター自体が出ない） */
- var wZ=50-2*i, wM=36+i, wS=8+0.5*i, wB=2+0.5*i;
+ var wZ=52-2*i, wM=36+i, wS=7+0.5*i, wB=2+0.5*i; /* v61: 強敵-1%・特殊-1%を雑魚へ */
  var r=Math.random()*100;
  if(r<wZ){ var zi=irnd(0,6); var z=a.mon[zi]; return {name:z[0],lv:z[1],cat:"zako",arch:archs[zi]||"slime",req:reqLevel(G.area,zi)}; }
  r-=wZ;
@@ -3997,10 +3997,11 @@ function fight(e,fleeing){
    return dmg;
  }
  if(fleeing){
-   var fdmg=applyLoss(band.flee*(0.7+Math.random()*0.6),true);
+   var fdmg=applyLoss(band.flee/3*(0.7+Math.random()*0.6),false);
    if(fdmg>0)log("逃げ切ったが、"+fdmg+" ダメージを受けた。","bad");
    else log("逃げ切った！","good");
    breakCheck("shield"); breakCheck("armor");
+   if(G.hp<=0){ SFX.hurt(); log("逃げる途中で力尽きた…。","bad"); onDeath(e); return; }
    if(G._afterBattle){ var ab=G._afterBattle; G._afterBattle=null; ab(); }
    else { G.scene="field"; movePrompt(); }
    render(); return;
