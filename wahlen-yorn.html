@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v67 -->
+<!-- ヴェーレンヨルン v68 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -2488,7 +2488,7 @@ function facilityEvent(){
 }
 function facInn(){
  G.scene="shop"; G._shopKind="inn";
- var price=5+AREAS[curFloor()].corr; /* 宿屋代は5＋階層補正（B8は125） */
+ var price=[0,5,11,18,26,35,45,56,68][curFloor()]; /* v68: 1階ごとに4+階層を足す */
  askPair("宿屋がある。料金 "+price+"G。泊まりますか？","宿屋がある。料金 "+price+"G。立ち去りますか？",
   function(){
     if(G.gold<price){ log("金貨が足りない（"+price+"枚必要）。","warn"); }
@@ -2510,7 +2510,7 @@ function shopFood(){
     非常食を売る時は通常の食料は売らない（どちらか一方） */
  if(G.food>=foodCap()*0.95){ shopRation(); return; }
  var lack=Math.max(0,foodCap()-G.food);
- var unit=hasItem("pass")?20:10;
+ var unit=(hasItem("pass")?20:10)/curFloor(); /* v68: 食料10個で階層数G */
  var costFull=Math.ceil(lack/unit);
  var evFood="食料品店がある。食料――満タンまで "+lack+"個 ＝ "+costFull+"G。";
  askPair(evFood+"買いますか？",evFood+"立ち去りますか？",
@@ -2527,7 +2527,7 @@ function shopFood(){
     facilityDone();
   },
   function(){ facilityDone(); },
-  lack>0?("食料"+unit+"個 ＝ 1G"+(unit===20?"（パスで半額）":"")+" ／ 満タンまで "+lack+"個 ＝ "+costFull+"G"):("食料は満タン（"+foodCap()+"）"));
+  lack>0?("食料10個 ＝ "+curFloor()+"G"+(hasItem("pass")?"（パスで半額）":"")+" ／ 満タンまで "+lack+"個 ＝ "+costFull+"G"):("食料は満タン（"+foodCap()+"）"));
 }
 /* 食料品店の追加販売：食料が上限の95%以上で非常食（価格＝その時点の食料上限と同額）を、
    食料が95%以上で体力も満タンの時は圧縮非常食（価格＝上限の2倍）を売ってくれる（v36）。
@@ -3385,11 +3385,9 @@ function pickTip(){
  pool.push("暴食の鎧は、受けるダメージの代わりに食料を食べる。HPは減らないが、食料が尽きると壊れる。盾の軽減と守りのベルトは先に効く。");
  pool.push("拾った食料には毒や腐敗の判定がある。買った食料は安全だ。毒は運と知恵で避けられる――知は身を助く。");
  pool.push("安全地帯では VIT×2 ＋ 最大HPの20% が回復する。");
- pool.push("逃げている間、当たるダメージは通常の5%だけだ。ただし当たればの話だが。");
  pool.push("神殿でセーブして復活の宝玉を持っていれば、死んでもセーブした時の姿で蘇れる。");
  pool.push("同じモンスターを倒し続けると、そのモンスターは少しずつ弱くなっていく。ただし弱くなるのは、本来の強さの半分までだ。");
  pool.push("留まると少しだけ回復する。進まないのも、時には手だ。");
- pool.push("おたずね者は必ず食料か金貨をねだり、断れば襲ってくる。旅人・行者・巡礼者・異邦人もたまにねだるが、断っても何も起きない。応じれば、半分ほどの確率で見返りがある。");
  pool.push("街道以外の各エリアにはダンジョンが一つある。中は敵と宝箱と出口だけで、泉も安全地帯も出ない。その代わり食料の減りは半分だ。出口を見つけるまで出られない。長く潜って稼ぐ場所だが、回復は持ち込み頼みになる。");
  return pick(pool);
 }
@@ -3489,7 +3487,13 @@ function personTalk(name){
    function(){ log("案内は断った。","sys"); personDone(); });
   return;
  }
+ if(name==="異邦人"&&G.gold<=50){
+  var gift=irnd(1,50); G.gold+=gift; SFX.coin();
+  log("異邦人が金貨を "+gift+" 枚恵んでくれた。","good"); personDone(); return;
+ }
  if(name==="盗賊娘"){
+  if(G.gold<=0){ G.gold+=100; SFX.coin(); log("盗賊娘：「アタイは義賊だからね！」金貨を100枚くれた。","good"); personDone(); return; }
+  if(G.gold<=99){ personDone(); return; }
   /* v58: 話し掛けると所持金の10〜50%を黙って盗む。メッセージは出ない */
   if(G.gold>0){ var stolen=Math.floor(G.gold*(0.10+Math.random()*0.40)); G.gold-=stolen; }
   personDone(); return;
@@ -4090,7 +4094,7 @@ function fight(e,fleeing){
    }
    log("奇跡が起きた！ "+e.name+"の急所を突いた！","warn");
  }
- var pct=band.lo+Math.random()*(band.hi-band.lo);
+ var pct=(band.lo+Math.random()*(band.hi-band.lo))*0.9; /* v68: 削られ率を1割下げる */
  if(crit){ pct*=0.5; SFX.crit(); log("クリティカル！ "+e.name+"の急所を突いた！","warn"); }
  var dmg=applyLoss(pct,false);
  breakCheck("weapon"); breakCheck("shield"); breakCheck("armor");
