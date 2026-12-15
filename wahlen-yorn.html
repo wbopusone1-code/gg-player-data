@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v63 -->
+<!-- ヴェーレンヨルン v64 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -108,7 +108,7 @@
   .midrow .panel{display:flex;flex-direction:column;min-height:0;min-width:0;}
   .scene{background:var(--scene);flex:0 0 300px;position:relative;}
   /* ステータスは絵の左に縦で重ねる（v42） */
-  .scene .status{position:absolute;left:6px;top:6px;width:118px;background:rgba(10,14,18,.72);
+  .scene .status{position:absolute;left:6px;top:6px;width:118px;background:rgba(10,14,18,.55);text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000,0 1px 2px #000;
     border:1px solid var(--line-soft);border-radius:8px;padding:2px 0;pointer-events:none;}
   .scene .hpblk{flex-wrap:wrap;gap:2px 6px;padding:4px 8px;}
   .scene .hpbar{flex:1 1 100%;}
@@ -117,7 +117,7 @@
   .scene .typerow{padding:4px 8px 2px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;}
   .scene .goldrow{padding:3px 8px;font-size:13px;font-weight:700;color:#fff;border-bottom:1px solid var(--line-soft);white-space:nowrap;}
   /* 装備は絵の画面内の下に重ねる（v43） */
-  .scene #equip{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(10,14,18,.72);
+  .scene #equip{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(10,14,18,.55);text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000,0 1px 2px #000;
     border:1px solid var(--line-soft);border-radius:8px;pointer-events:none;}
   .scene #equip .eqline{border-top:none;}
   .scene .artwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden;}
@@ -1454,6 +1454,23 @@ function drawStairsGraphic(ctx,down){
   ctx.strokeStyle="rgba(0,0,0,0.45)"; ctx.lineWidth=1.2;
   ctx.beginPath(); ctx.moveTo(214,172); ctx.lineTo(200,180); ctx.lineTo(188,178); ctx.stroke();
   ctx.fillStyle=fc[0]; ctx.fillRect(196,164,7,5); ctx.fillRect(310,162,6,4);
+  /* 手摺（v64）：降り口の両側に支柱と横木。目立たせるため明るい木色＋黒縁 */
+  ctx.lineCap="round";
+  [[216,168,200,224],[312,168,322,224]].forEach(function(s){
+   ctx.strokeStyle="rgba(0,0,0,0.65)"; ctx.lineWidth=7;
+   ctx.beginPath(); ctx.moveTo(s[0],s[1]-34); ctx.lineTo(s[2],s[3]-34); ctx.stroke();
+   ctx.strokeStyle="#c89b5a"; ctx.lineWidth=4;
+   ctx.beginPath(); ctx.moveTo(s[0],s[1]-34); ctx.lineTo(s[2],s[3]-34); ctx.stroke();
+   ctx.strokeStyle="rgba(255,230,180,0.8)"; ctx.lineWidth=1.4;
+   ctx.beginPath(); ctx.moveTo(s[0],s[1]-35.5); ctx.lineTo(s[2],s[3]-35.5); ctx.stroke();
+   [0,0.5,1].forEach(function(t){
+    var px=s[0]+(s[2]-s[0])*t, py=s[1]+(s[3]-s[1])*t;
+    ctx.strokeStyle="rgba(0,0,0,0.65)"; ctx.lineWidth=6;
+    ctx.beginPath(); ctx.moveTo(px,py-34); ctx.lineTo(px,py); ctx.stroke();
+    ctx.strokeStyle="#a87f45"; ctx.lineWidth=3.4;
+    ctx.beginPath(); ctx.moveTo(px,py-34); ctx.lineTo(px,py); ctx.stroke();
+   });
+  });
  }
 }
 function previewStairDown(next){
@@ -1922,13 +1939,13 @@ function exitDungeon(){
 function dungeonEntrance(){
  var a=AREAS[G.area];
  G.scene="dungeonGate"; /* ゲート状の表示は入り口と出口だけに出す */
- log("隠し通路を見つけた！ 奥は"+a.dungeon+"だ。","info");
- askPair("隠し通路の奥へ進みますか？","隠し通路を通り過ぎますか？",
+ log("隠された道を見つけた！ 奥は"+a.dungeon+"だ。","info");
+ askPair("隠された道の奥へ進みますか？","隠し通路を通り過ぎますか？",
   function(){ G.inDungeon=true; log(a.dungeon+"に入った。中の食料消費は半分だ。","info");
    /* 依頼所のダンジョン探索クエスト：受けたエリアのダンジョンに入った時点で達成 */
    questHit("dungeon",G.area===(G.quest?G.quest.area:-1));
    dungeonPrompt(); },
-  function(){ log("隠し通路は通り過ぎた。","sys"); movePrompt(); });
+  function(){ log("隠された道は通り過ぎた。","sys"); movePrompt(); });
 }
 /* 非常食チェーン：食料が尽きた時（消費のタイミングで食料が0の時）に自動で発動し、食料を上限まで回復する。
    非常食は消え、圧縮非常食は非常食に、超圧縮非常食は圧縮非常食に変わる。発動したら true */
@@ -1978,7 +1995,7 @@ function consumeFood(){
  } else cost=rate;
  G.food=Math.max(0,G.food-cost);
  var manaMul=(G.type==="mage"?0.5:1)*(hasItem("kenja")?0.5:1)*(G.armor&&G.armor.name==="マジカルアーマー"?(1/3):1)*(G.shield&&G.shield.name==="精霊の盾"?0.5:1);
- G._manaFrac=(G._manaFrac||0)+rate*manaMul;
+ G._manaFrac=(G._manaFrac||0)+rate*0.5*manaMul; /* v64: マナは食料消費の1/2 */
  var mcost=Math.floor(G._manaFrac);
  G._manaFrac-=mcost;
  spendMana(mcost);
@@ -3231,7 +3248,7 @@ function springGoddess(k,mystery,bad,direct){
  /* ガラクタ・ガラク夕：所持金もゼロの時だけ専用の問いになる */
  if(junkLike&&G.gold<=0){ goddessJunkDemand(k,targets,it); render(); return; }
  var fee=0; STATS.forEach(function(s){ fee=Math.max(fee,eff(s)); });
- askPair("泉の女神が現れた。「お布施を捧げると申すか？」","泉の女神が現れた。「お布施を捧げないと申すか？」",
+ askPair((direct?"出張女神が現れた。":"泉の女神が現れた。")+"「お布施を捧げると申すか？」",(direct?"出張女神が現れた。":"泉の女神が現れた。")+"「お布施を捧げないと申すか？」",
   function(){
    if(G.gold<=0){
     /* 所持金ゼロでお布施を申し出た：怒りを買って全能力値（蓄積値）が-1になる */
