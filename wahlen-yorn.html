@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v74 -->
+<!-- ヴェーレンヨルン v75 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -120,6 +120,8 @@
   .scene #equip{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(10,14,18,.55);text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000,0 1px 2px #000;
     border:1px solid var(--line-soft);border-radius:8px;pointer-events:none;}
   .scene #equip .eqline{border-top:none;}
+  /* v75: ステータス・装備の文字は白に黒縁（ライトモードでも読める） */
+  .scene .status,.scene .status *,.scene #equip,.scene #equip *{color:#fff !important;}
   .scene .artwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden;}
   #sceneCanvas{width:100%;height:100%;display:block;}
   /* ===== 右カラム：メッセージ枠（半分）と能力値エリア（半分） ===== */
@@ -314,7 +316,7 @@ var SHIELD_SP=[["疾風の盾","AGI"],["幸運の盾","LUK"],["スパイクシ�
 var ARMORS=[["布の服",1],["旅人の服",3],["皮の鎧",5],["銅の鎧",10],["鉄の鎧",15],["聖者の衣",20],["鋼の鎧",20],["騎士の鎧",25],["ミスリルアーマー",30],["ダイヤアーマー",30],["マジカルアーマー",30],["ドラゴンメイル",35],["精霊の鎧",40],["生命の鎧",50],["黄金の鎧",60]];
 var ARMOR_SP=[["聖騎士の鎧","VIT+AGI"],["大地の鎧","VIT*0.8"],["幸運の鎧","LUK*0.8"],["ギャンブルアーマー","GAMBLE"],["暴食の鎧","BOUSHOKU"]];
 var ITEM_DEFS=[
- {id:"seal",name:"勇者の印",desc:"特別な品。鍛冶屋・鎧屋・盾屋・神殿・教会で別の物と交換できる。商人ギルドでは500枚で売れる。"},
+ {id:"seal",name:"勇者の印",desc:"特別な品。鍛冶屋・鎧屋・盾屋・道具屋・教会で別の物と交換できる。商人ギルドでは500枚で売れる。"},
  {id:"rabbit",name:"ラビットフット",desc:"逃走が必ず成功する。"},
  {id:"rope",name:"万能ロープ",desc:"落とし穴に落ちず、安全に降りられる。縦穴も無事に登れる。"},
  {id:"climb",name:"登山道具",desc:"縦穴を無事に登れる。落とし穴には効かない。"},
@@ -334,7 +336,7 @@ var ITEM_DEFS=[
  {id:"compRation",name:"圧縮非常食",desc:"食料が尽きた時に自動で発動し、食料を上限まで回復した上で非常食に変わる。"},
  {id:"superRation",name:"超圧縮非常食",desc:"食料が尽きた時に自動で発動し、食料を上限まで回復した上で圧縮非常食に変わる。"},
  {id:"doll",name:"身代わり人形",desc:"死ぬ時、代わりに壊れてHP50%で助かる。"},
- {id:"houju",name:"復活の宝玉",desc:"神殿でセーブしておくと、死んだ時にその時の状態で蘇れる。発動すると砕ける。"},
+ {id:"houju",name:"復活の宝玉",desc:"地上・居住区に入った時の記録があれば、死んだ時にその時の状態で蘇れる。発動すると砕ける。"},
  {id:"zukan",name:"モンスター図鑑",desc:"敵の危険度が分かる。"},
  {id:"kenja",name:"賢者の石",desc:"マナ消費が半分になる。"},
  {id:"life",name:"生命の石",desc:"毎ターン最大HPの1%回復する。"},
@@ -566,12 +568,36 @@ function spellEffectText(sp){
  }
  return "";
 }
-/* 保存は神殿セーブのみ。save() は神殿でセーブした時だけ呼ばれる（自動保存はしない）。
-   中断の再開にも使えるが、死亡すると（神殿復活が発動する場合を除き）データごと消える */
+/* v75: 神殿廃止。中断オートセーブは別キーで、地上・居住区に入った時に記録し、再開・死亡で消える。
+   旧神殿記録（SAVE_KEY）は読み込み互換のため残すが、新規には書かない */
+var AUTOSAVE_KEY="yorn-autosave-v1";
 function save(){ if(G&&!G.over){ try{localStorage.setItem(SAVE_KEY,JSON.stringify(G));}catch(e){} } }
 function clearSave(){ try{localStorage.removeItem(SAVE_KEY);}catch(e){} }
 function loadSave(){ try{var s=localStorage.getItem(SAVE_KEY); return s?JSON.parse(s):null;}catch(e){return null;} }
-/* v70: ヴァルハラ銀行と特別施設の預かり物は、神殿セーブとは別キーで保存する。
+function autosave(){ if(G&&!G.over){ try{localStorage.setItem(AUTOSAVE_KEY,JSON.stringify(G));}catch(e){} } }
+function clearAutosave(){ try{localStorage.removeItem(AUTOSAVE_KEY);}catch(e){} }
+function loadAutosave(){ try{var s=localStorage.getItem(AUTOSAVE_KEY); return s?JSON.parse(s):null;}catch(e){return null;} }
+var _wasStreet=false,_autosaveSuppress=false;
+function autosaveTick(){
+ if(!G||G.over)return;
+ var street=(G.area===0&&!G.inDungeon);
+ if(street&&!_wasStreet&&!_autosaveSuppress)autosave();
+ if(!street)_autosaveSuppress=false;
+ _wasStreet=street;
+}
+/* v75: 連続被り防止。何も起きない・モンスターを除く選択は2連続同じにしない */
+function runEv(key,fn,accUsed){
+ if(key&&G._lastEv===key){ stepEvent(true,accUsed||0); return; }
+ if(key)G._lastEv=key;
+ fn();
+}
+function pickNoRepeat(arr,keyFn){
+ var v=pick(arr),guard=0;
+ while(arr.length>1&&keyFn(v)===G._lastGoods&&guard++<50)v=pick(arr);
+ G._lastGoods=keyFn(v);
+ return v;
+}
+/* v70: ヴァルハラ銀行と特別施設の預かり物は、セーブとは別キーで保存する。
    死亡・新規開始・キャッシュ消し（clearSave）では消えない */
 var VAULT_KEY="yorn-vault-v1";
 function loadVault(){
@@ -680,7 +706,7 @@ function finalPrice(p){ if(p<=0)return 0; return hasItem("pass")?Math.max(1,Math
 /* 店・行商人・道具屋で売るアイテムの候補（印と換金専用品は除く） */
 function shopItemPool(){ return ITEM_DEFS.filter(function(d){return ["seal","goldbar","silverbar","gem","junk","garakuyu"].indexOf(d.id)<0;}); }
 /* v73: 地上の店では蜘蛛の糸の代わりにアリアドネの糸が並ぶ */
-function shopPickItem(){ var d=pick(shopItemPool()); if(d.id==="spiderthread"&&curFloor()===1&&G.area===0)d=itemDef("ariadne"); return d; }
+function shopPickItem(){ var d=pickNoRepeat(shopItemPool(),function(x){return "goods:"+x.id;}); if(d.id==="spiderthread"&&curFloor()===1&&G.area===0)d=itemDef("ariadne"); return d; }
 /* 装備の数値だけを返す（括弧の中身は数値のみ。特殊装備は現在の実効値） */
 function equipValue(kind,obj){
  if(!obj)return 0;
@@ -905,8 +931,8 @@ var GODDESS_ART="使用中画像/その他/女神.webp";
 var MERCHANT_ART="使用中画像/その他/行商人.webp";
 var CORPSE_ART="使用中画像/その他/死体.webp"; /* v73 */
 var RECOVERY_ART="使用中画像/その他/見覚えのある死体.webp"; /* v73 */
-var SHOP_ART={"dojo": "使用中画像/店/dojo.webp", "magic": "使用中画像/店/magic.webp", "merchant": "使用中画像/店/merchant.webp", "inn": "使用中画像/店/inn.webp", "blacksmith": "使用中画像/店/blacksmith.webp", "armorer": "使用中画像/店/armorer.webp", "tateya": "使用中画像/店/tateya.webp", "yoroya": "使用中画像/店/armorer.webp", "item": "使用中画像/店/item.webp", "church": "使用中画像/店/church.webp", "quest": "使用中画像/店/quest.webp", "fortune": "使用中画像/店/fortune.webp", "gamble": "使用中画像/店/gamble.webp", "gondola": "使用中画像/店/gondola.webp", "guild_hero": "使用中画像/店/guild_hero.webp", "guild_warrior": "使用中画像/店/guild_warrior.webp", "guild_thief": "使用中画像/店/guild_thief.webp", "guild_mage": "使用中画像/店/guild_mage.webp", "temple": "使用中画像/店/temple.webp", "bank": "使用中画像/店/bank.webp", "shintsuya": "使用中画像/店/shintsuya.webp", "shitateya": "使用中画像/店/shitateya.webp", "shield": "使用中画像/店/shield.webp", "bukiko": "使用中画像/店/bukiko.webp", "yojigenya": "使用中画像/店/yojigenya.webp", "sekibanya": "使用中画像/店/sekibanya.webp"};
-var ART_SOURCE={"モンスター:スライム": "使用中画像/モンスター/スライム.webp", "モンスター:大イモムシ": "使用中画像/モンスター/大イモムシ.webp", "モンスター:ツノウサギ": "使用中画像/モンスター/ツノウサギ.webp", "モンスター:剣甲虫": "使用中画像/モンスター/剣甲虫.webp", "モンスター:鈎ネズミ": "使用中画像/モンスター/鈎ネズミ.webp", "モンスター:Gスパイダー": "使用中画像/モンスター/Gスパイダー.webp", "モンスター:Gスネーク": "使用中画像/モンスター/Gスネーク.webp", "モンスター:ゴブリン": "使用中画像/モンスター/ゴブリン.webp", "モンスター:コボルド": "使用中画像/モンスター/コボルド.webp", "モンスター:オーク": "使用中画像/モンスター/オーク.webp", "モンスター:野盗": "使用中画像/モンスター/野盗.webp", "モンスター:リザードマン": "使用中画像/モンスター/リザードマン.webp", "モンスター:オーガ": "使用中画像/モンスター/オーガ.webp", "モンスター:アウルベア": "使用中画像/モンスター/アウルベア.webp", "モンスター:草原の暴君ライオネル": "使用中画像/モンスター/草原の暴君ライオネル.webp", "モンスター:砂ネズミ": "使用中画像/モンスター/砂ネズミ.webp", "モンスター:毒サソリ": "使用中画像/モンスター/毒サソリ.webp", "モンスター:ハゲタカ": "使用中画像/モンスター/ハゲタカ.webp", "モンスター:砂スライム": "使用中画像/モンスター/砂スライム.webp", "モンスター:岩トカゲ": "使用中画像/モンスター/岩トカゲ.webp", "モンスター:ゴブリナ": "使用中画像/モンスター/ゴブリナ.webp", "モンスター:ランドフィッシュ": "使用中画像/モンスター/ランドフィッシュ.webp", "モンスター:グール": "使用中画像/モンスター/グール.webp", "モンスター:バジリスク": "使用中画像/モンスター/バジリスク.webp", "モンスター:ゴーレム": "使用中画像/モンスター/ゴーレム.webp", "モンスター:ナーガ": "使用中画像/モンスター/ナーガ.webp", "モンスター:荒野の盗賊団": "使用中画像/モンスター/荒野の盗賊団.webp", "モンスター:キメラ": "使用中画像/モンスター/キメラ.webp", "モンスター:レッドオーガ": "使用中画像/モンスター/レッドオーガ.webp", "モンスター:荒野の王ストーンバック": "使用中画像/モンスター/荒野の王ストーンバック.webp", "モンスター:木の精": "使用中画像/モンスター/木の精.webp", "モンスター:シュリーカー": "使用中画像/モンスター/シュリーカー.webp", "モンスター:森ネズミ": "使用中画像/モンスター/森ネズミ.webp", "モンスター:レッドキャップ": "使用中画像/モンスター/レッドキャップ.webp", "モンスター:森スライム": "使用中画像/モンスター/森スライム.webp", "モンスター:ドリアード幼生": "使用中画像/モンスター/ドリアード幼生.webp", "モンスター:リンクス": "使用中画像/モンスター/リンクス.webp", "モンスター:ウェアウルフ": "使用中画像/モンスター/ウェアウルフ.webp", "モンスター:トレント": "使用中画像/モンスター/トレント.webp", "モンスター:ダークエルフ": "使用中画像/モンスター/ダークエルフ.webp", "モンスター:アルラウネ": "使用中画像/モンスター/アルラウネ.webp", "モンスター:グリフォン幼体": "使用中画像/モンスター/グリフォン幼体.webp", "モンスター:ベヒーモス": "使用中画像/モンスター/ベヒーモス.webp", "モンスター:トロール": "使用中画像/モンスター/トロール.webp", "モンスター:森の主グリーンドラゴン": "使用中画像/モンスター/森の主グリーンドラゴン.webp", "モンスター:リッチ": "使用中画像/モンスター/リッチ.webp", "モンスター:ビッキー": "使用中画像/モンスター/ビッキー.webp", "モンスター:ヒバゴン": "使用中画像/モンスター/ヒバゴン.webp", "モンスター:ハーピー": "使用中画像/モンスター/ハーピー.webp", "モンスター:フジツボ": "使用中画像/モンスター/フジツボ.webp", "モンスター:ケンタウラ": "使用中画像/モンスター/ケンタウラ.webp", "モンスター:グリフォン": "使用中画像/モンスター/グリフォン.webp", "モンスター:メデューサ": "使用中画像/モンスター/メデューサ.webp", "モンスター:バーバリアン": "使用中画像/モンスター/バーバリアン.webp", "モンスター:ワイバーン": "使用中画像/モンスター/ワイバーン.webp", "モンスター:キマイラ": "使用中画像/モンスター/キマイラ.webp", "モンスター:トラファルガー": "使用中画像/モンスター/トラファルガー.webp", "モンスター:天空の覇者ロック鳥": "使用中画像/モンスター/天空の覇者ロック鳥.webp", "モンスター:ギャラガー": "使用中画像/モンスター/ギャラガー.webp", "モンスター:サボテン男": "使用中画像/モンスター/サボテン男.webp", "モンスター:サンドシャーク": "使用中画像/モンスター/サンドシャーク.webp", "モンスター:エビライダー": "使用中画像/モンスター/エビライダー.webp", "モンスター:ミイラ": "使用中画像/モンスター/ミイラ.webp", "モンスター:バンシー": "使用中画像/モンスター/バンシー.webp", "モンスター:サルコファガス": "使用中画像/モンスター/サルコファガス.webp", "モンスター:サンドワーム": "使用中画像/モンスター/サンドワーム.webp", "モンスター:サンドクラブ": "使用中画像/モンスター/サンドクラブ.webp", "モンスター:リビングデッド": "使用中画像/モンスター/リビングデッド.webp", "モンスター:ファントム": "使用中画像/モンスター/ファントム.webp", "モンスター:イフリート": "使用中画像/モンスター/イフリート.webp", "モンスター:ジーニー": "使用中画像/モンスター/ジーニー.webp", "モンスター:フェニックス": "使用中画像/モンスター/フェニックス.webp", "モンスター:砂の王ファラオ": "使用中画像/モンスター/砂の王ファラオ.webp", "モンスター:ピクシー": "使用中画像/モンスター/ピクシー.webp", "モンスター:ローパー": "使用中画像/モンスター/ローパー.webp", "モンスター:ネコ娘": "使用中画像/モンスター/ネコ娘.webp", "モンスター:ケルピー": "使用中画像/モンスター/ケルピー.webp", "モンスター:森の妖精": "使用中画像/モンスター/森の妖精.webp", "モンスター:リリィパッド": "使用中画像/モンスター/リリィパッド.webp", "モンスター:サメ女": "使用中画像/モンスター/サメ女.webp", "モンスター:ロリコーン": "使用中画像/モンスター/ロリコーン.webp", "モンスター:エルフの騎士": "使用中画像/モンスター/エルフの騎士.webp", "モンスター:セントール": "使用中画像/モンスター/セントール.webp", "モンスター:ゴースト": "使用中画像/モンスター/ゴースト.webp", "モンスター:聖獣キリン": "使用中画像/モンスター/聖獣キリン.webp", "モンスター:エンシェントフェアリー": "使用中画像/モンスター/エンシェントフェアリー.webp", "モンスター:白銀のユニコーン": "使用中画像/モンスター/白銀のユニコーン.webp", "モンスター:妖精王オベロン": "使用中画像/モンスター/妖精王オベロン.webp", "モンスター:ヴァンパイア": "使用中画像/モンスター/ヴァンパイア.webp", "モンスター:ブッチャー": "使用中画像/モンスター/ブッチャー.webp", "モンスター:バウンダー": "使用中画像/モンスター/バウンダー.webp", "モンスター:アラクネ": "使用中画像/モンスター/アラクネ.webp", "モンスター:戦闘巫女": "使用中画像/モンスター/戦闘巫女.webp", "モンスター:ヴォーパルバニー": "使用中画像/モンスター/ヴォーパルバニー.webp", "モンスター:メンヘラー": "使用中画像/モンスター/メンヘラー.webp", "モンスター:サムライ": "使用中画像/モンスター/サムライ.webp", "モンスター:修験者": "使用中画像/モンスター/修験者.webp", "モンスター:禰宜": "使用中画像/モンスター/禰宜.webp", "モンスター:ヘヴィウェポン": "使用中画像/モンスター/ヘヴィウェポン.webp", "モンスター:武者": "使用中画像/モンスター/武者.webp", "モンスター:闇落ち勇者": "使用中画像/モンスター/闇落ち勇者.webp", "モンスター:テュポーン": "使用中画像/モンスター/テュポーン.webp", "モンスター:おでん": "使用中画像/モンスター/おでん.webp", "モンスター:ティアマト": "使用中画像/モンスター/ティアマト.webp", "モンスター:ミノタウロス": "使用中画像/モンスター/ミノタウロス.webp", "モンスター:ガーゴイル": "使用中画像/モンスター/ガーゴイル.webp", "やられ絵:ツノウサギ": "使用中画像/やられ絵/ツノウサギ.webp", "やられ絵:聖獣キリン": "使用中画像/やられ絵/聖獣キリン.webp", "やられ絵:ウェアウルフ": "使用中画像/やられ絵/ウェアウルフ.webp", "やられ絵:野盗": "使用中画像/やられ絵/野盗.webp", "やられ絵:森ネズミ": "使用中画像/やられ絵/森ネズミ.webp", "やられ絵:レッドキャップ": "使用中画像/やられ絵/レッドキャップ.webp", "やられ絵:森スライム": "使用中画像/やられ絵/森スライム.webp", "やられ絵:ケンタウラ": "使用中画像/やられ絵/ケンタウラ.webp", "やられ絵:サンドシャーク": "使用中画像/やられ絵/サンドシャーク.webp", "やられ絵:ミイラ": "使用中画像/やられ絵/ミイラ.webp", "やられ絵:ファントム": "使用中画像/やられ絵/ファントム.webp", "やられ絵:フェニックス": "使用中画像/やられ絵/フェニックス.webp", "やられ絵:ネコ娘": "使用中画像/やられ絵/ネコ娘.webp", "やられ絵:エルフの騎士": "使用中画像/やられ絵/エルフの騎士.webp", "やられ絵:サルコファガス": "使用中画像/やられ絵/サルコファガス.webp", "やられ絵:白銀のユニコーン": "使用中画像/やられ絵/白銀のユニコーン.webp", "やられ絵:バウンダー": "使用中画像/やられ絵/バウンダー.webp", "やられ絵:ガーゴイル": "使用中画像/やられ絵/ガーゴイル.webp", "人:村娘": "使用中画像/人/村娘.webp", "人:旅人": "使用中画像/人/旅人.webp", "人:異邦人": "使用中画像/人/異邦人.webp", "人:巡礼者": "使用中画像/人/巡礼者.webp", "人:旅芸人": "使用中画像/人/旅芸人.webp", "人:行者": "使用中画像/人/行者.webp", "人:冒険者": "使用中画像/人/冒険者.webp", "人:薬売り": "使用中画像/人/薬売り.webp", "人:出張案内人": "使用中画像/人/出張案内人.webp", "人:警邏官": "使用中画像/人/刑吏.webp", "人:おたずね者": "使用中画像/人/おたずね者.webp", "人:盗賊娘": "使用中画像/人/盗賊娘.webp", "店:dojo": "使用中画像/店/dojo.webp", "店:magic": "使用中画像/店/magic.webp", "店:merchant": "使用中画像/店/merchant.webp", "店:inn": "使用中画像/店/inn.webp", "店:blacksmith": "使用中画像/店/blacksmith.webp", "店:armorer": "使用中画像/店/armorer.webp", "店:tateya": "使用中画像/店/tateya.webp", "店:yoroya": "使用中画像/店/armorer.webp", "店:item": "使用中画像/店/item.webp", "店:church": "使用中画像/店/church.webp", "店:quest": "使用中画像/店/quest.webp", "店:fortune": "使用中画像/店/fortune.webp", "店:gamble": "使用中画像/店/gamble.webp", "店:gondola": "使用中画像/店/gondola.webp", "店:guild_hero": "使用中画像/店/guild_hero.webp", "店:guild_warrior": "使用中画像/店/guild_warrior.webp", "店:guild_thief": "使用中画像/店/guild_thief.webp", "店:guild_mage": "使用中画像/店/guild_mage.webp", "店:temple": "使用中画像/店/temple.webp", "店:食料品店員": "使用中画像/店/食料品店員.webp", "その他:迷い": "使用中画像/その他/迷い.webp", "その他:レベルアップ": "使用中画像/その他/レベルアップ.webp", "その他:女神": "使用中画像/その他/女神.webp", "その他:行商人": "使用中画像/その他/行商人.webp", "主人公:ヨルン1": "使用中画像/主人公/ヨルン1.webp", "主人公:ヨルン2": "使用中画像/主人公/ヨルン2.webp", "主人公:ヨルン3": "使用中画像/主人公/ヨルン3.webp", "モンスター:インプ": "使用中画像/モンスター/インプ.webp", "モンスター:ドラゴニュート": "使用中画像/モンスター/ドラゴニュート.webp", "モンスター:スケルトン": "使用中画像/モンスター/スケルトン.webp", "モンスター:ゾンビ": "使用中画像/モンスター/ゾンビ.webp", "モンスター:プチデビル": "使用中画像/モンスター/プチデビル.webp", "モンスター:吸血コウモリ": "使用中画像/モンスター/吸血コウモリ.webp", "モンスター:騙され女騎士": "使用中画像/モンスター/騙され女騎士.webp", "モンスター:サキュバス": "使用中画像/モンスター/サキュバス.webp", "モンスター:マスターキュートー": "使用中画像/モンスター/マスターキュートー.webp", "モンスター:デーモン": "使用中画像/モンスター/デーモン.webp", "モンスター:ラルヴァ": "使用中画像/モンスター/ラルヴァ.webp", "モンスター:死の騎士": "使用中画像/モンスター/死の騎士.webp", "モンスター:悪の女大幹部": "使用中画像/モンスター/悪の女大幹部.webp", "モンスター:魔王": "使用中画像/モンスター/魔王.webp", "やられ絵:ドラゴニュート": "使用中画像/やられ絵/ドラゴニュート.webp", "やられ絵:悪の女大幹部": "使用中画像/やられ絵/悪の女大幹部.webp", "その他:タイトルロゴ": "使用中画像/その他/タイトルロゴ.webp", "店:bank": "使用中画像/店/bank.webp", "店:shintsuya": "使用中画像/店/shintsuya.webp", "店:shitateya": "使用中画像/店/shitateya.webp", "店:shield": "使用中画像/店/shield.webp", "店:bukiko": "使用中画像/店/bukiko.webp", "店:yojigenya": "使用中画像/店/yojigenya.webp", "店:sekibanya": "使用中画像/店/sekibanya.webp", "その他:死体": "使用中画像/その他/死体.webp", "その他:見覚えのある死体": "使用中画像/その他/見覚えのある死体.webp", "やられ絵:リビングデッド": "使用中画像/やられ絵/リビングデッド.webp", "人:警邏官": "使用中画像/人/刑吏.webp"}; /* v60: 画像は外部参照（版番号なし。エディタ上書きがそのまま反映される） */
+var SHOP_ART={"dojo": "使用中画像/店/dojo.webp", "magic": "使用中画像/店/magic.webp", "merchant": "使用中画像/店/merchant.webp", "inn": "使用中画像/店/inn.webp", "blacksmith": "使用中画像/店/blacksmith.webp", "armorer": "使用中画像/店/armorer.webp", "tateya": "使用中画像/店/tateya.webp", "yoroya": "使用中画像/店/armorer.webp", "item": "使用中画像/店/item.webp", "church": "使用中画像/店/church.webp", "quest": "使用中画像/店/quest.webp", "fortune": "使用中画像/店/fortune.webp", "gamble": "使用中画像/店/gamble.webp", "gondola": "使用中画像/店/gondola.webp", "guild_hero": "使用中画像/店/guild_hero.webp", "guild_warrior": "使用中画像/店/guild_warrior.webp", "guild_thief": "使用中画像/店/guild_thief.webp", "guild_mage": "使用中画像/店/guild_mage.webp", "bank": "使用中画像/店/bank.webp", "shintsuya": "使用中画像/店/shintsuya.webp", "shitateya": "使用中画像/店/shitateya.webp", "shield": "使用中画像/店/shield.webp", "bukiko": "使用中画像/店/bukiko.webp", "yojigenya": "使用中画像/店/yojigenya.webp", "sekibanya": "使用中画像/店/sekibanya.webp"};
+var ART_SOURCE={"モンスター:スライム": "使用中画像/モンスター/スライム.webp", "モンスター:大イモムシ": "使用中画像/モンスター/大イモムシ.webp", "モンスター:ツノウサギ": "使用中画像/モンスター/ツノウサギ.webp", "モンスター:剣甲虫": "使用中画像/モンスター/剣甲虫.webp", "モンスター:鈎ネズミ": "使用中画像/モンスター/鈎ネズミ.webp", "モンスター:Gスパイダー": "使用中画像/モンスター/Gスパイダー.webp", "モンスター:Gスネーク": "使用中画像/モンスター/Gスネーク.webp", "モンスター:ゴブリン": "使用中画像/モンスター/ゴブリン.webp", "モンスター:コボルド": "使用中画像/モンスター/コボルド.webp", "モンスター:オーク": "使用中画像/モンスター/オーク.webp", "モンスター:野盗": "使用中画像/モンスター/野盗.webp", "モンスター:リザードマン": "使用中画像/モンスター/リザードマン.webp", "モンスター:オーガ": "使用中画像/モンスター/オーガ.webp", "モンスター:アウルベア": "使用中画像/モンスター/アウルベア.webp", "モンスター:草原の暴君ライオネル": "使用中画像/モンスター/草原の暴君ライオネル.webp", "モンスター:砂ネズミ": "使用中画像/モンスター/砂ネズミ.webp", "モンスター:毒サソリ": "使用中画像/モンスター/毒サソリ.webp", "モンスター:ハゲタカ": "使用中画像/モンスター/ハゲタカ.webp", "モンスター:砂スライム": "使用中画像/モンスター/砂スライム.webp", "モンスター:岩トカゲ": "使用中画像/モンスター/岩トカゲ.webp", "モンスター:ゴブリナ": "使用中画像/モンスター/ゴブリナ.webp", "モンスター:ランドフィッシュ": "使用中画像/モンスター/ランドフィッシュ.webp", "モンスター:グール": "使用中画像/モンスター/グール.webp", "モンスター:バジリスク": "使用中画像/モンスター/バジリスク.webp", "モンスター:ゴーレム": "使用中画像/モンスター/ゴーレム.webp", "モンスター:ナーガ": "使用中画像/モンスター/ナーガ.webp", "モンスター:荒野の盗賊団": "使用中画像/モンスター/荒野の盗賊団.webp", "モンスター:キメラ": "使用中画像/モンスター/キメラ.webp", "モンスター:レッドオーガ": "使用中画像/モンスター/レッドオーガ.webp", "モンスター:荒野の王ストーンバック": "使用中画像/モンスター/荒野の王ストーンバック.webp", "モンスター:木の精": "使用中画像/モンスター/木の精.webp", "モンスター:シュリーカー": "使用中画像/モンスター/シュリーカー.webp", "モンスター:森ネズミ": "使用中画像/モンスター/森ネズミ.webp", "モンスター:レッドキャップ": "使用中画像/モンスター/レッドキャップ.webp", "モンスター:森スライム": "使用中画像/モンスター/森スライム.webp", "モンスター:ドリアード幼生": "使用中画像/モンスター/ドリアード幼生.webp", "モンスター:リンクス": "使用中画像/モンスター/リンクス.webp", "モンスター:ウェアウルフ": "使用中画像/モンスター/ウェアウルフ.webp", "モンスター:トレント": "使用中画像/モンスター/トレント.webp", "モンスター:ダークエルフ": "使用中画像/モンスター/ダークエルフ.webp", "モンスター:アルラウネ": "使用中画像/モンスター/アルラウネ.webp", "モンスター:グリフォン幼体": "使用中画像/モンスター/グリフォン幼体.webp", "モンスター:ベヒーモス": "使用中画像/モンスター/ベヒーモス.webp", "モンスター:トロール": "使用中画像/モンスター/トロール.webp", "モンスター:森の主グリーンドラゴン": "使用中画像/モンスター/森の主グリーンドラゴン.webp", "モンスター:リッチ": "使用中画像/モンスター/リッチ.webp", "モンスター:ビッキー": "使用中画像/モンスター/ビッキー.webp", "モンスター:ヒバゴン": "使用中画像/モンスター/ヒバゴン.webp", "モンスター:ハーピー": "使用中画像/モンスター/ハーピー.webp", "モンスター:フジツボ": "使用中画像/モンスター/フジツボ.webp", "モンスター:ケンタウラ": "使用中画像/モンスター/ケンタウラ.webp", "モンスター:グリフォン": "使用中画像/モンスター/グリフォン.webp", "モンスター:メデューサ": "使用中画像/モンスター/メデューサ.webp", "モンスター:バーバリアン": "使用中画像/モンスター/バーバリアン.webp", "モンスター:ワイバーン": "使用中画像/モンスター/ワイバーン.webp", "モンスター:キマイラ": "使用中画像/モンスター/キマイラ.webp", "モンスター:トラファルガー": "使用中画像/モンスター/トラファルガー.webp", "モンスター:天空の覇者ロック鳥": "使用中画像/モンスター/天空の覇者ロック鳥.webp", "モンスター:ギャラガー": "使用中画像/モンスター/ギャラガー.webp", "モンスター:サボテン男": "使用中画像/モンスター/サボテン男.webp", "モンスター:サンドシャーク": "使用中画像/モンスター/サンドシャーク.webp", "モンスター:エビライダー": "使用中画像/モンスター/エビライダー.webp", "モンスター:ミイラ": "使用中画像/モンスター/ミイラ.webp", "モンスター:バンシー": "使用中画像/モンスター/バンシー.webp", "モンスター:サルコファガス": "使用中画像/モンスター/サルコファガス.webp", "モンスター:サンドワーム": "使用中画像/モンスター/サンドワーム.webp", "モンスター:サンドクラブ": "使用中画像/モンスター/サンドクラブ.webp", "モンスター:リビングデッド": "使用中画像/モンスター/リビングデッド.webp", "モンスター:ファントム": "使用中画像/モンスター/ファントム.webp", "モンスター:イフリート": "使用中画像/モンスター/イフリート.webp", "モンスター:ジーニー": "使用中画像/モンスター/ジーニー.webp", "モンスター:フェニックス": "使用中画像/モンスター/フェニックス.webp", "モンスター:砂の王ファラオ": "使用中画像/モンスター/砂の王ファラオ.webp", "モンスター:ピクシー": "使用中画像/モンスター/ピクシー.webp", "モンスター:ローパー": "使用中画像/モンスター/ローパー.webp", "モンスター:ネコ娘": "使用中画像/モンスター/ネコ娘.webp", "モンスター:ケルピー": "使用中画像/モンスター/ケルピー.webp", "モンスター:森の妖精": "使用中画像/モンスター/森の妖精.webp", "モンスター:リリィパッド": "使用中画像/モンスター/リリィパッド.webp", "モンスター:サメ女": "使用中画像/モンスター/サメ女.webp", "モンスター:ロリコーン": "使用中画像/モンスター/ロリコーン.webp", "モンスター:エルフの騎士": "使用中画像/モンスター/エルフの騎士.webp", "モンスター:セントール": "使用中画像/モンスター/セントール.webp", "モンスター:ゴースト": "使用中画像/モンスター/ゴースト.webp", "モンスター:聖獣キリン": "使用中画像/モンスター/聖獣キリン.webp", "モンスター:エンシェントフェアリー": "使用中画像/モンスター/エンシェントフェアリー.webp", "モンスター:白銀のユニコーン": "使用中画像/モンスター/白銀のユニコーン.webp", "モンスター:妖精王オベロン": "使用中画像/モンスター/妖精王オベロン.webp", "モンスター:ヴァンパイア": "使用中画像/モンスター/ヴァンパイア.webp", "モンスター:ブッチャー": "使用中画像/モンスター/ブッチャー.webp", "モンスター:バウンダー": "使用中画像/モンスター/バウンダー.webp", "モンスター:アラクネ": "使用中画像/モンスター/アラクネ.webp", "モンスター:戦闘巫女": "使用中画像/モンスター/戦闘巫女.webp", "モンスター:ヴォーパルバニー": "使用中画像/モンスター/ヴォーパルバニー.webp", "モンスター:メンヘラー": "使用中画像/モンスター/メンヘラー.webp", "モンスター:サムライ": "使用中画像/モンスター/サムライ.webp", "モンスター:修験者": "使用中画像/モンスター/修験者.webp", "モンスター:禰宜": "使用中画像/モンスター/禰宜.webp", "モンスター:ヘヴィウェポン": "使用中画像/モンスター/ヘヴィウェポン.webp", "モンスター:武者": "使用中画像/モンスター/武者.webp", "モンスター:闇落ち勇者": "使用中画像/モンスター/闇落ち勇者.webp", "モンスター:テュポーン": "使用中画像/モンスター/テュポーン.webp", "モンスター:おでん": "使用中画像/モンスター/おでん.webp", "モンスター:ティアマト": "使用中画像/モンスター/ティアマト.webp", "モンスター:ミノタウロス": "使用中画像/モンスター/ミノタウロス.webp", "モンスター:ガーゴイル": "使用中画像/モンスター/ガーゴイル.webp", "やられ絵:ツノウサギ": "使用中画像/やられ絵/ツノウサギ.webp", "やられ絵:聖獣キリン": "使用中画像/やられ絵/聖獣キリン.webp", "やられ絵:ウェアウルフ": "使用中画像/やられ絵/ウェアウルフ.webp", "やられ絵:野盗": "使用中画像/やられ絵/野盗.webp", "やられ絵:森ネズミ": "使用中画像/やられ絵/森ネズミ.webp", "やられ絵:レッドキャップ": "使用中画像/やられ絵/レッドキャップ.webp", "やられ絵:森スライム": "使用中画像/やられ絵/森スライム.webp", "やられ絵:ケンタウラ": "使用中画像/やられ絵/ケンタウラ.webp", "やられ絵:サンドシャーク": "使用中画像/やられ絵/サンドシャーク.webp", "やられ絵:ミイラ": "使用中画像/やられ絵/ミイラ.webp", "やられ絵:ファントム": "使用中画像/やられ絵/ファントム.webp", "やられ絵:フェニックス": "使用中画像/やられ絵/フェニックス.webp", "やられ絵:ネコ娘": "使用中画像/やられ絵/ネコ娘.webp", "やられ絵:エルフの騎士": "使用中画像/やられ絵/エルフの騎士.webp", "やられ絵:サルコファガス": "使用中画像/やられ絵/サルコファガス.webp", "やられ絵:白銀のユニコーン": "使用中画像/やられ絵/白銀のユニコーン.webp", "やられ絵:バウンダー": "使用中画像/やられ絵/バウンダー.webp", "やられ絵:ガーゴイル": "使用中画像/やられ絵/ガーゴイル.webp", "人:村娘": "使用中画像/人/村娘.webp", "人:旅人": "使用中画像/人/旅人.webp", "人:異邦人": "使用中画像/人/異邦人.webp", "人:巡礼者": "使用中画像/人/巡礼者.webp", "人:旅芸人": "使用中画像/人/旅芸人.webp", "人:行者": "使用中画像/人/行者.webp", "人:冒険者": "使用中画像/人/冒険者.webp", "人:薬売り": "使用中画像/人/薬売り.webp", "人:出張案内人": "使用中画像/人/出張案内人.webp", "人:警邏官": "使用中画像/人/刑吏.webp", "人:おたずね者": "使用中画像/人/おたずね者.webp", "人:盗賊娘": "使用中画像/人/盗賊娘.webp", "店:dojo": "使用中画像/店/dojo.webp", "店:magic": "使用中画像/店/magic.webp", "店:merchant": "使用中画像/店/merchant.webp", "店:inn": "使用中画像/店/inn.webp", "店:blacksmith": "使用中画像/店/blacksmith.webp", "店:armorer": "使用中画像/店/armorer.webp", "店:tateya": "使用中画像/店/tateya.webp", "店:yoroya": "使用中画像/店/armorer.webp", "店:item": "使用中画像/店/item.webp", "店:church": "使用中画像/店/church.webp", "店:quest": "使用中画像/店/quest.webp", "店:fortune": "使用中画像/店/fortune.webp", "店:gamble": "使用中画像/店/gamble.webp", "店:gondola": "使用中画像/店/gondola.webp", "店:guild_hero": "使用中画像/店/guild_hero.webp", "店:guild_warrior": "使用中画像/店/guild_warrior.webp", "店:guild_thief": "使用中画像/店/guild_thief.webp", "店:guild_mage": "使用中画像/店/guild_mage.webp", "店:食料品店員": "使用中画像/店/食料品店員.webp", "その他:迷い": "使用中画像/その他/迷い.webp", "その他:レベルアップ": "使用中画像/その他/レベルアップ.webp", "その他:女神": "使用中画像/その他/女神.webp", "その他:行商人": "使用中画像/その他/行商人.webp", "主人公:ヨルン1": "使用中画像/主人公/ヨルン1.webp", "主人公:ヨルン2": "使用中画像/主人公/ヨルン2.webp", "主人公:ヨルン3": "使用中画像/主人公/ヨルン3.webp", "モンスター:インプ": "使用中画像/モンスター/インプ.webp", "モンスター:ドラゴニュート": "使用中画像/モンスター/ドラゴニュート.webp", "モンスター:スケルトン": "使用中画像/モンスター/スケルトン.webp", "モンスター:ゾンビ": "使用中画像/モンスター/ゾンビ.webp", "モンスター:プチデビル": "使用中画像/モンスター/プチデビル.webp", "モンスター:吸血コウモリ": "使用中画像/モンスター/吸血コウモリ.webp", "モンスター:騙され女騎士": "使用中画像/モンスター/騙され女騎士.webp", "モンスター:サキュバス": "使用中画像/モンスター/サキュバス.webp", "モンスター:マスターキュートー": "使用中画像/モンスター/マスターキュートー.webp", "モンスター:デーモン": "使用中画像/モンスター/デーモン.webp", "モンスター:ラルヴァ": "使用中画像/モンスター/ラルヴァ.webp", "モンスター:死の騎士": "使用中画像/モンスター/死の騎士.webp", "モンスター:悪の女大幹部": "使用中画像/モンスター/悪の女大幹部.webp", "モンスター:魔王": "使用中画像/モンスター/魔王.webp", "やられ絵:ドラゴニュート": "使用中画像/やられ絵/ドラゴニュート.webp", "やられ絵:悪の女大幹部": "使用中画像/やられ絵/悪の女大幹部.webp", "その他:タイトルロゴ": "使用中画像/その他/タイトルロゴ.webp", "店:bank": "使用中画像/店/bank.webp", "店:shintsuya": "使用中画像/店/shintsuya.webp", "店:shitateya": "使用中画像/店/shitateya.webp", "店:shield": "使用中画像/店/shield.webp", "店:bukiko": "使用中画像/店/bukiko.webp", "店:yojigenya": "使用中画像/店/yojigenya.webp", "店:sekibanya": "使用中画像/店/sekibanya.webp", "その他:死体": "使用中画像/その他/死体.webp", "その他:見覚えのある死体": "使用中画像/その他/見覚えのある死体.webp", "やられ絵:リビングデッド": "使用中画像/やられ絵/リビングデッド.webp", "人:警邏官": "使用中画像/人/刑吏.webp"}; /* v60: 画像は外部参照（版番号なし。エディタ上書きがそのまま反映される） */
 var ART_ALPHA={"メデューサ":1,"ゴブリン":1,"リザードマン":1,"ドリアード幼生":1,"エルフの騎士":1,"HERO_ART":1,"偽勇者":1,"シャドウマン":1,"ドッペルゲンガー":1,"シェイプシフター":1,"ミラージュモンスター":1,"鏡面人間":1,"闇の勇者":1,"心の闇":1};
 var MON_ART_IMG={};
 function monArtImg(name){ if(!MON_ART[name])return null; var im=MON_ART_IMG[name]; if(!im){ im=new Image(); im.onload=function(){ if(G&&G.scene==="enemy")drawScene(); }; im.src=MON_ART[name]; MON_ART_IMG[name]=im; } return (im.complete&&im.naturalWidth)?im:null; }
@@ -1225,7 +1251,7 @@ function drawFood(ctx,area){
   ctx.fillStyle="#6aa84f"; [[136,146],[164,140],[186,150]].forEach(function(pt){ ctx.fillRect(pt[0],pt[1],6,4); });
  }
 }
-function drawTemple(ctx){
+function drawTempleBg(ctx){ /* v75: 旧神殿背景。教会の背景に使う（神殿の絵は未使用） */
  ctx.fillStyle="#c3ccd6"; ctx.beginPath();
  ctx.moveTo(94,100); ctx.lineTo(160,62); ctx.lineTo(226,100); ctx.closePath(); ctx.fill();
  ctx.fillStyle="#e9edf2"; ctx.fillRect(104,100,112,70);
@@ -1233,7 +1259,6 @@ function drawTemple(ctx){
  ctx.fillStyle="#4a4238"; ctx.fillRect(150,128,20,42);
  ctx.fillStyle="#b9c2cc"; ctx.fillRect(94,170,132,6);
  ctx.fillStyle="#f2c14e"; ctx.fillRect(157,32,6,24); ctx.fillRect(149,40,22,6);
- var ta=artImg("shop:temple",SHOP_ART.temple); if(ta)drawArtFit(ctx,ta,160,176,120,112,true);
 }
 function drawCarriage(ctx){
  /* ゴンドラ：幌つきの車体・大きな車輪・馬。左に主人公 */
@@ -1712,6 +1737,7 @@ function drawPitHole(ctx){
 }
 /* ワープホール（v56）：自前の渦巻きポータル */
 function drawWarpHole(ctx,cx,cy){
+ ctx.save(); ctx.translate(cx,cy); ctx.scale(2/3,2/3); ctx.translate(-cx,-cy); /* v75: 2/3サイズ */
  var glow=ctx.createRadialGradient(cx,cy,6,cx,cy,78);
  glow.addColorStop(0,"rgba(190,140,255,0.55)"); glow.addColorStop(0.6,"rgba(110,80,220,0.28)"); glow.addColorStop(1,"rgba(110,80,220,0)");
  ctx.fillStyle=glow; ctx.beginPath(); ctx.ellipse(cx,cy,78,88,0,0,Math.PI*2); ctx.fill();
@@ -1726,6 +1752,7 @@ function drawWarpHole(ctx,cx,cy){
  }
  ctx.fillStyle="#ffffff";
  [[-64,-52],[62,-64],[70,30],[-70,44],[30,-82],[-38,78]].forEach(function(p){ ctx.fillRect(cx+p[0],cy+p[1],3,3); });
+ ctx.restore();
 }
 function pitAnimDispArea(){
  if(!pitAnim)return G.area;
@@ -1754,31 +1781,30 @@ function drawScene(){
   else if(prev===0){ if(G.area===1)drawStairsGraphic(ctx,false); }
   else drawStairsGraphic(ctx,previewStairDown(prev));
  }
- if(G.scene==="temple")drawTemple(ctx);
+ if(G.scene==="shop"&&G._shopKind==="church"){ drawTempleBg(ctx); var cha=artImg("shop:church",SHOP_ART.church); if(cha)drawArtFit(ctx,cha,160,176,120,112,true); }
  else if(G.scene==="person"){ var pp=PERSON_PALS[G._personKind]||PAL_PERSON;
   drawHero(ctx,72,110);
   var pa=artImg("person:"+G._personKind,PERSON_ART[G._personKind]);
   drawShadow(ctx,224,182,34);
-  if(pa)drawArtFit(ctx,pa,224,184,168,168,true);
-  else drawSprite(ctx,SPR_HERO,pp,192,96,4); }
+  if(pa)drawArtFit(ctx,pa,224,184,168,168,true); } /* v75: 人の旧グラフィック予備表示なし */
  else if(G.scene==="enemy"){ var art=(["偽勇者","シャドウマン","ドッペルゲンガー","シェイプシフター","ミラージュモンスター","鏡面人間","闇の勇者","心の闇"].indexOf(G._monName)>=0)?heroArtImg():(monArtImg(G._monName)||artImg("person:"+G._monName,PERSON_ART[G._monName]));
   if(art){ var aw=art.naturalWidth, ah=art.naturalHeight, sc=Math.min(238/aw,196/ah);
    var dw=aw*sc, dh=ah*sc, dx=196-dw/2, dy=190-dh;
    if(!ART_ALPHA[G._monName]){ ctx.fillStyle="rgba(255,255,255,0.92)"; ctx.fillRect(dx-4,dy-4,dw+8,dh+8); }
    ctx.drawImage(art,dx,dy,dw,dh); }
-  else { var arch=G._monArch||"slime"; var ms=MON_SPR[arch]||MON_SPR.slime;
+  else if(G._monName==="ミミック"||G._monName==="シンビオート"){ var arch=G._monArch||"slime"; var ms=MON_SPR[arch]||MON_SPR.slime;
    var mpal=arch==="shadow"?MON_PAL_SHADOW:(MON_PALS[G.area]||MON_PALS[1]);
-   drawShadow(ctx,160,168,52); drawSprite(ctx,ms.map,mpal,112,66,6); } }
+   drawShadow(ctx,160,168,52); drawSprite(ctx,ms.map,mpal,112,66,6); } } /* v75: モンスター旧グラフィックはミミック・シンビオートのみ */
  else if(G.scene==="chest"){ drawShadow(ctx,160,156,44); drawSprite(ctx,SPR_CHEST,CHEST_PALS[G._chestRarity||1]||PAL_CHEST,112,104,6); }
  else if(G.scene==="spring"){ drawSpring(ctx,G._springKind); if(G._goddess){ drawShadow(ctx,214,156,26); var ga=artImg("goddess",GODDESS_ART); if(ga)drawArtFit(ctx,ga,214,166,168,168,true); else drawSprite(ctx,SPR_GODDESS,PAL_GODDESS,182,92,4); } }
  else if(G.scene==="food")drawFood(ctx,G.area);
  else if(G.scene==="safe")drawSafe(ctx);
  else if(G.scene==="corpse"){ drawHero(ctx,52,110); var ca=artImg("corpse",CORPSE_ART); if(ca)drawArtFit(ctx,ca,210,190,220,170,true); }
  else if(G.scene==="recovery"){ drawHero(ctx,52,110); var ra=artImg("recovery",RECOVERY_ART); if(ra)drawArtFit(ctx,ra,210,190,220,170,true); }
- else if(G.scene==="merchant"){ drawHero(ctx,40,110); drawShadow(ctx,190,182,34); var ma=artImg("merchant",MERCHANT_ART); if(ma)drawArtFit(ctx,ma,190,184,150,150,true); else drawSprite(ctx,SPR_HERO,PAL_PERSON,120,96,4); drawCrate(ctx,262,140); }
+ else if(G.scene==="merchant"){ drawHero(ctx,40,110); drawShadow(ctx,190,182,34); var ma=artImg("merchant",MERCHANT_ART); if(ma)drawArtFit(ctx,ma,190,184,150,150,true); drawCrate(ctx,262,140); }
  else if(G.scene==="carriage")drawCarriage(ctx);
  else if(G.scene==="gamble")drawGamble(ctx);
- else if(G.scene==="shop")drawShop(ctx,G._shopKind);
+ else if(G.scene==="shop"&&G._shopKind!=="church")drawShop(ctx,G._shopKind);
  else if(G.scene==="dungeonGate"||G.scene==="dungeonExit"){ drawDungeonArch(ctx); drawHero(ctx,128,110); }
  else if(G.scene==="pit"){
   if(pitAnim){
@@ -1855,6 +1881,7 @@ function statDisp(s){
 }
 function render(){
  if(!G)return;
+ autosaveTick(); /* v75 */
  var hpPct=Math.max(0,Math.round(G.hp/G.maxhp*100));
  var hpCls=hpPct<=20?" low":(hpPct<=40?" mid":"");
  var fc=foodCap(); var foodPct=fc>0?Math.min(100,Math.round(G.food/fc*100)):0;
@@ -2104,6 +2131,7 @@ function nothingOutcome(forceEvent,accUsed){
    stepEvent(forceEvent,accUsed+1);
    return;
  }
+ G._lastEv=null; /* v75: 何も起きないは連続被りの対象外で、列も切る */
  var a=AREAS[G.area];
  if(G.inDungeon){ log(a.dungeon+"を進んだ。何も起こらない。","sys"); dungeonPrompt(); }
  else if(G.area===0){ log(hereName()+"を進んだ。何も起こらない。","sys"); movePrompt(); }
@@ -2122,14 +2150,14 @@ function stepEvent(forceEvent,accUsed){
    var dEnc=enc+0.08, exitP=0.08, dBand=dEnc+0.03+exitP+0.01+0.02+0.02; /* v63: 地上への道廃止、出口+3%、アイテム拾い2% */ /* 地上への道：強制2%＋任意3%（v33） */
    if(forceEvent){ er=Math.random()*dBand; }
    else if(r<dBand){ er=r; }
-   else if(r<dBand+0.01&&deathRecoveryHere()){ recoveryEvent(); render(); return; } /* v72: 死んだ場所で何も起きないから1% */
+   else if(r<dBand+0.01&&deathRecoveryHere()){ runEv("recovery",function(){recoveryEvent();},accUsed); render(); return; } /* v72 */
    else { nothingOutcome(forceEvent,accUsed); render(); return; }
    if(er<dEnc){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else encounter(); }
-   else if(er<dEnc+0.03){ chestEvent(false); }
-   else if(er<dEnc+0.03+exitP){ exitEvent(); }
-   else if(er<dEnc+0.03+exitP+0.01){ dungeonTrapEvent(); }
-   else if(er<dEnc+0.03+exitP+0.03){ trapFindEvent(1); }
-   else { itemPickupEvent(); }
+   else if(er<dEnc+0.03){ runEv("chest",function(){chestEvent(false);},accUsed); }
+   else if(er<dEnc+0.03+exitP){ runEv("exit",function(){exitEvent();},accUsed); }
+   else if(er<dEnc+0.03+exitP+0.01){ runEv("dungeonTrap",function(){dungeonTrapEvent();},accUsed); }
+   else if(er<dEnc+0.03+exitP+0.03){ runEv("trapFind",function(){trapFindEvent(1);},accUsed); }
+   else { runEv("itemPickup",function(){itemPickupEvent();},accUsed); }
    render(); return;
  }
  if(G.area===0){
@@ -2150,24 +2178,24 @@ function stepEvent(forceEvent,accUsed){
    else if(r<nothingP-specialP){
      /* v72: 地上の何も起きないから石板屋1%、死んだ場所なら装備回収1% */
      var sekP=((G.fromArea||1)===1&&nothingP-specialP>=0.01)?0.01:0;
-     if(r<sekP){ facSekibanya(); render(); return; }
-     if(r<sekP+0.01&&nothingP-specialP>=sekP+0.01&&deathRecoveryHere()){ recoveryEvent(); render(); return; }
+     if(r<sekP){ runEv("sekibanya",function(){facSekibanya();},accUsed); render(); return; }
+     if(r<sekP+0.01&&nothingP-specialP>=sekP+0.01&&deathRecoveryHere()){ runEv("recovery",function(){recoveryEvent();},accUsed); render(); return; }
      nothingOutcome(forceEvent,accUsed); render(); return;
    }
-   else if(r<nothingP){ specialFacilityEvent(); render(); return; }
+   else if(r<nothingP){ runEv("special:"+curFloor(),function(){specialFacilityEvent();},accUsed); render(); return; }
    else er=r-nothingP;
    if(er<208*kU){ areaSighting(); }
    else if(er<756*kU){ facilityEvent(); }
    else if(er<797*kU){ merchantEvent(); }
    else if(er<838*kU){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else personEvent(); }
-   else if(er<838*kU+0.005){ lostEvent(); } /* v74: 0.5% */
-   else if(er<838*kU+0.005+11*kU){ if((G.fromArea||1)===1){ nothingOutcome(forceEvent,accUsed); } else shaftEvent(); }
-   else if(er<838*kU+0.01+11*kU){ warpEvent(); } /* v74: 0.5% */
-   else if(er<kBand){ if((G.fromArea||1)===1){ nothingOutcome(forceEvent,accUsed); } else pitEvent(); } /* v58: 地上の街では落とし穴なし */
-   else if(er<kBand+streetP){ streetEndEvent(); }
-   else if(er<kBand+streetP+innP){ facInn(); }
-   else if(er<kBand+streetP+innP+foodP){ facShop(); }
-   else { facQuestOffice(); }
+   else if(er<838*kU+0.005){ runEv("lost",function(){lostEvent();},accUsed); } /* v74: 0.5% */
+   else if(er<838*kU+0.005+11*kU){ if((G.fromArea||1)===1){ nothingOutcome(forceEvent,accUsed); } else runEv("shaft",function(){shaftEvent();},accUsed); }
+   else if(er<838*kU+0.01+11*kU){ runEv("warp",function(){warpEvent();},accUsed); } /* v74: 0.5% */
+   else if(er<kBand){ if((G.fromArea||1)===1){ nothingOutcome(forceEvent,accUsed); } else runEv("pit",function(){pitEvent();},accUsed); } /* v58: 地上の街では落とし穴なし */
+   else if(er<kBand+streetP){ runEv("streetEnd",function(){streetEndEvent();},accUsed); }
+   else if(er<kBand+streetP+innP){ runEv("facility:inn",function(){facInn();},accUsed); }
+   else if(er<kBand+streetP+innP+foodP){ runEv("facility:shop",function(){facShop();},accUsed); }
+   else { runEv("facility:quest",function(){facQuestOffice();},accUsed); }
    render(); return;
  }
  /* フィールドのイベント帯：エリア表示10%／敵 enc／宝箱1%／食料3%／泉2%／安全地帯1%／行商人1%／人1%／ダンジョン入口2%（仮置き）／道に迷った1%／縦穴1%／ワープホール1%／落とし穴1%（v53）
@@ -2176,27 +2204,27 @@ function stepEvent(forceEvent,accUsed){
  if(forceEvent){ er=Math.random()*band; } /* 反転問いの n： 「何も起こらない」を除いたイベント抽選 */
  else if(r<nothing){
    /* v72: 地下の迷宮の何も起きないからモノリス1%、死んだ場所なら装備回収1% */
-   if(r<0.01){ monolithEvent(); render(); return; }
-   if(r<0.02){ corpseEvent(); render(); return; } /* v73: 死体漁り1% */
-   if(r<0.03&&deathRecoveryHere()){ recoveryEvent(); render(); return; }
+   if(r<0.01){ runEv("monolith",function(){monolithEvent();},accUsed); render(); return; }
+   if(r<0.02){ runEv("corpse",function(){corpseEvent();},accUsed); render(); return; } /* v73 */
+   if(r<0.03&&deathRecoveryHere()){ runEv("recovery",function(){recoveryEvent();},accUsed); render(); return; }
    nothingOutcome(forceEvent,accUsed); render(); return;
  }
  else er=r-nothing;
  if(er<0.15){ areaSighting(); }
  else if(er<0.15+enc){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else encounter(); }
- else if(er<0.16+enc){ chestEvent(false); }
- else if(er<0.19+enc){ foodEvent(); }
+ else if(er<0.16+enc){ runEv("chest",function(){chestEvent(false);},accUsed); }
+ else if(er<0.19+enc){ runEv("food",function(){foodEvent();},accUsed); }
  else if(er<0.21+enc){ springEvent(); }
- else if(er<0.22+enc){ mysterySpringEvent(); }
- else if(er<0.23+enc){ goddessDirectEvent(); }
- else if(er<0.24+enc){ safeEvent(); }
+ else if(er<0.22+enc){ runEv("spring:mystery",function(){mysterySpringEvent();},accUsed); }
+ else if(er<0.23+enc){ runEv("goddessDirect",function(){goddessDirectEvent();},accUsed); }
+ else if(er<0.24+enc){ runEv("safe",function(){safeEvent();},accUsed); }
  else if(er<0.25+enc){ merchantEvent(); }
  else if(er<0.26+enc){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else personEvent(); }
- else if(er<0.28+enc){ dungeonEntrance(); }
- else if(er<0.29+enc){ lostEvent(); }
- else if(er<0.30+enc){ shaftEvent(); }
- else if(er<0.31+enc){ warpEvent(); }
- else { pitEvent(); }
+ else if(er<0.28+enc){ runEv("dungeonEntrance",function(){dungeonEntrance();},accUsed); }
+ else if(er<0.29+enc){ runEv("lost",function(){lostEvent();},accUsed); }
+ else if(er<0.30+enc){ runEv("shaft",function(){shaftEvent();},accUsed); }
+ else if(er<0.31+enc){ runEv("warp",function(){warpEvent();},accUsed); }
+ else { runEv("pit",function(){pitEvent();},accUsed); }
  render();
 }
 /* 街道イベント「街の終わり」：問いなしで強制的に街道を抜け、行き先は通常の移動と同じ抽選で決まる */
@@ -2384,6 +2412,10 @@ function enterMaoujou(area){
 }
 function areaSighting(){
  var d=rollDestination(true); /* v70修理: 階段専用割合と未踏破+1上限を効かせる */
+ /* v75: 階段の次に同じ行き先の階段は出ない（行き先を引き直す） */
+ var guard=0;
+ while(G._lastEv==="stairs:"+(d.dungeon?"dungeon":d.area)&&guard++<50)d=rollDestination(true);
+ G._lastEv="stairs:"+(d.dungeon?"dungeon":d.area);
  var name=destLabel(d);
  G._preview=d.area; G._previewDungeon=!!d.dungeon; /* 予告中はタイルの分割表示で行き先を描く。大魔王城はエリア番号が魔界と同じなので、ダンジョンの区別も一緒に持つ */
  log((d.area===0&&G.area!==1?"道がある。この先は、":"階段がある。この先は、")+name+"だ。","info");
@@ -2546,15 +2578,12 @@ function monolithEvent(){
 function facSekibanya(){
  G.scene="shop"; G._shopKind="sekibanya";
  var vault=loadVault(), rec=vault.monolith;
- if(!rec){
-   log("石板屋がある。しかし、モノリスの記録がないので転送できない。","sys"); facilityDone(); return;
- }
- if(G.gold<100){
-   log("石板屋がある。転送には100G必要だが、金貨が足りない。","warn"); facilityDone(); return;
- }
- askPair("石板屋がある。100Gで"+placeName(rec)+"へ転送してもらいますか？",
+ /* v75: 記録がなくても金がなくてもy/nは聞く */
+ askPair("石板屋がある。100Gで"+(rec?placeName(rec):"記録した場所")+"へ転送してもらいますか？",
          "石板屋がある。転送はやめますか？",
   function(){
+    if(!rec){ log("モノリスの記録がないので転送できない。","sys"); facilityDone(); return; }
+    if(G.gold<100){ log("金貨が足りない（100枚必要）。","warn"); facilityDone(); return; }
     G.gold-=100; SFX.coin();
     G.fromArea=rec.floor; G.area=rec.floor; G.inDungeon=false; G._foodFrac=0; noteDeepest();
     G.scene="field";
@@ -2562,7 +2591,7 @@ function facSekibanya(){
     movePrompt();
   },
   function(){ facilityDone(); },
-  "料金100G ／ 転送先："+placeName(rec)+" ／ 今の金貨 "+G.gold+"枚");
+  "料金100G ／ 転送先："+(rec?placeName(rec):"記録なし")+" ／ 今の金貨 "+G.gold+"枚");
 }
 function recordDeath(){
  var vault=loadVault();
@@ -2634,6 +2663,9 @@ function specialFacilityEvent(){
  var vault=loadVault();
  var stored=vault[def.slot]||null;
  var cur=def.slot==="spell"?G.spell:G[def.slot];
+ /* v75: 「なし」装備は空として扱う */
+ if(stored&&stored.name==="なし")stored=null;
+ if(cur&&cur.name==="なし")cur=null;
  function labelOf(v){
    if(!v)return "なし";
    if(def.slot==="spell"){ var sp=spellDef(v); return sp?sp.name:v; }
@@ -2644,14 +2676,12 @@ function specialFacilityEvent(){
    if(def.slot==="spell")G.spell=v;
    else { G[def.slot]=v; if(def.slot==="armor"&&v)G.heroDmg=0; }
  }
- if(!stored&&!cur){
-   log(def.name+"がある。預けられる"+def.label+"も、預かっている"+def.label+"もない。","sys");
-   facilityDone(); return;
- }
+ /* v75: 空っぽでもy/nは聞く（yesで何もない事を言う） */
  var action=!stored?"預けますか？":(!cur?"受け取りますか？":"交換しますか？");
  var ev=def.name+"がある。"+def.label+"――預かり中："+labelOf(stored)+" ／ 今の"+def.label+"："+labelOf(cur)+"。料金1G。";
  askPair(ev+action,ev+"立ち去りますか？",
   function(){
+    if(!stored&&!cur){ log("預けられる"+def.label+"も、預かっている"+def.label+"もない。","sys"); facilityDone(); return; }
     if(G.gold<1){ log("金貨が足りない（1枚必要）。","warn"); facilityDone(); return; }
     G.gold-=1; SFX.coin();
     vault[def.slot]=cur?JSON.parse(JSON.stringify(cur)):null;
@@ -2694,15 +2724,19 @@ function facBank(){
  } else if(vault.gold>0){
    withdrawAsk();
  } else {
-   log("ヴァルハラ銀行がある。預ける金貨も、預金もない。","sys");
-   facilityDone();
+   /* v75: 空っぽでもy/nは聞く */
+   askPair("ヴァルハラ銀行がある。所持金 0Gを全額預けますか？（手数料10%）",
+           "ヴァルハラ銀行がある。預金はしませんか？",
+    function(){ log("預ける金貨も、預金もない。","sys"); facilityDone(); },
+    function(){ facilityDone(); },
+    "預金残高 0G ／ 手数料10% ／ 預金は死んでも残る");
  }
 }
 function facilityEvent(){
  /* 施設表：宿屋17／食料品店17／盾屋6／鎧屋6／鍛冶屋6／道場6／依頼所6／神殿5／教会5／商人ギルド2／道具屋5／ゴンドラ5／魔法屋5／ギルド4／賭場3／占い師2（合計100%）。
     v62: 体力・食料の残りで割合が動く。体力が少ないほど宿屋（ゴンドラから）、食料が少ないほど食料品店（教会から）。
     逆にHP80%超で道具屋（宿屋から）、食料4/5超で鍛冶屋と盾屋・鎧屋（食料品店から） */
- var w={inn:17,shop:17,tateya:6,yoroya:6,blacksmith:6,dojo:6,quest:6,temple:5,church:5,merchant:2,item:5,gondola:5,magic:5,guild:4,gamble:3,fortune:2};
+ var w={inn:18,shop:18,tateya:7,yoroya:7,blacksmith:7,dojo:6,quest:6,church:5,merchant:2,item:5,gondola:5,magic:5,guild:4,gamble:3,fortune:2}; /* v75: 神殿廃止、5%を宿屋・食料品店・鍛冶屋・鎧屋・盾屋へ1%ずつ */
  var hpF=G.maxhp>0?G.hp/G.maxhp:1, foodF=foodCap()>0?G.food/foodCap():1;
  var innBonus=hpF<=0.2?4:(hpF<=1/3?3:(hpF<=0.5?2:(hpF<=2/3?1:0)));
  w.inn+=innBonus; w.gondola-=innBonus;
@@ -2714,14 +2748,19 @@ function facilityEvent(){
  if(foodF>0.8){ w.blacksmith+=3; w.tateya+=1.5; w.yoroya+=1.5; w.shop-=6; }
  if(!gondolaCands().length)w.gondola=0; /* v74 */
  var table=[["inn",function(){facInn();}],["shop",function(){facShop();}],["tateya",function(){facTateya();}],["yoroya",function(){facYoroya();}],
-  ["blacksmith",function(){facBlacksmith();}],["dojo",function(){facDojo(pick(STATS));}],["quest",function(){facQuestOffice();}],
-  ["temple",function(){facTemple();}],["church",function(){facChurch();}],["merchant",function(){facMerchantGuild();}],
+  ["blacksmith",function(){facBlacksmith();}],["dojo",function(){facDojo(pickNoRepeat(STATS,function(x){return "goods:dojo:"+x;}));}],["quest",function(){facQuestOffice();}],
+  ["church",function(){facChurch();}],["merchant",function(){facMerchantGuild();}],
   ["item",function(){facItemShop();}],["gondola",function(){facCarriage();}],["magic",function(){facMagicShop();}],
   ["guild",function(){facGuild();}],["gamble",function(){facGamble();}],["fortune",function(){facFortune();}]];
  var total=0; table.forEach(function(t){ total+=Math.max(0,w[t[0]]); });
  var r=Math.random()*total;
- for(var i=0;i<table.length;i++){ r-=Math.max(0,w[table[i][0]]); if(r<0){ table[i][1](); render(); return; } }
- facFortune();
+ for(var i=0;i<table.length;i++){ r-=Math.max(0,w[table[i][0]]); if(r<0){
+   /* v75: 同じ施設が2連続しないよう施設抽選を引き直す */
+   if(G._lastEv==="facility:"+table[i][0]){ facilityEvent(); return; }
+   G._lastEv="facility:"+table[i][0];
+   table[i][1](); render(); return; } }
+ if(G._lastEv==="facility:fortune"){ facilityEvent(); return; }
+ G._lastEv="facility:fortune"; facFortune();
  render();
 }
 function facInn(){
@@ -2769,7 +2808,7 @@ function shopFood(){
 }
 /* 食料品店の追加販売：食料が上限の95%以上で非常食（価格＝その時点の食料上限と同額）を、
    食料が95%以上で体力も満タンの時は圧縮非常食（価格＝上限の2倍）を売ってくれる（v36）。
-   アイテム枠が埋まっている時は買えない */
+   v75: アイテム枠が埋まっている時は入れ替えを訊く */
 function shopRation(){
  var bothFull=G.hp>=G.maxhp;
  var id=bothFull?"compRation":"ration";
@@ -2778,10 +2817,9 @@ function shopRation(){
  var ev="食料品店がある。"+(bothFull?"体力も満タンなので、":"")+nm+"を "+price+"G で売ってくれるという。";
  askPair(ev+"買いますか？",ev+"立ち去りますか？",
   function(){
-    if(G.item){ log("アイテム枠が埋まっているので買えない。","warn"); }
-    else if(G.gold<price){ log("金貨が足りない（"+price+"枚必要）。","warn"); }
-    else { G.gold-=price; G.item={id:id,name:nm}; SFX.coin(); log(nm+"を買った（-"+price+"G）。","good"); }
-    facilityDone();
+    if(G.gold<price){ log("金貨が足りない（"+price+"枚必要）。","warn"); facilityDone(); }
+    else { G.gold-=price; SFX.coin(); log(nm+"を買った（-"+price+"G）。","good");
+      offerItem({id:id},function(){facilityDone();}); } /* v75: 枠が埋まっていても入れ替えを訊く */
   },
   function(){ facilityDone(); },
   nm+"："+price+"G（食料上限"+(bothFull?"の2倍":"と同額")+"）／ 今のアイテム："+itemDisp());
@@ -2810,7 +2848,7 @@ function facBlacksmith(){
    askPair("鍛冶屋が勇者の印に目を留めた。交換品は鋼の剣（35）。交換しますか？","鍛冶屋が勇者の印に目を留めた。交換品は鋼の剣（35）。勇者の印を手放すのをやめますか？",
     function(){ G.item=null; offerEquip("weapon",{name:"鋼の剣",power:35,sp:null},function(){facilityDone();},"seal"); },
     function(){ facilityDone(); }, /* v70: チェックは1回。印交換を断ったら通常営業へ進まない */
-    "鎧屋なら騎士の鎧、盾屋ならツインソード、神殿なら復活の宝玉、教会なら秘めたる力にも換わる品だ");
+    "鎧屋なら騎士の鎧、盾屋ならツインソード、道具屋なら復活の宝玉、教会なら秘めたる力にも換わる品だ");
    return;
  }
  smithTrade(); /* v71: 印交換→魔鉱石強化→武器抽選（被ったら強化、被らなければ販売） */
@@ -2851,7 +2889,7 @@ function shopDupStrengthen(kind,obj,shopName){
   "価格 "+price+"G（強化前の性能 "+equipValue(kind,cur)+"×10）／ 今の装備："+equipDesc(kind,cur));
 }
 function smithSale(){
- var w=pick(WEAPONS); var obj={name:w[0],power:w[1],sp:null};
+ var w=pickNoRepeat(WEAPONS,function(x){return "goods:"+x[0];}); var obj={name:w[0],power:w[1],sp:null};
  if(isDupEquip("weapon",obj)){ shopDupStrengthen("weapon",obj,"鍛冶屋"); return; }
  var trade=tradeIn("weapon");
  var price=finalPrice(Math.max(0,w[1]*10-trade));
@@ -2869,13 +2907,13 @@ function facTateya(){
    askPair("盾屋が勇者の印に目を留めた。交換品はツインソード（盾性能10・力+20）。交換しますか？","盾屋が勇者の印に目を留めた。交換品はツインソード（盾性能10・力+20）。勇者の印を手放すのをやめますか？",
     function(){ G.item=null; offerEquip("shield",{name:"ツインソード",power:10,sp:null},function(){facilityDone();},"seal"); },
     function(){ facilityDone(); }, /* v71: チェックは1回 */
-    "鍛冶屋なら鋼の剣、鎧屋なら騎士の鎧、神殿なら復活の宝玉、教会なら秘めたる力にも換わる品だ");
+    "鍛冶屋なら鋼の剣、鎧屋なら騎士の鎧、道具屋なら復活の宝玉、教会なら秘めたる力にも換わる品だ");
    return;
  }
  tateyaSale();
 }
 function tateyaSale(){
- var s2=pick(SHIELDS); var obj={name:s2[0],power:s2[1],sp:null}; var base=s2[1]*10; var label="🛡️ "+s2[0]+"（"+s2[1]+(s2[0]==="ツインソード"?"・力+20":"")+"）";
+ var s2=pickNoRepeat(SHIELDS,function(x){return "goods:"+x[0];}); var obj={name:s2[0],power:s2[1],sp:null}; var base=s2[1]*10; var label="🛡️ "+s2[0]+"（"+s2[1]+(s2[0]==="ツインソード"?"・力+20":"")+"）";
  if(isDupEquip("shield",obj)){ shopDupStrengthen("shield",obj,"盾屋"); return; }
  var trade=tradeIn("shield");
  var price=finalPrice(Math.max(0,base-trade));
@@ -2893,13 +2931,13 @@ function facYoroya(){
    askPair("鎧屋が勇者の印に目を留めた。交換品は騎士の鎧（25）。交換しますか？","鎧屋が勇者の印に目を留めた。交換品は騎士の鎧（25）。勇者の印を手放すのをやめますか？",
     function(){ G.item=null; offerEquip("armor",{name:"騎士の鎧",power:25,sp:null},function(){facilityDone();},"seal"); },
     function(){ facilityDone(); }, /* v71: チェックは1回 */
-    "鍛冶屋なら鋼の剣、盾屋ならツインソード、神殿なら復活の宝玉、教会なら秘めたる力にも換わる品だ");
+    "鍛冶屋なら鋼の剣、盾屋ならツインソード、道具屋なら復活の宝玉、教会なら秘めたる力にも換わる品だ");
    return;
  }
  yoroyaSale();
 }
 function yoroyaSale(){
- var a2=pick(ARMORS); var obj={name:a2[0],power:a2[1],sp:null}; var base=a2[1]*10; var label="🥋 "+a2[0]+"（"+a2[1]+"）";
+ var a2=pickNoRepeat(ARMORS,function(x){return "goods:"+x[0];}); var obj={name:a2[0],power:a2[1],sp:null}; var base=a2[1]*10; var label="🥋 "+a2[0]+"（"+a2[1]+"）";
  if(isDupEquip("armor",obj)){ shopDupStrengthen("armor",obj,"鎧屋"); return; }
  var trade=tradeIn("armor");
  var price=finalPrice(Math.max(0,base-trade));
@@ -2915,7 +2953,7 @@ function facGuild(){
  G.scene="shop"; G._shopKind="guild";
  /* ギルドは型ごとの施設：4種（勇者／戦士／盗賊／魔術）から均等に1つを抽選する。
     自分の型のギルドも出る（付け替えはしない）。勇者ギルドがあるので勇者型にも戻れる */
- var t=pick(GUILD_TYPES); G._guildType=t;
+ var t=pickNoRepeat(GUILD_TYPES,function(x){return "goods:guild:"+x;}); G._guildType=t;
  var guild=GUILD_JP[t]; var fee=G.lv;
  log(guild+"がある。","info");
  if(t===G.type){
@@ -2949,40 +2987,6 @@ function facGuild(){
   function(){ facilityDone(); },
   "費用 "+fee+"G（自Lvと同数）／ 今は"+TYPE_JP[G.type]+" ／ ここは"+guild);
 }
-function facTemple(){
- G.scene="temple";
- /* 神殿では勇者の印を復活の宝玉と交換できる（鍛冶屋=剣、鎧屋=鎧、盾屋=ツインソードと同格の交換） */
- if(hasItem("seal")){
-   askPair("神殿の神官が勇者の印に目を留めた。交換品は復活の宝玉。交換しますか？","神殿の神官が勇者の印に目を留めた。交換品は復活の宝玉。勇者の印を手放すのをやめますか？",
-    function(){
-      G.item={id:"houju",name:"復活の宝玉"}; SFX.revive();
-      log("勇者の印を復活の宝玉と交換した。","good");
-      facilityDone(); /* v70: 印がある時は交換のみ。セーブは次回 */
-    },
-    function(){ facilityDone(); },
-    "鍛冶屋なら鋼の剣、鎧屋なら騎士の鎧、盾屋ならツインソード、教会なら秘めたる力にも換わる品だ");
-   return;
- }
- templeSave();
-}
-function templeSave(){
- G.scene="temple";
- var saved=loadSave();
- var sub=hasItem("houju")
-  ? "復活の宝玉を持っている：死んでも、セーブした時の状態で蘇れる"
-  : "復活の宝玉がなければ、セーブしても死ねば蘇れない";
- if(saved)sub+=" ／ 記録済み：Lv "+saved.lv+"・ターン "+saved.turns;
- askPair("神殿がある。セーブしますか？","神殿から立ち去りますか？",
-  function(){
-    save();
-    SFX.revive();
-    log("神殿に祈りを捧げた。今の状態が記録された。","good");
-    log("この記録は中断の再開にも使える。ただし死ねば、記録ごと消える。","sys");
-    facilityDone();
-  },
-  function(){ facilityDone(); },
-  sub);
-}
 /* ================= 新施設：教会・商人ギルド・道具屋 ================= */
 function facChurch(){
  G.scene="shop"; G._shopKind="church";
@@ -2990,7 +2994,7 @@ function facChurch(){
    askPair("教会の神父が勇者の印に目を留めた。「その印で、お主の秘めたる力を引き出そう」交換しますか？","教会の神父が勇者の印に目を留めた。「その印で、お主の秘めたる力を引き出そう」勇者の印を手放すのをやめますか？",
     function(){ G.item=null; SFX.revive(); log("勇者の印を交換した。","good"); gainCapBonus(STATS,10); facilityDone(); },
     function(){ facilityDone(); }, /* v70: チェックは1回 */
-    "鍛冶屋なら鋼の剣、鎧屋なら騎士の鎧、盾屋ならツインソード、神殿なら復活の宝玉にも換わる品だ");
+    "鍛冶屋なら鋼の剣、鎧屋なら騎士の鎧、盾屋ならツインソード、道具屋なら復活の宝玉にも換わる品だ");
    return;
  }
  churchService();
@@ -3099,6 +3103,14 @@ function facMerchantGuild(){
 }
 function facItemShop(){
  G.scene="shop"; G._shopKind="item";
+ /* v75: 神殿廃止。印→復活の宝玉は道具屋（チェック1回） */
+ if(hasItem("seal")){
+   askPair("道具屋が勇者の印に目を留めた。交換品は復活の宝玉。交換しますか？","道具屋が勇者の印に目を留めた。交換品は復活の宝玉。勇者の印を手放すのをやめますか？",
+    function(){ G.item={id:"houju",name:"復活の宝玉"}; SFX.revive(); log("勇者の印を復活の宝玉と交換した。","good"); facilityDone(); },
+    function(){ facilityDone(); },
+    "鍛冶屋なら鋼の剣、鎧屋なら騎士の鎧、盾屋ならツインソード、教会なら秘めたる力にも換わる品だ");
+   return;
+ }
  var a=AREAS[0]; var factor=(1+a.corr/50)*rnd(0.8,1.5); /* 施設の価格は街道（エリア補正0）で計算 */
  var def=shopPickItem();
  var price=finalPrice(Math.max(5,Math.round(60*factor)));
@@ -3120,7 +3132,7 @@ function facCarriage(){
  /* v73: 行き先は居住区。同じ階層は外す。未踏破でもB1可 */
  var cands=gondolaCands();
  if(!cands.length){ facilityDone(); return; } /* v74: 候補空なら出さない */
- var dest=pick(cands);
+ var dest=pickNoRepeat(cands,function(x){return "gondola:"+x;});
  var fare=[0,10,21,33,46,60,75,91,108][dest];
  var dname=dest===1?"地上の街":AREAS[dest].name+"居住区";
  log(dname+"直通のゴンドラが来た。運賃は "+fare+"G。","info");
@@ -3196,7 +3208,7 @@ function gambleCoinResult(start,guessHeads){
    身につけると付け替えになり、外した魔法は消える。料金はギルドと同じく自分のレベルと同数の金貨 */
 function facMagicShop(){
  G.scene="shop"; G._shopKind="magic";
- var sp=pick(SPELLS); var fee=G.lv;
+ var sp=pickNoRepeat(SPELLS,function(x){return "goods:spell:"+x.id;}); var fee=G.lv;
  askPair("魔法屋がある。"+sp.icon+" "+sp.name+"――料金 "+fee+"G。身につけますか？",
          "魔法屋がある。"+sp.icon+" "+sp.name+"――料金 "+fee+"G。やめますか？",
   function(){
@@ -3225,7 +3237,7 @@ function facMagicShop(){
 var FORTUNE_NAMES={STR:"勝利運",VIT:"健康運",INT:"知星運",DEX:"探物運",AGI:"回避運",LUK:"幸福運"};
 function facFortune(){
  G.scene="shop"; G._shopKind="fortune";
- var stat=pick(STATS);
+ var stat=pickNoRepeat(STATS,function(x){return "goods:fortune:"+x;});
  var fee=eff(stat);
  var fname=FORTUNE_NAMES[stat];
  askPair("占い師がいる。お主の"+fname+"を金貨"+fee+"枚で占ってやろう？ 占いますか？",
@@ -3244,7 +3256,7 @@ function facFortune(){
 /* クエストは同時に1件だけ。受けた街のエリア（＝街道に入ってきたエリア）に紐付く。
    達成したら、どこのエリアの街の依頼所でも報告して報酬を受け取れる。
    未達成のうちに依頼所に来ると、取り消しを選べる（取り消せばその場で新しい依頼が提示される）。
-   所持状態は G.quest に持ち、神殿セーブにそのまま含まれる */
+   所持状態は G.quest に持ち、オートセーブにそのまま含まれる */
 function questLabel(q){
  if(q.type==="slay")return AREAS[q.area].name+"の"+q.target+"討伐";
  if(q.type==="spring")return "「"+SPRING_DEFS[q.target].name+"」の発見";
@@ -3497,7 +3509,8 @@ function springEvent(){ springEventImpl(false); }
 function mysterySpringEvent(){ springEventImpl(true); }
 function springEventImpl(mystery){
  G.scene="spring"; G._goddess=false;
- var k=pick(SPRING_KINDS);
+ var k=mystery?pick(SPRING_KINDS):pickNoRepeat(SPRING_KINDS,function(x){return "spring:"+x;});
+ if(!mystery)G._lastEv="spring:"+k;
  /* ハズレ率：通常の泉は2/5（当たり60%）。謎の泉は当たり35%・毒65%（変更・決定2026-12-03）。
     当たり／ハズレは泉が出現した時点で先に決めておく（入る時に抽選しない） */
  var bad=Math.random()<(mystery?0.65:0.4);
@@ -3663,7 +3676,8 @@ function safeEvent(){
 function merchantEvent(){
  G.scene="merchant";
  var a=AREAS[G.area]; var factor=(1+a.corr/50)*rnd(0.8,1.5);
- var kind=pick(["food","weapon","shield","armor","item","heal"]);
+ var kind=pickNoRepeat(["food","weapon","shield","armor","item","heal"],function(x){return "merchant:"+x;});
+ G._lastEv="merchant:"+kind;
  if(kind==="food"){
    var price=finalPrice(Math.max(1,Math.round(2*30*factor)));
    askPair("行商人：食料30は "+price+"Gだ。買いますか？","行商人：食料30は "+price+"Gだ。立ち去りますか？",
@@ -3682,9 +3696,9 @@ function merchantEvent(){
     function(){ movePrompt(); },"流れの行商人");
  } else {
    var obj,price4,label,trade=tradeIn(kind);
-   if(kind==="weapon"){ var w=pick(WEAPONS); obj={name:w[0],power:w[1],sp:null}; price4=Math.round((w[1]*10)*factor); label="⚔️ "+w[0]+"（"+w[1]+"）"; }
-   if(kind==="shield"){ var s=pick(SHIELDS); obj={name:s[0],power:s[1],sp:null}; price4=Math.round((s[1]*10)*factor); label="🛡️ "+s[0]+"（"+s[1]+"）"; }
-   if(kind==="armor"){ var ar=pick(ARMORS); obj={name:ar[0],power:ar[1],sp:null}; price4=Math.round((ar[1]*10)*factor); label="🥋 "+ar[0]+"（"+ar[1]+"）"; }
+   if(kind==="weapon"){ var w=pickNoRepeat(WEAPONS,function(x){return "goods:"+x[0];}); obj={name:w[0],power:w[1],sp:null}; price4=Math.round((w[1]*10)*factor); label="⚔️ "+w[0]+"（"+w[1]+"）"; }
+   if(kind==="shield"){ var s=pickNoRepeat(SHIELDS,function(x){return "goods:"+x[0];}); obj={name:s[0],power:s[1],sp:null}; price4=Math.round((s[1]*10)*factor); label="🛡️ "+s[0]+"（"+s[1]+"）"; }
+   if(kind==="armor"){ var ar=pickNoRepeat(ARMORS,function(x){return "goods:"+x[0];}); obj={name:ar[0],power:ar[1],sp:null}; price4=Math.round((ar[1]*10)*factor); label="🥋 "+ar[0]+"（"+ar[1]+"）"; }
    if(isDupEquip(kind,obj)){
      /* v70: 行商人は被った場合のみ瓶詰め妖精50Gを売る。剣/鎧/盾で色分け */
      var cur2=kind==="weapon"?G.weapon:(kind==="shield"?G.shield:G.armor);
@@ -3715,7 +3729,7 @@ function merchantEvent(){
 function pickTip(){
  var pool=[];
  ITEM_DEFS.forEach(function(d){ if(d.id!=="seal"&&d.id!=="selfbook")pool.push(d.name+"――"+d.desc); });
- pool.push("勇者の印――鍛冶屋では鋼の剣、鎧屋では騎士の鎧、盾屋ではツインソード、神殿では復活の宝玉、教会では秘めたる力と交換できる。商人ギルドでは500枚で売れる。");
+ pool.push("勇者の印――鍛冶屋では鋼の剣、鎧屋では騎士の鎧、盾屋ではツインソード、道具屋では復活の宝玉、教会では秘めたる力と交換できる。商人ギルドでは500枚で売れる。");
  pool.push("金塊・銀塊・宝石・魔鉱石・ガラクタは、街道の商人ギルドで買い取ってもらえる。");
  pool.push("商人ギルドパスを持っていると、買い物の金額が全部半額になる。");
  pool.push("能力のリングは+10、ブレスレットは+20（どちらも固定）、バングルは+30%、ガントレットは+50%。持っている間だけ効く。");
@@ -3726,7 +3740,7 @@ function pickTip(){
  pool.push("暴食の鎧は性能50の鎧だが、食料消費が一歩ごとに+2される。");
  pool.push("拾った食料には毒や腐敗の判定がある。買った食料は安全だ。毒は運と知恵で避けられる――知は身を助く。");
  pool.push("安全地帯では VIT×2 ＋ 最大HPの20% が回復する。");
- pool.push("神殿でセーブして復活の宝玉を持っていれば、死んでもセーブした時の姿で蘇れる。");
+ pool.push("復活の宝玉を持っていれば、死んでも地上・居住区に入った時の姿で蘇れる。");
  pool.push("同じモンスターを倒し続けると、そのモンスターは少しずつ弱くなっていく。ただし弱くなるのは、本来の強さの半分までだ。");
  pool.push("留まると少しだけ回復する。進まないのも、時には手だ。");
  pool.push("街道以外の各エリアにはダンジョンが一つある。中は敵と宝箱と出口だけで、泉も安全地帯も出ない。その代わり食料の減りは半分だ。出口を見つけるまで出られない。長く潜って稼ぐ場所だが、回復は持ち込み頼みになる。");
@@ -3737,6 +3751,8 @@ var DEMANDERS=["旅人","行者","巡礼者","異邦人"];
 function personEvent(){
  G.scene="person";
  var name=pick(PERSON_TYPES);
+ if(G._lastEv==="person:"+name){ personEvent(); return; } /* v75 */
+ G._lastEv="person:"+name;
  /* v73: 地上の街で裸（heroDmg=2）の時に警邏官に会うと問答無用で牢獄ゲームオーバー */
  if(name==="警邏官"&&G.area===0&&(G.fromArea||1)===1&&G.heroDmg===2){
    G._personKind=name;
@@ -4016,6 +4032,7 @@ function chestEvent(fromEnemy){
    「しまった！　罠が作動した！」で罠が発動する。罠がない場合は、発動する物がないので
    そのまま開封の問いへ進む。1回あたりの確率は罠解除と同じ（型特典倍率込み） */
 function chestInvestigate(C){
+ if(C.mimic){ mimicBattle(C.mimic); return; } /* v75: 調べる時点で襲う */
  var p=(1/C.trapDiff)*perkMul(), dex=eff("DEX");
  if(trialP(p,dex)||trialP(p,dex*2)){
   C.misinfo=false;
@@ -4331,7 +4348,10 @@ function agiMitigation(){
 }
 function enemyDiff(e){
  var req=enemyReq(e);
- req-=Math.min(5,(G.kills[e.name]||0)*0.5); /* 繰り返し討伐で弱くなる */
+ /* v75: 繰り返し討伐の弱体化は0.5,0.4,0.3…最低0.3、最大5（16回で到達） */
+ var _k=G.kills[e.name]||0,_w=0;
+ for(var _i=1;_i<=_k;_i++)_w+=Math.max(0.3,0.5-0.1*(_i-1));
+ req-=Math.min(5,_w);
  if(e._indiv==null)e._indiv=(Math.random()+Math.random()-1)*2;
  req+=e._indiv;
  if(G.inDungeon)req+=3; /* 裏ダンジョン */
@@ -4358,10 +4378,12 @@ function enemyKnown(e){
  return false;
 }
 function encounter(){
+ G._lastEv=null; /* v75: モンスターは連続被りの対象外 */
  beginEncounter(pickEnemy());
 }
 /* そのエリアのボスとの遭遇（魔誘石の「何も起こらない」変換先）。魔界ではボス＝魔王 */
 function bossEncounter(){
+ G._lastEv=null;
  var a=AREAS[G.area], archs=MON_ARCH[G.area]||[];
  var b=a.mon[14];
  beginEncounter({name:b[0],lv:b[1],cat:"boss",boss:true,arch:archs[14]||"boss",req:reqLevel(G.area,14)});
@@ -4594,17 +4616,17 @@ function onDeath(e){
    });
    G.scene="field"; movePrompt(); render(); return;
  }
- /* 神殿復活：復活の宝玉を持ち、神殿の記録がある時だけ、記録した時の状態で蘇る */
- var ts=loadSave();
+ /* v75: 復活の宝玉は、地上・居住区に入った時のオートセーブ（旧神殿記録があればそれ）で蘇る */
+ var ts=loadAutosave()||loadSave();
  if(ts&&hasItem("houju")){
    G=ts; G.over=false;
    var needManaR=(G.mana==null);
    if(needManaR)G.mana=manaMax();
-   clearSave();
+   clearSave(); clearAutosave(); _autosaveSuppress=true; _wasStreet=(G.area===0&&!G.inDungeon);
    if(G.item&&G.item.id==="houju")G.item=null;
    SFX.revive();
-   log("復活の宝玉が砕け、光に包まれた――神殿でセーブした時の姿で蘇った！","good");
-   log("宝玉と神殿の記録は失われた。また蘇りたければ、神殿でセーブし直すこと。","sys");
+   log("復活の宝玉が砕け、光に包まれた――記録された時の姿で蘇った！","good");
+   log("宝玉と記録は失われた。また蘇りたければ、地上・居住区に入り直すこと。","sys");
    G.scene="field"; movePrompt();
    render(); return;
  }
@@ -4612,7 +4634,7 @@ function onDeath(e){
  SFX.death(); gameOver(e);
 }
 function gameOver(e){
- G.over=true; clearSave();
+ G.over=true; clearSave(); clearAutosave(); /* v75: 死亡でオートセーブ消去 */
  document.getElementById("playArea").classList.add("hidden");
  document.getElementById("endArea").innerHTML=
   '<div class="overlay"><h2>GAME OVER</h2>'+
@@ -4623,7 +4645,7 @@ function gameOver(e){
  render();
 }
 function ending(){
- G.over=true; clearSave(); SFX.levelup();
+ G.over=true; clearSave(); clearAutosave(); SFX.levelup();
  document.getElementById("playArea").classList.add("hidden");
  document.getElementById("endArea").innerHTML=
   '<div class="overlay"><h2>★ ENDING ★</h2>'+
@@ -4635,7 +4657,7 @@ function ending(){
 }
 /* ================= 開始・UI ================= */
 function startNew(){
- clearSave(); /* 新しい冒険では前の神殿の記録は引き継がない */
+ clearSave(); clearAutosave(); _wasStreet=false; _autosaveSuppress=false;
  G=newGame(); logLines=[];
  document.getElementById("titleScreen").classList.add("hidden");
  document.getElementById("gameScreen").classList.remove("hidden");
@@ -4643,7 +4665,7 @@ function startNew(){
  document.getElementById("endArea").innerHTML="";
  log("冒険が始まった。地上の街に立っている。魔王を倒すのが目的だ。","info");
  log("問いの1割は反転する。よく読んで答えること。","warn");
- log("セーブは街道の神殿でのみできる。セーブせずに中断すれば、最初からだ。","sys");
+ log("地上・居住区に入ると自動で記録される。再開・死亡で記録は消える。","sys");
  movePrompt(); render();
 }
 function migrateRenames(){
@@ -4652,7 +4674,9 @@ function migrateRenames(){
  if(G.quest&&map[G.quest.target])G.quest.target=map[G.quest.target];
 }
 function startContinue(saved){
+ clearSave(); clearAutosave(); /* v75: 再開でオートセーブ消去 */
  G=saved; logLines=[]; migrateRenames();
+ _autosaveSuppress=true; _wasStreet=(G.area===0&&!G.inDungeon);
  /* マナが記録にない場合は、上限いっぱいで読み込む */
  var needMana=(G.mana==null);
  if(needMana)G.mana=manaMax();
@@ -4665,13 +4689,13 @@ function startContinue(saved){
  render();
 }
 function showTitle(){
- var sv=loadSave();
+ var sv=loadAutosave()||loadSave();
  document.getElementById("gameScreen").classList.add("hidden");
  document.getElementById("titleScreen").classList.remove("hidden");
  document.getElementById("continueBtn").classList.toggle("hidden",!sv);
  document.getElementById("saveInfo").textContent=sv
-  ?("神殿の記録あり：Lv "+sv.lv+" ／ ターン "+sv.turns+" ―「つづきから」でこの状態に戻れる。復活の宝玉があれば、死んでもこの状態で蘇れる")
-  :"神殿の記録なし（セーブは街道の神殿でのみ可能）";
+  ?("中断記録あり：Lv "+sv.lv+" ／ ターン "+sv.turns+" ―「つづきから」でこの状態に戻れる（再開で記録は消える）。復活の宝玉があれば、死んでもこの状態で蘇れる")
+  :"中断記録なし（地上・居住区に入ると自動で記録される）";
 }
 document.addEventListener("DOMContentLoaded",function(){
  logEl=document.getElementById("log");
@@ -4688,10 +4712,10 @@ document.addEventListener("DOMContentLoaded",function(){
    if(k==="y")answer(true); else if(k==="n")answer(false);
  });
  document.getElementById("newBtn").addEventListener("click",function(){SFX.decide(); startNew();});
- document.getElementById("continueBtn").addEventListener("click",function(){ var sv=loadSave(); if(sv){SFX.decide(); startContinue(sv);} });
+ document.getElementById("continueBtn").addEventListener("click",function(){ var sv=loadAutosave()||loadSave(); if(sv){SFX.decide(); startContinue(sv);} });
  document.getElementById("cacheBtn").addEventListener("click",function(){
    /* キャッシュとセーブを消して読み直す（旧版が残る事故の対策） */
-   clearSave();
+   clearSave(); /* キャッシュ消しではオートセーブは残す（銀行等と同じ扱い） */
    var done=function(){ location.reload(); };
    if(window.caches&&caches.keys){ caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){return caches.delete(k);})); }).then(done,done); }
    else done();
