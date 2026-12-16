@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v73 -->
+<!-- ヴェーレンヨルン v74 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -2045,7 +2045,7 @@ function stay(){
  /* 飢餓中（食料0）は留まる回復がゼロになる（2026-11-22決定。対象は留まる回復とキャンプだけ） */
  if(G.food<=0){ log("その場に留まった。飢えていて、HPは回復しなかった。","warn"); }
  else if(G.hp<G.maxhp){
-   var h=G.hp*0.01; G.hp=Math.min(G.maxhp,G.hp+h);
+   var h=((G.area===0&&(G.fromArea||1)===1)?G.maxhp:G.hp)*0.01; /* v74: 地上のみ最大HPの1% */ G.hp=Math.min(G.maxhp,G.hp+h);
    log("その場に留まった。HPが "+Math.max(1,Math.round(h))+" 回復した。","good");
  } else log("その場に留まった。","sys");
  stayMana();
@@ -2141,12 +2141,12 @@ function stepEvent(forceEvent,accUsed){
       依頼所の出現（施設抽選とは別枠）に回す。街の終わり5%はその間も据え置きで、
       イベント帯が78%→73%に縮む。報告が済めば通常配分に戻る */
    var qb=(G.quest&&G.quest.done)?0.10:0;
-   var streetP=0.05, nothingP=qb>0?0.02:0.07; /* v62: 何も起こらないから10%を施設へ */
+   var streetP=0.05, nothingP=qb>0?0.01:0.04, innP=0.02, foodP=0.02; /* v74: 何も起こらないから宿屋1%・食料品店2%を直で。道迷い/ワープ各0.5%の浮き1%も宿屋直へ */
    /* v70: 階層ごとの特別施設（B1神通屋/B2ヴァルハラ銀行/B3仕立て屋/B4 S.H.I.E.L.D./B5武器庫/B6四次元屋）は
       「何も起こらない」から2%（通常時は何も起こらない7%→5%） */
    var specialP=SPECIAL_FACILITY[curFloor()]?0.02:0;
-   var kBand=1-nothingP-streetP-qb, kU=kBand/880;
-   if(forceEvent){ er=Math.random()*(kBand+streetP+qb); }
+   var kBand=1-nothingP-streetP-qb-innP-foodP, kU=kBand/880;
+   if(forceEvent){ er=Math.random()*(kBand+streetP+qb+innP+foodP); }
    else if(r<nothingP-specialP){
      /* v72: 地上の何も起きないから石板屋1%、死んだ場所なら装備回収1% */
      var sekP=((G.fromArea||1)===1&&nothingP-specialP>=0.01)?0.01:0;
@@ -2160,11 +2160,13 @@ function stepEvent(forceEvent,accUsed){
    else if(er<756*kU){ facilityEvent(); }
    else if(er<797*kU){ merchantEvent(); }
    else if(er<838*kU){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else personEvent(); }
-   else if(er<848*kU){ lostEvent(); }
-   else if(er<859*kU){ if((G.fromArea||1)===1){ nothingOutcome(forceEvent,accUsed); } else shaftEvent(); } /* v61: 地上の街では縦穴なし */
-   else if(er<869*kU){ warpEvent(); }
+   else if(er<838*kU+0.005){ lostEvent(); } /* v74: 0.5% */
+   else if(er<838*kU+0.005+11*kU){ if((G.fromArea||1)===1){ nothingOutcome(forceEvent,accUsed); } else shaftEvent(); }
+   else if(er<838*kU+0.01+11*kU){ warpEvent(); } /* v74: 0.5% */
    else if(er<kBand){ if((G.fromArea||1)===1){ nothingOutcome(forceEvent,accUsed); } else pitEvent(); } /* v58: 地上の街では落とし穴なし */
    else if(er<kBand+streetP){ streetEndEvent(); }
+   else if(er<kBand+streetP+innP){ facInn(); }
+   else if(er<kBand+streetP+innP+foodP){ facShop(); }
    else { facQuestOffice(); }
    render(); return;
  }
@@ -2710,6 +2712,7 @@ function facilityEvent(){
  if(hpF>=0.98){ /* v66: 宿屋を一歩あたり1.1%へ。空く6%分を盾屋・鎧屋1ずつ・鍛冶屋/道具屋/魔法屋/道場1ずつへ（施設54.8%換算） */
    var u=1/0.548; w.inn=1.1*u; w.tateya+=1*u; w.yoroya+=1*u; w.blacksmith+=1*u; w.item+=1*u; w.magic+=1*u; w.dojo+=1*u; }
  if(foodF>0.8){ w.blacksmith+=3; w.tateya+=1.5; w.yoroya+=1.5; w.shop-=6; }
+ if(!gondolaCands().length)w.gondola=0; /* v74 */
  var table=[["inn",function(){facInn();}],["shop",function(){facShop();}],["tateya",function(){facTateya();}],["yoroya",function(){facYoroya();}],
   ["blacksmith",function(){facBlacksmith();}],["dojo",function(){facDojo(pick(STATS));}],["quest",function(){facQuestOffice();}],
   ["temple",function(){facTemple();}],["church",function(){facChurch();}],["merchant",function(){facMerchantGuild();}],
@@ -3111,12 +3114,12 @@ function facItemShop(){
 /* ゴンドラ：行き先（街道以外の7エリア）を掲げて来る。通過するゴンドラが止まる演出。
    運賃は行き先で決まる（エリア番号×25：草原25／荒野50／森75／山道100／砂漠125／妖精界150／魔界175）。
    乗れば運賃を払って、イベントなしで一気にそのエリアへ移動する。金貨が足りなければ店と同じで乗れないだけ */
+function gondolaCands(){ var cur=curFloor(), maxD=Math.max(1,Math.min(AREAS.length-1,(G.deepest||0)+1)), c=[]; for(var di=1;di<=maxD;di++)if(di!==cur)c.push(di); return c; }
 function facCarriage(){
  G.scene="carriage";
  /* v73: 行き先は居住区。同じ階層は外す。未踏破でもB1可 */
- var cur=curFloor(), maxD=Math.max(1,Math.min(AREAS.length-1,(G.deepest||0)+1)), cands=[];
- for(var di=1;di<=maxD;di++)if(di!==cur)cands.push(di);
- if(!cands.length)cands=[1];
+ var cands=gondolaCands();
+ if(!cands.length){ facilityDone(); return; } /* v74: 候補空なら出さない */
  var dest=pick(cands);
  var fare=[0,10,21,33,46,60,75,91,108][dest];
  var dname=dest===1?"地上の街":AREAS[dest].name+"居住区";
@@ -4270,6 +4273,7 @@ function corpseLoot(){
  offerEquip(kind,obj,function(){ movePrompt(); });
 }
 function afterChest(){
+ if(G._ariadneAfterChest){ G._ariadneAfterChest=false; if(ariadneCheck())return; }
  G.scene="field"; movePrompt();
 }
 /* ================= 戦闘 ================= */
@@ -4277,13 +4281,10 @@ function afterChest(){
 /* ===== 戦闘システム v60（叩き台v2） =====
    総合戦闘力は腕力偏重。レベルそのものは数えず、標準的な育ち方の換算レベルに直す。
    モンスターの強さは必要換算レベル。差で危険度の帯が決まる。 */
-var REQ_BOSS=[0,13,30,38,44,49,54,59,64];
-var REQ_CUM=[0,1,2,3,4,6,8,10,12,14,17,20,23,26,30];
-function reqLevel(area,idx){
- if(area<=1)return 2+(REQ_BOSS[1]-2)*REQ_CUM[idx]/30;
- var start=reqLevel(area-1,7);
- return start+(REQ_BOSS[area]-start)*REQ_CUM[idx]/30;
-}
+var REQ_BOSS=[0,15,30,38,44,49,54,59,64]; /* v74: B1ボス15 */
+/* v74: 6段階。B1必要換算 弱雑魚0-1/雑魚2-4/中堅5-7/上位8-10/強敵11-12/ボス15。他階層はボス必要換算に比例 */
+var REQ_B1=[0,0.5,1,2,2.7,3.3,4,5,6,7,8,10,11,12,15];
+function reqLevel(area,idx){ return REQ_BOSS[Math.max(1,area)]*REQ_B1[idx]/15; }
 function combatPower(){
  var w=weaponPower(); /* v71: ツインソード攻撃+30廃止、力+20はeff経由 */
  return eff("STR")*2+w+eff("VIT")+eff("AGI")*0.7+(armorVal()+shieldPct())*0.5+(eff("DEX")+eff("LUK"))*0.3+eff("INT")*0.2;
@@ -4342,15 +4343,11 @@ function pickEnemy(){
  /* 出現配分はエリアごとにずれる：ザコから2%が中堅へ、中堅から1%が強敵へ、強敵から0.5%がボスへ。
     草原 ザコ50/中堅36/強敵8/ボス2 → 魔界 38/42/11/5。特殊4%は全エリア据え置き。格内は均等。
     街道（エリア0）は梯子の対象外（モンスター自体が出ない） */
- var wZ=52-2*i, wM=36+i, wS=7+0.5*i, wB=2+0.5*i; /* v61: 強敵-1%・特殊-1%を雑魚へ */
+ /* v74: 全階層同じ割合 弱雑魚35/雑魚20/中堅15/上位10/強敵5/ボス2/特殊3 */
+ var tiers=[[35,0,2,"weak"],[20,3,6,"zako"],[15,7,9,"mid"],[10,10,11,"upper"],[5,12,13,"strong"]];
  var r=Math.random()*100;
- if(r<wZ){ var zi=irnd(0,6); var z=a.mon[zi]; return {name:z[0],lv:z[1],cat:"zako",arch:archs[zi]||"slime",req:reqLevel(G.area,zi)}; }
- r-=wZ;
- if(r<wM){ var mi=irnd(7,11); var m=a.mon[mi]; return {name:m[0],lv:m[1],cat:"mid",arch:archs[mi]||"human",req:reqLevel(G.area,mi)}; }
- r-=wM;
- if(r<wS){ var si=irnd(12,13); var m2=a.mon[si]; return {name:m2[0],lv:m2[1],cat:"strong",arch:archs[si]||"oni",req:reqLevel(G.area,si)}; }
- r-=wS;
- if(r<wB){ var b=a.mon[14]; return {name:b[0],lv:b[1],cat:"boss",boss:true,arch:archs[14]||"boss",req:reqLevel(G.area,14)}; }
+ for(var ti=0;ti<tiers.length;ti++){ if(r<tiers[ti][0]){ var ei=irnd(tiers[ti][1],tiers[ti][2]); var em=a.mon[ei]; return {name:em[0],lv:em[1],cat:tiers[ti][3],arch:archs[ei]||"slime",req:reqLevel(G.area,ei)}; } r-=tiers[ti][0]; }
+ if(r<2){ var b=a.mon[14]; return {name:b[0],lv:b[1],cat:"boss",boss:true,arch:archs[14]||"boss",req:reqLevel(G.area,14)}; }
  return {name:a.special,lv:G.lv+10+a.corr,cat:"special",special:true,arch:"shadow"};
 }
 function enemyKnown(e){
@@ -4499,7 +4496,7 @@ function fight(e,fleeing){
  }
  breakCheck("weapon"); breakCheck("shield"); breakCheck("armor");
  if(G.hp<=0){ SFX.hurt(); log(e.name+"を倒したが、力尽きた…。","bad"); onDeath(e); return; }
- if(ariadneCheck())return;
+ /* v74: アリアドネは報酬後。ここでは発動しない */
  if(dmg>0)log(dmg+" ダメージを受けた。","bad");
  SFX.hit();
  winBattle(e,isMaou);
@@ -4546,7 +4543,8 @@ function winBattle(e,isMaou){
  /* 宝箱ドロップ判定（試行方式。盗賊型×1.4・勇者型×1.15は1回あたりの成功率に掛かる） */
  var p=(AREAS[G.area].corr+e.lv)/5000*perkMul(), drop=false;
  for(var i=0;i<eff("LUK");i++){ if(Math.random()<p){drop=true;break;} }
- if(drop){ log(e.name+"が宝箱を落とした！","info"); chestEvent(true); }
+ if(drop){ log(e.name+"が宝箱を落とした！","info"); G._ariadneAfterChest=true; chestEvent(true); }
+ else if(ariadneCheck()){ /* v74: 報酬を受け取ってから送還。魔王は上のending優先 */ }
  else if(ab){ ab(); }
  else { G.scene="field"; movePrompt(); }
  render();
@@ -4643,7 +4641,7 @@ function startNew(){
  document.getElementById("gameScreen").classList.remove("hidden");
  document.getElementById("playArea").classList.remove("hidden");
  document.getElementById("endArea").innerHTML="";
- log("冒険が始まった。草原に立っている。魔王を倒すのが目的だ。","info");
+ log("冒険が始まった。地上の街に立っている。魔王を倒すのが目的だ。","info");
  log("問いの1割は反転する。よく読んで答えること。","warn");
  log("セーブは街道の神殿でのみできる。セーブせずに中断すれば、最初からだ。","sys");
  movePrompt(); render();
