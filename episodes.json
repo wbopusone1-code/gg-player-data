@@ -2,18 +2,63 @@
  "episodes": [
   {
    "id": "ep1",
-   "label": "第１話",
+   "label": "第1話",
    "file": "ep1.json"
   },
   {
    "id": "ep2",
-   "label": "第２話",
+   "label": "第2話",
    "file": "ep2.json"
   },
   {
-   "id": "test-ep3",
-   "label": "テスト話",
-   "file": "test-ep3.json"
+   "id": "ep3",
+   "label": "第3話",
+   "file": "ep3.json"
+  },
+  {
+   "id": "ep4",
+   "label": "第4話",
+   "file": "ep4.json"
+  },
+  {
+   "id": "ep5",
+   "label": "第5話",
+   "file": "ep5.json"
+  },
+  {
+   "id": "ep6",
+   "label": "第6話",
+   "file": "ep6.json"
+  },
+  {
+   "id": "ep7",
+   "label": "第7話",
+   "file": "ep7.json"
+  },
+  {
+   "id": "ep8",
+   "label": "第8話",
+   "file": "ep8.json"
+  },
+  {
+   "id": "ep9",
+   "label": "第9話",
+   "file": "ep9.json"
+  },
+  {
+   "id": "ep10",
+   "label": "第10話",
+   "file": "ep10.json"
+  },
+  {
+   "id": "ep11",
+   "label": "第11話",
+   "file": "ep11.json"
+  },
+  {
+   "id": "ep12",
+   "label": "第12話",
+   "file": "ep12.json"
   }
  ]
 }
