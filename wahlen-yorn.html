@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v71 -->
+<!-- ヴェーレンヨルン v72 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -345,6 +345,7 @@ var ITEM_DEFS=[
  {id:"cloak",name:"透明マント",desc:"持っている間、敵と人に出会わなくなる。"},
  {id:"mayuseki",name:"魔誘石",desc:"持っている間、「何も起こらない」の10%がそのエリアのボスとの遭遇に変わる。"},
  {id:"onsenegg",name:"温泉玉子",desc:"持っている間、泉に着いた時点で、その泉が毒（ハズレ）かどうかが分かる。謎の泉については、その正体（効果）が分かる。消費はしない。"},
+ {id:"superheal",name:"超回復薬",desc:"手に入れた瞬間にHP・マナ・食料が全快する。アイテム欄には残らない。"},
  {id:"bomb",name:"超破壊爆弾",desc:"次の戦闘は相手が誰でも無条件で勝つ（1回限り）。"},
  {id:"kabu",name:"せいちょうカブ",desc:"レベルアップの成長と道場の効果が2倍になる。"},
  {id:"hiden",name:"秘伝書",desc:"持っていると、レベルアップ時に全能力がさらに+1される。"},
@@ -576,7 +577,7 @@ function loadVault(){
  var v=null;
  try{var t=localStorage.getItem(VAULT_KEY); if(t)v=JSON.parse(t);}catch(e){}
  if(!v||typeof v!=="object")v={};
- return {gold:v.gold||0,spell:v.spell||null,armor:v.armor||null,shield:v.shield||null,weapon:v.weapon||null,item:v.item||null};
+ return {gold:v.gold||0,spell:v.spell||null,armor:v.armor||null,shield:v.shield||null,weapon:v.weapon||null,item:v.item||null,monolith:v.monolith||null,death:v.death||null}; /* v72: モノリス記録と死の記録も同じ別保存 */
 }
 function saveVault(v){ try{localStorage.setItem(VAULT_KEY,JSON.stringify(v));}catch(e){} }
 
@@ -633,7 +634,7 @@ function foodCap(){ return Math.floor(G.maxhp/2); }
    ギャンブル装備の目振り直しでも消えない */
 function weaponPower(){ var w=G.weapon; if(!w)return 0; var p; if(w.sp==="GAMBLE")p=w.roll||0; else if(w.sp)p=eff(w.sp); else p=w.power||0; p+=(w.bonus||0); if(spellActive("enchant"))p=Math.floor(p*1.2); return p; }
 function shieldPct(){ var s=G.shield; if(!s)return 0; if(s.sp==="GAMBLE")return (s.roll||0)+(s.bonus||0); if(s.sp)return Math.min(90,eff(s.sp)*0.5)+(s.bonus||0); return (s.power||0)+(s.bonus||0); }
-function armorVal(){ var a=G.armor; if(!a)return 0; if(a.sp==="GAMBLE")return (a.roll||0)+(a.bonus||0); if(a.sp==="BOUSHOKU")return 0; if(a.sp)return evalArmorSp(a.sp)+(a.bonus||0); return (a.power||0)+(a.bonus||0); }
+function armorVal(){ var a=G.armor; if(!a)return 0; if(a.sp==="GAMBLE")return (a.roll||0)+(a.bonus||0); if(a.sp==="BOUSHOKU")return 50+(a.bonus||0); /* v72: 暴食の鎧は性能50 */ if(a.sp)return evalArmorSp(a.sp)+(a.bonus||0); return (a.power||0)+(a.bonus||0); }
 /* ギャンブル装備の出目の範囲：ソード威力1〜100／シールド軽減率1〜50%／アーマー軽減値1〜100 */
 function gambleRange(kind){ return kind==="shield"?50:100; }
 /* 壊れない装備（v38）：ダイヤ系は破損判定を受けない（戦闘・罠・復活の全経路で共通） */
@@ -686,7 +687,7 @@ function equipValue(kind,obj){
   if(obj.sp)return Math.round(Math.min(90,eff(obj.sp)*0.5))+(obj.bonus||0);
   return (obj.power||0)+(obj.bonus||0);
  }
- if(obj.sp==="BOUSHOKU")return 0;
+ if(obj.sp==="BOUSHOKU")return 50+(obj.bonus||0); /* v72 */
  if(obj.sp==="GAMBLE")return (obj.roll||0)+(obj.bonus||0);
  if(obj.sp)return Math.round(evalArmorSp(obj.sp))+(obj.bonus||0);
  return (obj.power||0)+(obj.bonus||0);
@@ -892,8 +893,8 @@ var MAYOI_ART="使用中画像/その他/迷い.webp";
 var LEVELUP_ART="使用中画像/その他/レベルアップ.webp";
 var GODDESS_ART="使用中画像/その他/女神.webp";
 var MERCHANT_ART="使用中画像/その他/行商人.webp";
-var SHOP_ART={"dojo": "使用中画像/店/dojo.webp", "magic": "使用中画像/店/magic.webp", "merchant": "使用中画像/店/merchant.webp", "inn": "使用中画像/店/inn.webp", "blacksmith": "使用中画像/店/blacksmith.webp", "armorer": "使用中画像/店/armorer.webp", "tateya": "使用中画像/店/tateya.webp", "yoroya": "使用中画像/店/armorer.webp", "item": "使用中画像/店/item.webp", "church": "使用中画像/店/church.webp", "quest": "使用中画像/店/quest.webp", "fortune": "使用中画像/店/fortune.webp", "gamble": "使用中画像/店/gamble.webp", "gondola": "使用中画像/店/gondola.webp", "guild_hero": "使用中画像/店/guild_hero.webp", "guild_warrior": "使用中画像/店/guild_warrior.webp", "guild_thief": "使用中画像/店/guild_thief.webp", "guild_mage": "使用中画像/店/guild_mage.webp", "temple": "使用中画像/店/temple.webp", "bank": "使用中画像/店/bank.webp", "shintsuya": "使用中画像/店/shintsuya.webp", "shitateya": "使用中画像/店/shitateya.webp", "shield": "使用中画像/店/shield.webp", "bukiko": "使用中画像/店/bukiko.webp", "yojigenya": "使用中画像/店/yojigenya.webp"};
-var ART_SOURCE={"モンスター:スライム": "使用中画像/モンスター/スライム.webp", "モンスター:大イモムシ": "使用中画像/モンスター/大イモムシ.webp", "モンスター:ツノウサギ": "使用中画像/モンスター/ツノウサギ.webp", "モンスター:剣甲虫": "使用中画像/モンスター/剣甲虫.webp", "モンスター:鈎ネズミ": "使用中画像/モンスター/鈎ネズミ.webp", "モンスター:Gスパイダー": "使用中画像/モンスター/Gスパイダー.webp", "モンスター:Gスネーク": "使用中画像/モンスター/Gスネーク.webp", "モンスター:ゴブリン": "使用中画像/モンスター/ゴブリン.webp", "モンスター:コボルド": "使用中画像/モンスター/コボルド.webp", "モンスター:オーク": "使用中画像/モンスター/オーク.webp", "モンスター:野盗": "使用中画像/モンスター/野盗.webp", "モンスター:リザードマン": "使用中画像/モンスター/リザードマン.webp", "モンスター:オーガ": "使用中画像/モンスター/オーガ.webp", "モンスター:アウルベア": "使用中画像/モンスター/アウルベア.webp", "モンスター:草原の暴君ライオネル": "使用中画像/モンスター/草原の暴君ライオネル.webp", "モンスター:砂ネズミ": "使用中画像/モンスター/砂ネズミ.webp", "モンスター:毒サソリ": "使用中画像/モンスター/毒サソリ.webp", "モンスター:ハゲタカ": "使用中画像/モンスター/ハゲタカ.webp", "モンスター:砂スライム": "使用中画像/モンスター/砂スライム.webp", "モンスター:岩トカゲ": "使用中画像/モンスター/岩トカゲ.webp", "モンスター:ゴブリナ": "使用中画像/モンスター/ゴブリナ.webp", "モンスター:ランドフィッシュ": "使用中画像/モンスター/ランドフィッシュ.webp", "モンスター:グール": "使用中画像/モンスター/グール.webp", "モンスター:バジリスク": "使用中画像/モンスター/バジリスク.webp", "モンスター:ゴーレム": "使用中画像/モンスター/ゴーレム.webp", "モンスター:ナーガ": "使用中画像/モンスター/ナーガ.webp", "モンスター:荒野の盗賊団": "使用中画像/モンスター/荒野の盗賊団.webp", "モンスター:キメラ": "使用中画像/モンスター/キメラ.webp", "モンスター:レッドオーガ": "使用中画像/モンスター/レッドオーガ.webp", "モンスター:荒野の王ストーンバック": "使用中画像/モンスター/荒野の王ストーンバック.webp", "モンスター:木の精": "使用中画像/モンスター/木の精.webp", "モンスター:シュリーカー": "使用中画像/モンスター/シュリーカー.webp", "モンスター:森ネズミ": "使用中画像/モンスター/森ネズミ.webp", "モンスター:レッドキャップ": "使用中画像/モンスター/レッドキャップ.webp", "モンスター:森スライム": "使用中画像/モンスター/森スライム.webp", "モンスター:ドリアード幼生": "使用中画像/モンスター/ドリアード幼生.webp", "モンスター:リンクス": "使用中画像/モンスター/リンクス.webp", "モンスター:ウェアウルフ": "使用中画像/モンスター/ウェアウルフ.webp", "モンスター:トレント": "使用中画像/モンスター/トレント.webp", "モンスター:ダークエルフ": "使用中画像/モンスター/ダークエルフ.webp", "モンスター:アルラウネ": "使用中画像/モンスター/アルラウネ.webp", "モンスター:グリフォン幼体": "使用中画像/モンスター/グリフォン幼体.webp", "モンスター:ベヒーモス": "使用中画像/モンスター/ベヒーモス.webp", "モンスター:トロール": "使用中画像/モンスター/トロール.webp", "モンスター:森の主グリーンドラゴン": "使用中画像/モンスター/森の主グリーンドラゴン.webp", "モンスター:リッチ": "使用中画像/モンスター/リッチ.webp", "モンスター:ビッキー": "使用中画像/モンスター/ビッキー.webp", "モンスター:ヒバゴン": "使用中画像/モンスター/ヒバゴン.webp", "モンスター:ハーピー": "使用中画像/モンスター/ハーピー.webp", "モンスター:フジツボ": "使用中画像/モンスター/フジツボ.webp", "モンスター:ケンタウラ": "使用中画像/モンスター/ケンタウラ.webp", "モンスター:グリフォン": "使用中画像/モンスター/グリフォン.webp", "モンスター:メデューサ": "使用中画像/モンスター/メデューサ.webp", "モンスター:バーバリアン": "使用中画像/モンスター/バーバリアン.webp", "モンスター:ワイバーン": "使用中画像/モンスター/ワイバーン.webp", "モンスター:キマイラ": "使用中画像/モンスター/キマイラ.webp", "モンスター:トラファルガー": "使用中画像/モンスター/トラファルガー.webp", "モンスター:天空の覇者ロック鳥": "使用中画像/モンスター/天空の覇者ロック鳥.webp", "モンスター:ギャラガー": "使用中画像/モンスター/ギャラガー.webp", "モンスター:サボテン男": "使用中画像/モンスター/サボテン男.webp", "モンスター:サンドシャーク": "使用中画像/モンスター/サンドシャーク.webp", "モンスター:エビライダー": "使用中画像/モンスター/エビライダー.webp", "モンスター:ミイラ": "使用中画像/モンスター/ミイラ.webp", "モンスター:バンシー": "使用中画像/モンスター/バンシー.webp", "モンスター:サルコファガス": "使用中画像/モンスター/サルコファガス.webp", "モンスター:サンドワーム": "使用中画像/モンスター/サンドワーム.webp", "モンスター:サンドクラブ": "使用中画像/モンスター/サンドクラブ.webp", "モンスター:リビングデッド": "使用中画像/モンスター/リビングデッド.webp", "モンスター:ファントム": "使用中画像/モンスター/ファントム.webp", "モンスター:イフリート": "使用中画像/モンスター/イフリート.webp", "モンスター:ジーニー": "使用中画像/モンスター/ジーニー.webp", "モンスター:フェニックス": "使用中画像/モンスター/フェニックス.webp", "モンスター:砂の王ファラオ": "使用中画像/モンスター/砂の王ファラオ.webp", "モンスター:ピクシー": "使用中画像/モンスター/ピクシー.webp", "モンスター:ローパー": "使用中画像/モンスター/ローパー.webp", "モンスター:ネコ娘": "使用中画像/モンスター/ネコ娘.webp", "モンスター:ケルピー": "使用中画像/モンスター/ケルピー.webp", "モンスター:森の妖精": "使用中画像/モンスター/森の妖精.webp", "モンスター:リリィパッド": "使用中画像/モンスター/リリィパッド.webp", "モンスター:サメ女": "使用中画像/モンスター/サメ女.webp", "モンスター:ロリコーン": "使用中画像/モンスター/ロリコーン.webp", "モンスター:エルフの騎士": "使用中画像/モンスター/エルフの騎士.webp", "モンスター:セントール": "使用中画像/モンスター/セントール.webp", "モンスター:ゴースト": "使用中画像/モンスター/ゴースト.webp", "モンスター:聖獣キリン": "使用中画像/モンスター/聖獣キリン.webp", "モンスター:エンシェントフェアリー": "使用中画像/モンスター/エンシェントフェアリー.webp", "モンスター:白銀のユニコーン": "使用中画像/モンスター/白銀のユニコーン.webp", "モンスター:妖精王オベロン": "使用中画像/モンスター/妖精王オベロン.webp", "モンスター:ヴァンパイア": "使用中画像/モンスター/ヴァンパイア.webp", "モンスター:ブッチャー": "使用中画像/モンスター/ブッチャー.webp", "モンスター:バウンダー": "使用中画像/モンスター/バウンダー.webp", "モンスター:アラクネ": "使用中画像/モンスター/アラクネ.webp", "モンスター:戦闘巫女": "使用中画像/モンスター/戦闘巫女.webp", "モンスター:ヴォーパルバニー": "使用中画像/モンスター/ヴォーパルバニー.webp", "モンスター:メンヘラー": "使用中画像/モンスター/メンヘラー.webp", "モンスター:サムライ": "使用中画像/モンスター/サムライ.webp", "モンスター:修験者": "使用中画像/モンスター/修験者.webp", "モンスター:禰宜": "使用中画像/モンスター/禰宜.webp", "モンスター:ヘヴィウェポン": "使用中画像/モンスター/ヘヴィウェポン.webp", "モンスター:武者": "使用中画像/モンスター/武者.webp", "モンスター:闇落ち勇者": "使用中画像/モンスター/闇落ち勇者.webp", "モンスター:テュポーン": "使用中画像/モンスター/テュポーン.webp", "モンスター:おでん": "使用中画像/モンスター/おでん.webp", "モンスター:ティアマト": "使用中画像/モンスター/ティアマト.webp", "モンスター:ミノタウロス": "使用中画像/モンスター/ミノタウロス.webp", "モンスター:ガーゴイル": "使用中画像/モンスター/ガーゴイル.webp", "やられ絵:ツノウサギ": "使用中画像/やられ絵/ツノウサギ.webp", "やられ絵:聖獣キリン": "使用中画像/やられ絵/聖獣キリン.webp", "やられ絵:ウェアウルフ": "使用中画像/やられ絵/ウェアウルフ.webp", "やられ絵:野盗": "使用中画像/やられ絵/野盗.webp", "やられ絵:森ネズミ": "使用中画像/やられ絵/森ネズミ.webp", "やられ絵:レッドキャップ": "使用中画像/やられ絵/レッドキャップ.webp", "やられ絵:森スライム": "使用中画像/やられ絵/森スライム.webp", "やられ絵:ケンタウラ": "使用中画像/やられ絵/ケンタウラ.webp", "やられ絵:サンドシャーク": "使用中画像/やられ絵/サンドシャーク.webp", "やられ絵:ミイラ": "使用中画像/やられ絵/ミイラ.webp", "やられ絵:ファントム": "使用中画像/やられ絵/ファントム.webp", "やられ絵:フェニックス": "使用中画像/やられ絵/フェニックス.webp", "やられ絵:ネコ娘": "使用中画像/やられ絵/ネコ娘.webp", "やられ絵:エルフの騎士": "使用中画像/やられ絵/エルフの騎士.webp", "やられ絵:サルコファガス": "使用中画像/やられ絵/サルコファガス.webp", "やられ絵:白銀のユニコーン": "使用中画像/やられ絵/白銀のユニコーン.webp", "やられ絵:バウンダー": "使用中画像/やられ絵/バウンダー.webp", "やられ絵:ガーゴイル": "使用中画像/やられ絵/ガーゴイル.webp", "人:村娘": "使用中画像/人/村娘.webp", "人:旅人": "使用中画像/人/旅人.webp", "人:異邦人": "使用中画像/人/異邦人.webp", "人:巡礼者": "使用中画像/人/巡礼者.webp", "人:旅芸人": "使用中画像/人/旅芸人.webp", "人:行者": "使用中画像/人/行者.webp", "人:冒険者": "使用中画像/人/冒険者.webp", "人:薬売り": "使用中画像/人/薬売り.webp", "人:出張案内人": "使用中画像/人/出張案内人.webp", "人:刑吏": "使用中画像/人/刑吏.webp", "人:おたずね者": "使用中画像/人/おたずね者.webp", "人:盗賊娘": "使用中画像/人/盗賊娘.webp", "店:dojo": "使用中画像/店/dojo.webp", "店:magic": "使用中画像/店/magic.webp", "店:merchant": "使用中画像/店/merchant.webp", "店:inn": "使用中画像/店/inn.webp", "店:blacksmith": "使用中画像/店/blacksmith.webp", "店:armorer": "使用中画像/店/armorer.webp", "店:tateya": "使用中画像/店/tateya.webp", "店:yoroya": "使用中画像/店/armorer.webp", "店:item": "使用中画像/店/item.webp", "店:church": "使用中画像/店/church.webp", "店:quest": "使用中画像/店/quest.webp", "店:fortune": "使用中画像/店/fortune.webp", "店:gamble": "使用中画像/店/gamble.webp", "店:gondola": "使用中画像/店/gondola.webp", "店:guild_hero": "使用中画像/店/guild_hero.webp", "店:guild_warrior": "使用中画像/店/guild_warrior.webp", "店:guild_thief": "使用中画像/店/guild_thief.webp", "店:guild_mage": "使用中画像/店/guild_mage.webp", "店:temple": "使用中画像/店/temple.webp", "店:食料品店員": "使用中画像/店/食料品店員.webp", "その他:迷い": "使用中画像/その他/迷い.webp", "その他:レベルアップ": "使用中画像/その他/レベルアップ.webp", "その他:女神": "使用中画像/その他/女神.webp", "その他:行商人": "使用中画像/その他/行商人.webp", "主人公:ヨルン1": "使用中画像/主人公/ヨルン1.webp", "主人公:ヨルン2": "使用中画像/主人公/ヨルン2.webp", "主人公:ヨルン3": "使用中画像/主人公/ヨルン3.webp", "モンスター:インプ": "使用中画像/モンスター/インプ.webp", "モンスター:ドラゴニュート": "使用中画像/モンスター/ドラゴニュート.webp", "モンスター:スケルトン": "使用中画像/モンスター/スケルトン.webp", "モンスター:ゾンビ": "使用中画像/モンスター/ゾンビ.webp", "モンスター:プチデビル": "使用中画像/モンスター/プチデビル.webp", "モンスター:吸血コウモリ": "使用中画像/モンスター/吸血コウモリ.webp", "モンスター:騙され女騎士": "使用中画像/モンスター/騙され女騎士.webp", "モンスター:サキュバス": "使用中画像/モンスター/サキュバス.webp", "モンスター:マスターキュートー": "使用中画像/モンスター/マスターキュートー.webp", "モンスター:デーモン": "使用中画像/モンスター/デーモン.webp", "モンスター:ラルヴァ": "使用中画像/モンスター/ラルヴァ.webp", "モンスター:死の騎士": "使用中画像/モンスター/死の騎士.webp", "モンスター:悪の女大幹部": "使用中画像/モンスター/悪の女大幹部.webp", "モンスター:魔王": "使用中画像/モンスター/魔王.webp", "やられ絵:ドラゴニュート": "使用中画像/やられ絵/ドラゴニュート.webp", "やられ絵:悪の女大幹部": "使用中画像/やられ絵/悪の女大幹部.webp", "その他:タイトルロゴ": "使用中画像/その他/タイトルロゴ.webp", "店:bank": "使用中画像/店/bank.webp", "店:shintsuya": "使用中画像/店/shintsuya.webp", "店:shitateya": "使用中画像/店/shitateya.webp", "店:shield": "使用中画像/店/shield.webp", "店:bukiko": "使用中画像/店/bukiko.webp", "店:yojigenya": "使用中画像/店/yojigenya.webp"}; /* v60: 画像は外部参照（版番号なし。エディタ上書きがそのまま反映される） */
+var SHOP_ART={"dojo": "使用中画像/店/dojo.webp", "magic": "使用中画像/店/magic.webp", "merchant": "使用中画像/店/merchant.webp", "inn": "使用中画像/店/inn.webp", "blacksmith": "使用中画像/店/blacksmith.webp", "armorer": "使用中画像/店/armorer.webp", "tateya": "使用中画像/店/tateya.webp", "yoroya": "使用中画像/店/armorer.webp", "item": "使用中画像/店/item.webp", "church": "使用中画像/店/church.webp", "quest": "使用中画像/店/quest.webp", "fortune": "使用中画像/店/fortune.webp", "gamble": "使用中画像/店/gamble.webp", "gondola": "使用中画像/店/gondola.webp", "guild_hero": "使用中画像/店/guild_hero.webp", "guild_warrior": "使用中画像/店/guild_warrior.webp", "guild_thief": "使用中画像/店/guild_thief.webp", "guild_mage": "使用中画像/店/guild_mage.webp", "temple": "使用中画像/店/temple.webp", "bank": "使用中画像/店/bank.webp", "shintsuya": "使用中画像/店/shintsuya.webp", "shitateya": "使用中画像/店/shitateya.webp", "shield": "使用中画像/店/shield.webp", "bukiko": "使用中画像/店/bukiko.webp", "yojigenya": "使用中画像/店/yojigenya.webp", "sekibanya": "使用中画像/店/sekibanya.webp"};
+var ART_SOURCE={"モンスター:スライム": "使用中画像/モンスター/スライム.webp", "モンスター:大イモムシ": "使用中画像/モンスター/大イモムシ.webp", "モンスター:ツノウサギ": "使用中画像/モンスター/ツノウサギ.webp", "モンスター:剣甲虫": "使用中画像/モンスター/剣甲虫.webp", "モンスター:鈎ネズミ": "使用中画像/モンスター/鈎ネズミ.webp", "モンスター:Gスパイダー": "使用中画像/モンスター/Gスパイダー.webp", "モンスター:Gスネーク": "使用中画像/モンスター/Gスネーク.webp", "モンスター:ゴブリン": "使用中画像/モンスター/ゴブリン.webp", "モンスター:コボルド": "使用中画像/モンスター/コボルド.webp", "モンスター:オーク": "使用中画像/モンスター/オーク.webp", "モンスター:野盗": "使用中画像/モンスター/野盗.webp", "モンスター:リザードマン": "使用中画像/モンスター/リザードマン.webp", "モンスター:オーガ": "使用中画像/モンスター/オーガ.webp", "モンスター:アウルベア": "使用中画像/モンスター/アウルベア.webp", "モンスター:草原の暴君ライオネル": "使用中画像/モンスター/草原の暴君ライオネル.webp", "モンスター:砂ネズミ": "使用中画像/モンスター/砂ネズミ.webp", "モンスター:毒サソリ": "使用中画像/モンスター/毒サソリ.webp", "モンスター:ハゲタカ": "使用中画像/モンスター/ハゲタカ.webp", "モンスター:砂スライム": "使用中画像/モンスター/砂スライム.webp", "モンスター:岩トカゲ": "使用中画像/モンスター/岩トカゲ.webp", "モンスター:ゴブリナ": "使用中画像/モンスター/ゴブリナ.webp", "モンスター:ランドフィッシュ": "使用中画像/モンスター/ランドフィッシュ.webp", "モンスター:グール": "使用中画像/モンスター/グール.webp", "モンスター:バジリスク": "使用中画像/モンスター/バジリスク.webp", "モンスター:ゴーレム": "使用中画像/モンスター/ゴーレム.webp", "モンスター:ナーガ": "使用中画像/モンスター/ナーガ.webp", "モンスター:荒野の盗賊団": "使用中画像/モンスター/荒野の盗賊団.webp", "モンスター:キメラ": "使用中画像/モンスター/キメラ.webp", "モンスター:レッドオーガ": "使用中画像/モンスター/レッドオーガ.webp", "モンスター:荒野の王ストーンバック": "使用中画像/モンスター/荒野の王ストーンバック.webp", "モンスター:木の精": "使用中画像/モンスター/木の精.webp", "モンスター:シュリーカー": "使用中画像/モンスター/シュリーカー.webp", "モンスター:森ネズミ": "使用中画像/モンスター/森ネズミ.webp", "モンスター:レッドキャップ": "使用中画像/モンスター/レッドキャップ.webp", "モンスター:森スライム": "使用中画像/モンスター/森スライム.webp", "モンスター:ドリアード幼生": "使用中画像/モンスター/ドリアード幼生.webp", "モンスター:リンクス": "使用中画像/モンスター/リンクス.webp", "モンスター:ウェアウルフ": "使用中画像/モンスター/ウェアウルフ.webp", "モンスター:トレント": "使用中画像/モンスター/トレント.webp", "モンスター:ダークエルフ": "使用中画像/モンスター/ダークエルフ.webp", "モンスター:アルラウネ": "使用中画像/モンスター/アルラウネ.webp", "モンスター:グリフォン幼体": "使用中画像/モンスター/グリフォン幼体.webp", "モンスター:ベヒーモス": "使用中画像/モンスター/ベヒーモス.webp", "モンスター:トロール": "使用中画像/モンスター/トロール.webp", "モンスター:森の主グリーンドラゴン": "使用中画像/モンスター/森の主グリーンドラゴン.webp", "モンスター:リッチ": "使用中画像/モンスター/リッチ.webp", "モンスター:ビッキー": "使用中画像/モンスター/ビッキー.webp", "モンスター:ヒバゴン": "使用中画像/モンスター/ヒバゴン.webp", "モンスター:ハーピー": "使用中画像/モンスター/ハーピー.webp", "モンスター:フジツボ": "使用中画像/モンスター/フジツボ.webp", "モンスター:ケンタウラ": "使用中画像/モンスター/ケンタウラ.webp", "モンスター:グリフォン": "使用中画像/モンスター/グリフォン.webp", "モンスター:メデューサ": "使用中画像/モンスター/メデューサ.webp", "モンスター:バーバリアン": "使用中画像/モンスター/バーバリアン.webp", "モンスター:ワイバーン": "使用中画像/モンスター/ワイバーン.webp", "モンスター:キマイラ": "使用中画像/モンスター/キマイラ.webp", "モンスター:トラファルガー": "使用中画像/モンスター/トラファルガー.webp", "モンスター:天空の覇者ロック鳥": "使用中画像/モンスター/天空の覇者ロック鳥.webp", "モンスター:ギャラガー": "使用中画像/モンスター/ギャラガー.webp", "モンスター:サボテン男": "使用中画像/モンスター/サボテン男.webp", "モンスター:サンドシャーク": "使用中画像/モンスター/サンドシャーク.webp", "モンスター:エビライダー": "使用中画像/モンスター/エビライダー.webp", "モンスター:ミイラ": "使用中画像/モンスター/ミイラ.webp", "モンスター:バンシー": "使用中画像/モンスター/バンシー.webp", "モンスター:サルコファガス": "使用中画像/モンスター/サルコファガス.webp", "モンスター:サンドワーム": "使用中画像/モンスター/サンドワーム.webp", "モンスター:サンドクラブ": "使用中画像/モンスター/サンドクラブ.webp", "モンスター:リビングデッド": "使用中画像/モンスター/リビングデッド.webp", "モンスター:ファントム": "使用中画像/モンスター/ファントム.webp", "モンスター:イフリート": "使用中画像/モンスター/イフリート.webp", "モンスター:ジーニー": "使用中画像/モンスター/ジーニー.webp", "モンスター:フェニックス": "使用中画像/モンスター/フェニックス.webp", "モンスター:砂の王ファラオ": "使用中画像/モンスター/砂の王ファラオ.webp", "モンスター:ピクシー": "使用中画像/モンスター/ピクシー.webp", "モンスター:ローパー": "使用中画像/モンスター/ローパー.webp", "モンスター:ネコ娘": "使用中画像/モンスター/ネコ娘.webp", "モンスター:ケルピー": "使用中画像/モンスター/ケルピー.webp", "モンスター:森の妖精": "使用中画像/モンスター/森の妖精.webp", "モンスター:リリィパッド": "使用中画像/モンスター/リリィパッド.webp", "モンスター:サメ女": "使用中画像/モンスター/サメ女.webp", "モンスター:ロリコーン": "使用中画像/モンスター/ロリコーン.webp", "モンスター:エルフの騎士": "使用中画像/モンスター/エルフの騎士.webp", "モンスター:セントール": "使用中画像/モンスター/セントール.webp", "モンスター:ゴースト": "使用中画像/モンスター/ゴースト.webp", "モンスター:聖獣キリン": "使用中画像/モンスター/聖獣キリン.webp", "モンスター:エンシェントフェアリー": "使用中画像/モンスター/エンシェントフェアリー.webp", "モンスター:白銀のユニコーン": "使用中画像/モンスター/白銀のユニコーン.webp", "モンスター:妖精王オベロン": "使用中画像/モンスター/妖精王オベロン.webp", "モンスター:ヴァンパイア": "使用中画像/モンスター/ヴァンパイア.webp", "モンスター:ブッチャー": "使用中画像/モンスター/ブッチャー.webp", "モンスター:バウンダー": "使用中画像/モンスター/バウンダー.webp", "モンスター:アラクネ": "使用中画像/モンスター/アラクネ.webp", "モンスター:戦闘巫女": "使用中画像/モンスター/戦闘巫女.webp", "モンスター:ヴォーパルバニー": "使用中画像/モンスター/ヴォーパルバニー.webp", "モンスター:メンヘラー": "使用中画像/モンスター/メンヘラー.webp", "モンスター:サムライ": "使用中画像/モンスター/サムライ.webp", "モンスター:修験者": "使用中画像/モンスター/修験者.webp", "モンスター:禰宜": "使用中画像/モンスター/禰宜.webp", "モンスター:ヘヴィウェポン": "使用中画像/モンスター/ヘヴィウェポン.webp", "モンスター:武者": "使用中画像/モンスター/武者.webp", "モンスター:闇落ち勇者": "使用中画像/モンスター/闇落ち勇者.webp", "モンスター:テュポーン": "使用中画像/モンスター/テュポーン.webp", "モンスター:おでん": "使用中画像/モンスター/おでん.webp", "モンスター:ティアマト": "使用中画像/モンスター/ティアマト.webp", "モンスター:ミノタウロス": "使用中画像/モンスター/ミノタウロス.webp", "モンスター:ガーゴイル": "使用中画像/モンスター/ガーゴイル.webp", "やられ絵:ツノウサギ": "使用中画像/やられ絵/ツノウサギ.webp", "やられ絵:聖獣キリン": "使用中画像/やられ絵/聖獣キリン.webp", "やられ絵:ウェアウルフ": "使用中画像/やられ絵/ウェアウルフ.webp", "やられ絵:野盗": "使用中画像/やられ絵/野盗.webp", "やられ絵:森ネズミ": "使用中画像/やられ絵/森ネズミ.webp", "やられ絵:レッドキャップ": "使用中画像/やられ絵/レッドキャップ.webp", "やられ絵:森スライム": "使用中画像/やられ絵/森スライム.webp", "やられ絵:ケンタウラ": "使用中画像/やられ絵/ケンタウラ.webp", "やられ絵:サンドシャーク": "使用中画像/やられ絵/サンドシャーク.webp", "やられ絵:ミイラ": "使用中画像/やられ絵/ミイラ.webp", "やられ絵:ファントム": "使用中画像/やられ絵/ファントム.webp", "やられ絵:フェニックス": "使用中画像/やられ絵/フェニックス.webp", "やられ絵:ネコ娘": "使用中画像/やられ絵/ネコ娘.webp", "やられ絵:エルフの騎士": "使用中画像/やられ絵/エルフの騎士.webp", "やられ絵:サルコファガス": "使用中画像/やられ絵/サルコファガス.webp", "やられ絵:白銀のユニコーン": "使用中画像/やられ絵/白銀のユニコーン.webp", "やられ絵:バウンダー": "使用中画像/やられ絵/バウンダー.webp", "やられ絵:ガーゴイル": "使用中画像/やられ絵/ガーゴイル.webp", "人:村娘": "使用中画像/人/村娘.webp", "人:旅人": "使用中画像/人/旅人.webp", "人:異邦人": "使用中画像/人/異邦人.webp", "人:巡礼者": "使用中画像/人/巡礼者.webp", "人:旅芸人": "使用中画像/人/旅芸人.webp", "人:行者": "使用中画像/人/行者.webp", "人:冒険者": "使用中画像/人/冒険者.webp", "人:薬売り": "使用中画像/人/薬売り.webp", "人:出張案内人": "使用中画像/人/出張案内人.webp", "人:刑吏": "使用中画像/人/刑吏.webp", "人:おたずね者": "使用中画像/人/おたずね者.webp", "人:盗賊娘": "使用中画像/人/盗賊娘.webp", "店:dojo": "使用中画像/店/dojo.webp", "店:magic": "使用中画像/店/magic.webp", "店:merchant": "使用中画像/店/merchant.webp", "店:inn": "使用中画像/店/inn.webp", "店:blacksmith": "使用中画像/店/blacksmith.webp", "店:armorer": "使用中画像/店/armorer.webp", "店:tateya": "使用中画像/店/tateya.webp", "店:yoroya": "使用中画像/店/armorer.webp", "店:item": "使用中画像/店/item.webp", "店:church": "使用中画像/店/church.webp", "店:quest": "使用中画像/店/quest.webp", "店:fortune": "使用中画像/店/fortune.webp", "店:gamble": "使用中画像/店/gamble.webp", "店:gondola": "使用中画像/店/gondola.webp", "店:guild_hero": "使用中画像/店/guild_hero.webp", "店:guild_warrior": "使用中画像/店/guild_warrior.webp", "店:guild_thief": "使用中画像/店/guild_thief.webp", "店:guild_mage": "使用中画像/店/guild_mage.webp", "店:temple": "使用中画像/店/temple.webp", "店:食料品店員": "使用中画像/店/食料品店員.webp", "その他:迷い": "使用中画像/その他/迷い.webp", "その他:レベルアップ": "使用中画像/その他/レベルアップ.webp", "その他:女神": "使用中画像/その他/女神.webp", "その他:行商人": "使用中画像/その他/行商人.webp", "主人公:ヨルン1": "使用中画像/主人公/ヨルン1.webp", "主人公:ヨルン2": "使用中画像/主人公/ヨルン2.webp", "主人公:ヨルン3": "使用中画像/主人公/ヨルン3.webp", "モンスター:インプ": "使用中画像/モンスター/インプ.webp", "モンスター:ドラゴニュート": "使用中画像/モンスター/ドラゴニュート.webp", "モンスター:スケルトン": "使用中画像/モンスター/スケルトン.webp", "モンスター:ゾンビ": "使用中画像/モンスター/ゾンビ.webp", "モンスター:プチデビル": "使用中画像/モンスター/プチデビル.webp", "モンスター:吸血コウモリ": "使用中画像/モンスター/吸血コウモリ.webp", "モンスター:騙され女騎士": "使用中画像/モンスター/騙され女騎士.webp", "モンスター:サキュバス": "使用中画像/モンスター/サキュバス.webp", "モンスター:マスターキュートー": "使用中画像/モンスター/マスターキュートー.webp", "モンスター:デーモン": "使用中画像/モンスター/デーモン.webp", "モンスター:ラルヴァ": "使用中画像/モンスター/ラルヴァ.webp", "モンスター:死の騎士": "使用中画像/モンスター/死の騎士.webp", "モンスター:悪の女大幹部": "使用中画像/モンスター/悪の女大幹部.webp", "モンスター:魔王": "使用中画像/モンスター/魔王.webp", "やられ絵:ドラゴニュート": "使用中画像/やられ絵/ドラゴニュート.webp", "やられ絵:悪の女大幹部": "使用中画像/やられ絵/悪の女大幹部.webp", "その他:タイトルロゴ": "使用中画像/その他/タイトルロゴ.webp", "店:bank": "使用中画像/店/bank.webp", "店:shintsuya": "使用中画像/店/shintsuya.webp", "店:shitateya": "使用中画像/店/shitateya.webp", "店:shield": "使用中画像/店/shield.webp", "店:bukiko": "使用中画像/店/bukiko.webp", "店:yojigenya": "使用中画像/店/yojigenya.webp", "店:sekibanya": "使用中画像/店/sekibanya.webp"}; /* v60: 画像は外部参照（版番号なし。エディタ上書きがそのまま反映される） */
 var ART_ALPHA={"メデューサ":1,"ゴブリン":1,"リザードマン":1,"ドリアード幼生":1,"エルフの騎士":1,"HERO_ART":1,"偽勇者":1,"シャドウマン":1,"ドッペルゲンガー":1,"シェイプシフター":1,"ミラージュモンスター":1,"鏡面人間":1,"闇の勇者":1,"心の闇":1};
 var MON_ART_IMG={};
 function monArtImg(name){ if(!MON_ART[name])return null; var im=MON_ART_IMG[name]; if(!im){ im=new Image(); im.onload=function(){ if(G&&G.scene==="enemy")drawScene(); }; im.src=MON_ART[name]; MON_ART_IMG[name]=im; } return (im.complete&&im.naturalWidth)?im:null; }
@@ -2007,6 +2008,7 @@ function consumeFood(){
    cost=Math.floor(G._foodFrac);
    G._foodFrac-=cost;
  } else cost=rate;
+ if(G.armor&&G.armor.sp==="BOUSHOKU")cost+=2; /* v72: 暴食の鎧は食料だけ一歩ごとに+2（マナ据え置き） */
  G.food=Math.max(0,G.food-cost);
  var manaMul=(G.type==="mage"?0.5:1)*(hasItem("kenja")?0.5:1)*(G.armor&&G.armor.name==="マジカルアーマー"?(1/3):1)*(G.shield&&G.shield.name==="精霊の盾"?0.5:1);
  G._manaFrac=(G._manaFrac||0)+rate*0.5*manaMul; /* v64: マナは食料消費の1/2 */
@@ -2105,6 +2107,7 @@ function stepEvent(forceEvent,accUsed){
    var dEnc=enc+0.08, exitP=0.08, dBand=dEnc+0.03+exitP+0.01+0.02+0.02; /* v63: 地上への道廃止、出口+3%、アイテム拾い2% */ /* 地上への道：強制2%＋任意3%（v33） */
    if(forceEvent){ er=Math.random()*dBand; }
    else if(r<dBand){ er=r; }
+   else if(r<dBand+0.01&&deathRecoveryHere()){ recoveryEvent(); render(); return; } /* v72: 死んだ場所で何も起きないから1% */
    else { nothingOutcome(forceEvent,accUsed); render(); return; }
    if(er<dEnc){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else encounter(); }
    else if(er<dEnc+0.03){ chestEvent(false); }
@@ -2129,7 +2132,13 @@ function stepEvent(forceEvent,accUsed){
    var specialP=SPECIAL_FACILITY[curFloor()]?0.02:0;
    var kBand=1-nothingP-streetP-qb, kU=kBand/880;
    if(forceEvent){ er=Math.random()*(kBand+streetP+qb); }
-   else if(r<nothingP-specialP){ nothingOutcome(forceEvent,accUsed); render(); return; }
+   else if(r<nothingP-specialP){
+     /* v72: 地上の何も起きないから石板屋1%、死んだ場所なら装備回収1% */
+     var sekP=((G.fromArea||1)===1&&nothingP-specialP>=0.01)?0.01:0;
+     if(r<sekP){ facSekibanya(); render(); return; }
+     if(r<sekP+0.01&&nothingP-specialP>=sekP+0.01&&deathRecoveryHere()){ recoveryEvent(); render(); return; }
+     nothingOutcome(forceEvent,accUsed); render(); return;
+   }
    else if(r<nothingP){ specialFacilityEvent(); render(); return; }
    else er=r-nothingP;
    if(er<208*kU){ areaSighting(); }
@@ -2148,7 +2157,12 @@ function stepEvent(forceEvent,accUsed){
     （宝箱は3%→1%に下げ、空いた2%は「何も起こらない」へ戻した。ダンジョンの宝箱3%は据え置き） */
  var band=0.47+(G.area-1)*0.02, nothing=1-band; /* v63: 何も起こらないから5%を移動へ */ /* 謎の泉2%は「何も起こらない」から削る（v33） */
  if(forceEvent){ er=Math.random()*band; } /* 反転問いの n： 「何も起こらない」を除いたイベント抽選 */
- else if(r<nothing){ nothingOutcome(forceEvent,accUsed); render(); return; }
+ else if(r<nothing){
+   /* v72: 地下の迷宮の何も起きないからモノリス1%、死んだ場所なら装備回収1% */
+   if(r<0.01){ monolithEvent(); render(); return; }
+   if(r<0.02&&deathRecoveryHere()){ recoveryEvent(); render(); return; }
+   nothingOutcome(forceEvent,accUsed); render(); return;
+ }
  else er=r-nothing;
  if(er<0.15){ areaSighting(); }
  else if(er<0.15+enc){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else encounter(); }
@@ -2486,6 +2500,104 @@ function shaftEvent(){
 /* 施設は街道を歩いている時にだけ移動イベントとして発生する。1回のイベントとして完結し、
    終われば街道の移動に戻る。価格計算のエリア補正は街道の補正0で計算する */
 function facilityDone(){ G.scene="field"; movePrompt(); render(); }
+/* v72: モノリス／石板屋／死んだ時の装備回収。
+   記録は銀行と同じ別保存（yorn-vault-v1）で、死亡・新規開始・キャッシュ消しでも消えない */
+function placeKey(){
+ if(G.inDungeon)return {floor:G.area,kind:"dungeon"};
+ if(G.area===0)return {floor:(G.fromArea||1),kind:"street"};
+ return {floor:G.area,kind:"field"};
+}
+function placeName(pl){
+ if(!pl)return "";
+ if(pl.kind==="dungeon")return AREAS[pl.floor].dungeon;
+ if(pl.kind==="street")return pl.floor===1?"地上の街":AREAS[pl.floor].name+"居住区";
+ return AREAS[pl.floor].name;
+}
+function samePlace(a,b){ return !!(a&&b&&a.floor===b.floor&&a.kind===b.kind); }
+function monolithEvent(){
+ G.scene="field";
+ var here=placeKey();
+ askPair("モノリスがある。記録しますか？","モノリスがある。記録しませんね？",
+  function(){
+    var vault=loadVault(); vault.monolith=here; saveVault(vault); SFX.chest();
+    log("モノリスに"+placeName(here)+"を記録した。","good"); movePrompt();
+  },
+  function(){ log("モノリスには触れなかった。","sys"); movePrompt(); },
+  "記録は死んでも残る。書き換えられるだけ ／ 石板屋で100G払えば記録した場所へ転送される");
+}
+function facSekibanya(){
+ G.scene="shop"; G._shopKind="sekibanya";
+ var vault=loadVault(), rec=vault.monolith;
+ if(!rec){
+   log("石板屋がある。しかし、モノリスの記録がないので転送できない。","sys"); facilityDone(); return;
+ }
+ if(G.gold<100){
+   log("石板屋がある。転送には100G必要だが、金貨が足りない。","warn"); facilityDone(); return;
+ }
+ askPair("石板屋がある。100Gで"+placeName(rec)+"へ転送してもらいますか？",
+         "石板屋がある。転送はやめますか？",
+  function(){
+    G.gold-=100; SFX.coin();
+    G.fromArea=rec.floor; G.area=rec.floor; G.inDungeon=false; G._foodFrac=0; noteDeepest();
+    G.scene="field";
+    log("石板屋に転送され、"+placeName(rec)+"に到着した。（-100G）","good");
+    movePrompt();
+  },
+  function(){ facilityDone(); },
+  "料金100G ／ 転送先："+placeName(rec)+" ／ 今の金貨 "+G.gold+"枚");
+}
+function recordDeath(){
+ var vault=loadVault();
+ function eq(o){ return (o&&o.name&&o.name!=="なし")?JSON.parse(JSON.stringify(o)):null; }
+ vault.death={place:placeKey(),weapon:eq(G.weapon),shield:eq(G.shield),armor:eq(G.armor),
+   spell:G.spell||null,item:G.item?JSON.parse(JSON.stringify(G.item)):null};
+ saveVault(vault);
+}
+function deathRecoveryHere(){
+ var vault=loadVault();
+ return !!(vault.death&&samePlace(vault.death.place,placeKey()));
+}
+function recoveryPrompt(){
+ if(G.inDungeon){ G.scene="dungeonIn"; dungeonPrompt(); } else { G.scene="field"; movePrompt(); }
+}
+function recoveryEvent(){
+ var vault=loadVault(), rec=vault.death;
+ if(!rec){ recoveryPrompt(); return; }
+ var slots=["weapon","shield","armor","spell","item"];
+ var slot=slots[Math.floor(Math.random()*5)]; /* v72: 5枠を20%ずつ抽選 */
+ var stored=rec[slot];
+ var label, same=false;
+ if(slot==="spell"){
+   label=stored?(spellDef(stored)?spellDef(stored).name:stored):null;
+   same=!!(stored&&G.spell===stored);
+ } else if(slot==="item"){
+   label=stored?((stored.id==="acc")?stored.name:(itemDef(stored.id)?itemDef(stored.id).name:(stored.name||stored.id))):null;
+   same=!!(stored&&G.item&&((stored.id==="acc"&&G.item.id==="acc"&&G.item.name===stored.name)||(stored.id!=="acc"&&G.item.id===stored.id)));
+ } else {
+   label=stored?equipDesc(slot,stored):null;
+   var cur=G[slot];
+   same=!!(stored&&cur&&cur.name===stored.name);
+ }
+ if(!stored||same){
+   /* 「なし」・同名被りは「何も起きない」と同じ */
+   var a=AREAS[G.area];
+   log((G.inDungeon?a.dungeon:(G.area===0?hereName():a.name))+"を進んだ。何も起こらない。","sys");
+   recoveryPrompt(); return;
+ }
+ G.scene="field";
+ askPair("死んだ時の『"+label+"』が落ちている。回収しますか？",
+         "死んだ時の『"+label+"』が落ちている。回収しませんね？",
+  function(){
+    var v2=loadVault();
+    if(v2.death){ v2.death[slot]=null; saveVault(v2); } /* 回収した分は記録から消える（交換ではない） */
+    log("『"+label+"』を回収した。","good");
+    if(slot==="spell")offerSpell(stored,function(){ recoveryPrompt(); });
+    else if(slot==="item")offerItem(JSON.parse(JSON.stringify(stored)),function(){ recoveryPrompt(); });
+    else offerEquip(slot,JSON.parse(JSON.stringify(stored)),function(){ recoveryPrompt(); },"recover");
+  },
+  function(){ log("回収しなかった。記録には残っている。","sys"); recoveryPrompt(); },
+  "回収した分は記録から消える");
+}
 /* v70: 階層ごとの特別施設（居住区のみ）。預けた物は別キー保存で死亡・新規開始でも残り、
    次回訪問時に現在の物と交換できる（生きている間も交換可能）。料金は1G */
 var SPECIAL_FACILITY={
@@ -3283,6 +3395,12 @@ function offerItem(it,done){
  var disp="📦 "+name;
  askPair(disp+" を持ちますか？",disp+" を捨てますか？",
   function(){
+   if(it.id==="superheal"){
+    /* v72: 超回復薬は入手したその場でHP・マナ・食料が全快し、欄は「なし」になる */
+    G.item=null; G.hp=G.maxhp; G.mana=manaMax(); G.food=foodCap(); SFX.heal();
+    log(disp+" を飲んだ！ HP・マナ・食料が全快した。","good");
+    done(); render(); return;
+   }
    if(it.id==="spiderthread"){
     /* v58: 蜘蛛の糸は入手と同時に地上の街へ戻り、アイテム欄は「なし」になる */
     G.item=null; SFX.chest();
@@ -3570,7 +3688,7 @@ function pickTip(){
  pool.push("秘伝書を持っていると、レベルアップ時に全能力がさらに+1される。");
  pool.push("型には特典がある。戦士型は攻撃の出目が4割増し、魔術型は防御の出目が4割増しでマナ消費も半分になり、盗賊型は鍵・罠・宝箱の判定が4割有利になり、勇者型はあらゆる出目が15%増しになる。");
  pool.push("ギャンブルソード・ギャンブルシールド・ギャンブルアーマーは、歩くたびに性能の目が振り直される。出目は装備表示に出る。");
- pool.push("暴食の鎧は、受けるダメージの代わりに食料を食べる。HPは減らないが、食料が尽きると壊れる。盾の軽減と守りのベルトは先に効く。");
+ pool.push("暴食の鎧は性能50の鎧だが、食料消費が一歩ごとに+2される。");
  pool.push("拾った食料には毒や腐敗の判定がある。買った食料は安全だ。毒は運と知恵で避けられる――知は身を助く。");
  pool.push("安全地帯では VIT×2 ＋ 最大HPの20% が回復する。");
  pool.push("神殿でセーブして復活の宝玉を持っていれば、死んでもセーブした時の姿で蘇れる。");
@@ -3754,7 +3872,7 @@ var CHEST_W=[
 var RARITY_ITEM={
  junk:1,silverbar:1,ration:1,ore3:1,glasskey:1,antitrap:1,
  compRation:2,crystalkey:2,thievstool:2,ore5:2,life:2,sheath:2,repair:2,guard:2,masterkey:2,
- superRation:3,rope:3,climb:2,net:2,spiderthread:3,remover:3,digtools:3,phantomtools:3,antimagic:3,kenja:3,corset:3,ore10:3,goldbar:3,gem:3,onsenegg:3,
+ superRation:3,superheal:3,rope:3,climb:2,net:2,spiderthread:3,remover:3,digtools:3,phantomtools:3,antimagic:3,kenja:3,corset:3,ore10:3,goldbar:3,gem:3,onsenegg:3,
  seal:4,thiefking:4,rabbit:4,doll:4,cloak:4,mayuseki:4,powerb:4,belt:4,kabu:4,hiden:4,selfbook:4,ore30:4,
  houju:5,zukan:5,bomb:5,pass:5,garakuyu:5
 };
@@ -4187,24 +4305,11 @@ function damageToPlayer(raw){
  var d=raw*(1-shieldPct()/100);
  if(hasItem("belt"))d*=0.5;
  /* ガーディアンの魔法：受けるダメージを×0.75（魔術型×0.5）。盾の軽減率と守りのベルトの後に掛け、
-    定数軽減を引く前（＝暴食の鎧が肩代わりする食料の量にも効く位置）に適用する */
+    定数軽減を引く前に適用する */
  if(spellActive("guardian"))d*=(G.type==="mage"?0.5:0.75);
  /* 軽減量 ＝ VIT ＋ INT ＋ 鎧の値 × ランダム（INTは実効値。運の下限引き上げつき。魔術型はランダム×1.4、勇者型は×1.15）。
     計算順：元のダメージ → 盾の軽減率% → 守りのベルトの半減 → ガーディアン → 軽減量を引く → 最低1 */
  var red=eff("VIT")+eff("INT")+armorVal()*defRand();
- /* 暴食の鎧：鎧部分の軽減はゼロ（armorVal()が0を返すので軽減はVIT分だけ）。
-    その残りダメージはHPではなく食料が肩代わりする（HPは減らない）。食料が尽きたら鎧は壊れる */
- if(G.armor&&G.armor.sp==="BOUSHOKU"){
-   var fd=Math.round(d-red);
-   if(fd<=0)return {dmg:0,evaded:false,ate:true,armorBroke:false};
-   var before=G.food;
-   G.food=Math.max(0,G.food-fd);
-   var broke=false;
-   if(G.food<=0){ G.armor={name:"なし",power:0,sp:null}; broke=true; onArmorBreak(true); }
-   log("暴食の鎧がダメージを食料に変えた！ 食料 "+before+"→"+G.food,"warn");
-   if(broke)log("食料が尽きた！ 暴食の鎧が壊れた！","bad");
-   return {dmg:0,evaded:false,ate:true,armorBroke:broke};
- }
  d-=red;
  d=Math.max(1,Math.round(d));
  /* ウォールの魔法：確定したダメージを、HPの代わりにマナから引く。マナが足りない分はHPに回る */
@@ -4241,12 +4346,6 @@ function fight(e,fleeing){
    if(spellActive("guardian"))pct*=(G.type==="mage"?0.5:0.75);
    if(hasItem("belt"))pct*=0.5;
    var dmg=Math.max(pct>0?1:0,Math.round(G.maxhp*pct/100));
-   if(G.armor&&G.armor.sp==="BOUSHOKU"&&dmg>0){
-     var before=G.food; G.food=Math.max(0,G.food-dmg);
-     log("暴食の鎧がダメージを食料に変えた！ 食料 "+before+"→"+G.food,"warn");
-     if(G.food<=0){ G.armor={name:"なし",power:0,sp:null}; log("食料が尽きた！ 暴食の鎧が壊れた！","bad"); onArmorBreak(true); }
-     return 0;
-   }
    if(spellActive("wall")&&dmg>0){
      var absorbed=Math.min(manaNow(),dmg);
      if(absorbed>0){ G.mana=manaNow()-absorbed; dmg-=absorbed; log("ウォールがマナ "+absorbed+" で肩代わりした。","sys"); }
@@ -4397,6 +4496,7 @@ function onDeath(e){
    G.scene="field"; movePrompt();
    render(); return;
  }
+ recordDeath(); /* v72: 本当に死んだ時だけ記録（復活した死は記録しない） */
  SFX.death(); gameOver(e);
 }
 function gameOver(e){
