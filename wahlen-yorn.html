@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v78 -->
+<!-- ヴェーレンヨルン v79 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -179,6 +179,12 @@
   .title p{color:var(--dim);font-size:13px;line-height:1.65;}
   .tbtns{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:14px auto 0;}
   #galleryBox{max-width:860px;margin:18px auto;text-align:left;color:#e8ecf2;}
+  #galleryScreen{padding:10px 6px 30px;}
+  .galcell img{cursor:pointer;}
+  #galLight{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;}
+  #galLight img{max-width:96vw;max-height:82dvh;object-fit:contain;background:#fff;border-radius:8px;}
+  #galLight .cap{color:#fff;font-size:18px;margin-top:12px;text-align:center;}
+  #galLight .hint2{color:#bbb;font-size:13px;margin-top:6px;}
   #galleryBox h2{font-size:18px;margin:16px 0 8px;}
   .galgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
   .galcell{background:#161c22;border:1px solid #33404c;border-radius:8px;padding:8px;text-align:center;font-size:13px;}
@@ -238,9 +244,16 @@
         <button class="bigbtn" id="cacheBtn" type="button">キャッシュ消し</button>
       </div>
       <p class="dim" id="saveInfo"></p>
-      <div id="galleryBox" class="hidden"></div>
     </div>
   </section>
+
+  <!-- ギャラリー別ページ v79 -->
+  <section id="galleryScreen" class="hidden">
+    <button class="bigbtn" id="galleryBack" type="button">タイトルへ戻る</button>
+    <div id="galleryBox"></div>
+    <button class="bigbtn" id="galleryBack2" type="button">タイトルへ戻る</button>
+  </section>
+  <div id="galLight" class="hidden"><img id="galLightImg" alt=""><div class="cap" id="galLightCap"></div><div class="hint2">タップで閉じる</div></div>
 
   <!-- ゲーム画面 -->
   <section id="gameScreen" class="hidden">
@@ -4629,9 +4642,9 @@ function bossEncounter(){
 function beginEncounter(e){
 G.scene="enemy"; G._monArch=e.arch||"slime"; G._monName=e.name;
 var alien=(e.floor&&e.floor!==G.area); /* v78: 非在来種 */
-G._monCap=e.name+(e.special?"（特殊）":"")+(alien?"":"");
+G._monCap=e.name+(e.special?"（特殊）":"")+(alien?"【非在来種】":""); /* v79 */
 galleryUnlock(e.name,"seen"); /* v78 */
-log(e.name+" が現れた！"+(alien?"":""),"warn");
+log(e.name+" が現れた！"+(alien?"【非在来種】":""),"warn"); /* v79 */
 var sub=enemyKnown(e)?("危険度 "+((e.special||e.fixedPct!=null)?"★★★":dangerBand(enemyDiff(e)).stars)):"危険度 ？？";
 if(G.type==="mage"&&spellActive("instinct")&&(G.kills[e.name]||0)>0)sub+=" ✓"; /* v78: 魔術師型+インスティンクトで討伐済み✓ */
  G._pending={kind:"enemy",e:e,sub:sub};
@@ -4724,7 +4737,7 @@ function fight(e,fleeing){
  }
  if(fleeing){
    var hpBeforeFlee=G.hp;
-    var fdmg=applyLoss(((e.special||e.fixedPct!=null)?4:band.flee)/3*(0.7+Math.random()*0.6),false);
+    var fdmg=applyLoss((e.special||e.fixedPct!=null)?(3+Math.random()*7+(e.noFloorCorr?0:Math.max(1,G.area||1))):band.flee/3*(0.7+Math.random()*0.6),false); /* v79: 特殊敵逃走3〜10%+階層%（足す） */
 if(fdmg>0&&fdmg<=eff("VIT")&&hpBeforeFlee>=2&&G.hp<1){ G.hp=1; log("踏みとどまった！","warn");} /* v78: 逃走ダメージVIT以下かつ実数HP2以上のみ踏みとどまる */
    if(fdmg>0)log("逃げ切ったが、"+fdmg+" ダメージを受けた。","bad");
    else log("逃げ切った！","good");
@@ -4814,7 +4827,7 @@ if(e.idx===2||(a.mon[2]&&a.mon[2][0]===e.name)){ var f=Math.max(1,Math.floor(e.l
  var ab=G._afterBattle; G._afterBattle=null;
  /* 宝箱ドロップ判定（試行方式。盗賊型×1.4・勇者型×1.15は1回あたりの成功率に掛かる） */
  var p=(AREAS[G.area].corr+e.lv)/5000*perkMul(), drop=false;
- for(var i=0;i<eff("LUK");i++){ if(Math.random()<p){drop=true;break;} }
+ for(var i=0;i<Math.max(1,Math.floor(eff("LUK")/5));i++){ if(Math.random()<p){drop=true;break;} } /* v79: 試行は運/5、最低1 */
  if(drop){ log(e.name+"が宝箱を落とした！","info"); G._ariadneAfterChest=true; chestEvent(true); }
  else if(ariadneCheck()){ /* v74: 報酬を受け取ってから送還。魔王は上のending優先 */ }
  else if(ab){ ab(); }
@@ -4935,7 +4948,7 @@ function startContinue(saved){
  /* v77: 最後の問いから再開。移動と戦闘の問いはそのまま復元し、それ以外は移動の問いへ戻す */
  var pd=G._pending;
  if(pd&&pd.kind==="enemy"&&pd.e){
-   G.scene="enemy"; G._monName=pd.e.name; G._monCap=pd.e.name+(pd.e.special?"（特殊）":""); G._monArch=pd.e.arch||"slime";
+   G.scene="enemy"; G._monName=pd.e.name; G._monCap=pd.e.name+(pd.e.special?"（特殊）":"")+((pd.e.floor&&pd.e.floor!==G.area)?"【非在来種】":""); /* v79 */ G._monArch=pd.e.arch||"slime";
    if(pd.after==="chest")G._afterBattle=function(){ afterChest(); };
    var invE=!!(saved&&saved.q&&saved.q.inv);
    G._qInv=false;
@@ -4960,20 +4973,22 @@ function renderGallery(){
   AREAS[f].mon.forEach(function(m){
    var name=m[0], g=gal[name]||{};
    html+="<div class=\"galcell\">";
-   if(g.seen&&MON_ART[name])html+="<img src=\""+MON_ART[name]+"\" alt=\""+escapeHtml(name)+"\">";
+   if(g.seen&&MON_ART[name])html+="<img class=\"galimg\" data-cap=\""+escapeHtml(name)+"\" src=\""+MON_ART[name]+"\" alt=\""+escapeHtml(name)+"\">";
    else html+="<div class=\"locked\">？</div>";
    html+="<div>"+(g.seen?escapeHtml(name):"？？？")+"</div>";
-   if(g.yarare&&MON_YARARE[name])html+="<img src=\""+MON_YARARE[name]+"\" alt=\""+escapeHtml(name)+"（やられ絵）\"><div>やられ絵</div>";
+   if(g.yarare&&MON_YARARE[name])html+="<img class=\"galimg\" data-cap=\""+escapeHtml(name)+"（やられ絵）\" src=\""+MON_YARARE[name]+"\" alt=\""+escapeHtml(name)+"（やられ絵）\"><div>やられ絵</div>";
    else html+="<div class=\"locked\">？</div><div>やられ絵</div>";
    html+="</div>";
   });
   html+="</div>";
  }
  box.innerHTML=html;
+ box.querySelectorAll(".galimg").forEach(function(im){ im.addEventListener("click",function(){ var L=document.getElementById("galLight"); document.getElementById("galLightImg").src=im.src; document.getElementById("galLightCap").textContent=im.getAttribute("data-cap")||im.alt; L.classList.remove("hidden"); }); }); /* v79: 絵タップでアップ */
 }
 function showTitle(){
  var sv=loadAutosave()||loadSave();
  document.getElementById("gameScreen").classList.add("hidden");
+ var _gs=document.getElementById("galleryScreen"); if(_gs)_gs.classList.add("hidden");
  document.getElementById("titleScreen").classList.remove("hidden");
  document.getElementById("continueBtn").classList.toggle("hidden",!sv);
  var sst=saveState(sv);
@@ -4996,7 +5011,9 @@ document.addEventListener("DOMContentLoaded",function(){
    if(k==="y")answer(true); else if(k==="n")answer(false);
  });
  document.getElementById("newBtn").addEventListener("click",function(){SFX.decide(); startNew();});
- document.getElementById("galleryBtn").addEventListener("click",function(){ SFX.decide(); var b=document.getElementById("galleryBox"); b.classList.toggle("hidden"); if(!b.classList.contains("hidden"))renderGallery(); });
+ document.getElementById("galleryBtn").addEventListener("click",function(){ SFX.decide(); document.getElementById("titleScreen").classList.add("hidden"); document.getElementById("galleryScreen").classList.remove("hidden"); renderGallery(); window.scrollTo(0,0); }); /* v79: 別ページ */
+ ["galleryBack","galleryBack2"].forEach(function(id){ var el=document.getElementById(id); if(el)el.addEventListener("click",function(){ SFX.decide(); showTitle(); window.scrollTo(0,0); }); });
+ document.getElementById("galLight").addEventListener("click",function(){ this.classList.add("hidden"); });
  document.getElementById("continueBtn").addEventListener("click",function(){ var sv=loadAutosave()||loadSave(); if(sv){SFX.decide(); startContinue(sv);} });
  document.getElementById("cacheBtn").addEventListener("click",function(){
    /* キャッシュとセーブを消して読み直す（旧版が残る事故の対策） */
