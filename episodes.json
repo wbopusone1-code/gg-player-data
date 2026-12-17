@@ -3,242 +3,326 @@
   {
    "id": "ep1",
    "label": "第1話",
-   "file": "ep1.json"
+   "file": "ep1.json",
+   "season": 1
   },
   {
    "id": "ep2",
    "label": "第2話",
-   "file": "ep2.json"
+   "file": "ep2.json",
+   "season": 1
   },
   {
    "id": "ep3",
    "label": "第3話",
-   "file": "ep3.json"
+   "file": "ep3.json",
+   "season": 1
   },
   {
    "id": "ep4",
    "label": "第4話",
-   "file": "ep4.json"
+   "file": "ep4.json",
+   "season": 1
   },
   {
    "id": "ep5",
    "label": "第5話",
-   "file": "ep5.json"
+   "file": "ep5.json",
+   "season": 1
   },
   {
    "id": "ep6",
    "label": "第6話",
-   "file": "ep6.json"
+   "file": "ep6.json",
+   "season": 1
   },
   {
    "id": "ep7",
    "label": "第7話",
-   "file": "ep7.json"
+   "file": "ep7.json",
+   "season": 1
   },
   {
    "id": "ep8",
    "label": "第8話",
-   "file": "ep8.json"
+   "file": "ep8.json",
+   "season": 1
   },
   {
    "id": "ep9",
    "label": "第9話",
-   "file": "ep9.json"
+   "file": "ep9.json",
+   "season": 1
   },
   {
    "id": "ep10",
    "label": "第10話",
-   "file": "ep10.json"
+   "file": "ep10.json",
+   "season": 1
   },
   {
    "id": "ep11",
    "label": "第11話",
-   "file": "ep11.json"
+   "file": "ep11.json",
+   "season": 1
   },
   {
    "id": "ep12",
    "label": "第12話",
-   "file": "ep12.json"
+   "file": "ep12.json",
+   "season": 1
   },
   {
    "id": "ep13",
    "label": "第13話",
-   "file": "ep13.json"
+   "file": "ep13.json",
+   "season": 1
   },
   {
    "id": "ep14",
    "label": "第14話",
-   "file": "ep14.json"
+   "file": "ep14.json",
+   "season": 2
   },
   {
    "id": "ep15",
    "label": "第15話",
-   "file": "ep15.json"
+   "file": "ep15.json",
+   "season": 2
   },
   {
    "id": "ep16",
    "label": "第16話",
-   "file": "ep16.json"
+   "file": "ep16.json",
+   "season": 2
   },
   {
    "id": "ep17",
    "label": "第17話",
-   "file": "ep17.json"
+   "file": "ep17.json",
+   "season": 2
   },
   {
    "id": "ep18",
    "label": "第18話",
-   "file": "ep18.json"
+   "file": "ep18.json",
+   "season": 2
   },
   {
    "id": "ep19",
    "label": "第19話",
-   "file": "ep19.json"
+   "file": "ep19.json",
+   "season": 2
   },
   {
    "id": "ep20",
    "label": "第20話",
-   "file": "ep20.json"
+   "file": "ep20.json",
+   "season": 2
   },
   {
    "id": "ep21",
    "label": "第21話",
-   "file": "ep21.json"
+   "file": "ep21.json",
+   "season": 2
   },
   {
    "id": "ep22",
    "label": "第22話",
-   "file": "ep22.json"
+   "file": "ep22.json",
+   "season": 2
   },
   {
    "id": "ep23",
    "label": "第23話",
-   "file": "ep23.json"
+   "file": "ep23.json",
+   "season": 2
   },
   {
    "id": "ep24",
    "label": "第24話",
-   "file": "ep24.json"
+   "file": "ep24.json",
+   "season": 2
   },
   {
    "id": "ep25",
    "label": "第25話",
-   "file": "ep25.json"
+   "file": "ep25.json",
+   "season": 2
   },
   {
    "id": "ep26",
    "label": "第26話",
-   "file": "ep26.json"
+   "file": "ep26.json",
+   "season": 2
+  },
+  {
+   "id": "sp1",
+   "label": "番外1",
+   "file": "sp1.json",
+   "season": 2
+  },
+  {
+   "id": "sp2",
+   "label": "番外2",
+   "file": "sp2.json",
+   "season": 2
+  },
+  {
+   "id": "sp3",
+   "label": "番外3",
+   "file": "sp3.json",
+   "season": 2
+  },
+  {
+   "id": "sp4",
+   "label": "番外4",
+   "file": "sp4.json",
+   "season": 2
   },
   {
    "id": "ep27",
    "label": "第27話",
-   "file": "ep27.json"
+   "file": "ep27.json",
+   "season": 3
   },
   {
    "id": "ep28",
    "label": "第28話",
-   "file": "ep28.json"
+   "file": "ep28.json",
+   "season": 3
   },
   {
    "id": "ep29",
    "label": "第29話",
-   "file": "ep29.json"
+   "file": "ep29.json",
+   "season": 3
   },
   {
    "id": "ep30",
    "label": "第30話",
-   "file": "ep30.json"
+   "file": "ep30.json",
+   "season": 3
   },
   {
    "id": "ep31",
    "label": "第31話",
-   "file": "ep31.json"
+   "file": "ep31.json",
+   "season": 3
   },
   {
    "id": "ep32",
    "label": "第32話",
-   "file": "ep32.json"
+   "file": "ep32.json",
+   "season": 3
   },
   {
    "id": "ep33",
    "label": "第33話",
-   "file": "ep33.json"
+   "file": "ep33.json",
+   "season": 3
   },
   {
    "id": "ep34",
    "label": "第34話",
-   "file": "ep34.json"
+   "file": "ep34.json",
+   "season": 3
   },
   {
    "id": "ep35",
    "label": "第35話",
-   "file": "ep35.json"
+   "file": "ep35.json",
+   "season": 3
   },
   {
    "id": "ep36",
    "label": "第36話",
-   "file": "ep36.json"
+   "file": "ep36.json",
+   "season": 3
   },
   {
    "id": "ep37",
    "label": "第37話",
-   "file": "ep37.json"
+   "file": "ep37.json",
+   "season": 3
   },
   {
    "id": "ep38",
    "label": "第38話",
-   "file": "ep38.json"
+   "file": "ep38.json",
+   "season": 3
   },
   {
    "id": "ep39",
    "label": "第39話",
-   "file": "ep39.json"
+   "file": "ep39.json",
+   "season": 3
+  },
+  {
+   "id": "sp5",
+   "label": "番外5",
+   "file": "sp5.json",
+   "season": 3
+  },
+  {
+   "id": "sp6",
+   "label": "番外6",
+   "file": "sp6.json",
+   "season": 3
   },
   {
    "id": "ep40",
    "label": "第40話",
-   "file": "ep40.json"
+   "file": "ep40.json",
+   "season": 4
   },
   {
    "id": "ep41",
    "label": "第41話",
-   "file": "ep41.json"
+   "file": "ep41.json",
+   "season": 4
   },
   {
    "id": "ep42",
    "label": "第42話",
-   "file": "ep42.json"
+   "file": "ep42.json",
+   "season": 4
   },
   {
    "id": "ep43",
    "label": "第43話",
-   "file": "ep43.json"
+   "file": "ep43.json",
+   "season": 4
   },
   {
    "id": "ep44",
    "label": "第44話",
-   "file": "ep44.json"
+   "file": "ep44.json",
+   "season": 4
   },
   {
    "id": "ep45",
    "label": "第45話",
-   "file": "ep45.json"
+   "file": "ep45.json",
+   "season": 4
   },
   {
    "id": "ep46",
    "label": "第46話",
-   "file": "ep46.json"
+   "file": "ep46.json",
+   "season": 4
   },
   {
    "id": "ep47",
    "label": "第47話",
-   "file": "ep47.json"
+   "file": "ep47.json",
+   "season": 4
   },
   {
    "id": "ep48",
    "label": "第48話",
-   "file": "ep48.json"
+   "file": "ep48.json",
+   "season": 4
   }
  ]
 }
