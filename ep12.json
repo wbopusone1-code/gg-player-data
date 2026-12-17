@@ -376,8 +376,8 @@
   },
   "ケネス": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_kenneth02.webp",
-   "icon": "assets/images/common/i_ke01.webp"
+   "img": "assets/images/common/b_kenneth05.webp",
+   "icon": "assets/images/common/i_kenneth05.webp"
   },
   "ケーラー": {
    "shade": "#8a8a8a",
@@ -391,8 +391,8 @@
   },
   "ボッシュ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_bosch02.webp",
-   "icon": "assets/images/common/i_bosch02.webp"
+   "img": "assets/images/common/b_bosch04.webp",
+   "icon": "assets/images/common/i_bosch04.webp"
   },
   "ボワイエ": {
    "shade": "#8a8a8a",
@@ -436,8 +436,8 @@
   },
   "クルー": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_segmentsoldier.webp",
-   "icon": "assets/images/common/i_segmentsoldier.webp"
+   "img": "assets/images/common/b_kruger.webp",
+   "icon": "assets/images/common/i_kruger.webp"
   },
   "セイン": {
    "shade": "#8a8a8a",
