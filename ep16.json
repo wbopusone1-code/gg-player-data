@@ -310,7 +310,7 @@
   },
   "ギルバート": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_gilbert02.webp",
+   "img": "assets/images/common/b_gilbert04.webp",
    "icon": "assets/images/common/i_gilbert.webp"
   },
   "店員": {
@@ -615,7 +615,7 @@
   "アーサー": {
    "shade": "#8a8a8a",
    "img": "assets/images/common/b_arthur.webp",
-   "icon": "assets/images/common/i_arthur02.webp"
+   "icon": "assets/images/common/arthur_icon_v1-192.png"
   },
   "職員": {
    "shade": "#8a8a8a",
