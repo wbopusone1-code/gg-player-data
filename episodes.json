@@ -119,6 +119,66 @@
    "id": "ep24",
    "label": "第24話",
    "file": "ep24.json"
+  },
+  {
+   "id": "ep25",
+   "label": "第25話",
+   "file": "ep25.json"
+  },
+  {
+   "id": "ep26",
+   "label": "第26話",
+   "file": "ep26.json"
+  },
+  {
+   "id": "ep27",
+   "label": "第27話",
+   "file": "ep27.json"
+  },
+  {
+   "id": "ep28",
+   "label": "第28話",
+   "file": "ep28.json"
+  },
+  {
+   "id": "ep29",
+   "label": "第29話",
+   "file": "ep29.json"
+  },
+  {
+   "id": "ep30",
+   "label": "第30話",
+   "file": "ep30.json"
+  },
+  {
+   "id": "ep31",
+   "label": "第31話",
+   "file": "ep31.json"
+  },
+  {
+   "id": "ep32",
+   "label": "第32話",
+   "file": "ep32.json"
+  },
+  {
+   "id": "ep33",
+   "label": "第33話",
+   "file": "ep33.json"
+  },
+  {
+   "id": "ep34",
+   "label": "第34話",
+   "file": "ep34.json"
+  },
+  {
+   "id": "ep35",
+   "label": "第35話",
+   "file": "ep35.json"
+  },
+  {
+   "id": "ep36",
+   "label": "第36話",
+   "file": "ep36.json"
   }
  ]
 }
