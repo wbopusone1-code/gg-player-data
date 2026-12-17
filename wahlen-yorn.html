@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v76 -->
+<!-- ヴェーレンヨルン v77 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -336,7 +336,7 @@ var ITEM_DEFS=[
  {id:"compRation",name:"圧縮非常食",desc:"食料が尽きた時に自動で発動し、食料を上限まで回復した上で非常食に変わる。"},
  {id:"superRation",name:"超圧縮非常食",desc:"食料が尽きた時に自動で発動し、食料を上限まで回復した上で圧縮非常食に変わる。"},
  {id:"doll",name:"身代わり人形",desc:"死ぬ時、代わりに壊れてHP50%で助かる。"},
- {id:"houju",name:"復活の宝玉",desc:"地上・居住区に入った時の記録があれば、死んだ時にその時の状態で蘇れる。発動すると砕ける。"},
+ {id:"houju",name:"復活の宝玉",desc:"死んだ時に地上の街へ戻り、回復して蘇れる。発動すると砕ける。"},
  {id:"zukan",name:"モンスター図鑑",desc:"敵の危険度が分かる。"},
  {id:"kenja",name:"賢者の石",desc:"マナ消費が半分になる。"},
  {id:"life",name:"生命の石",desc:"毎ターン最大HPの1%回復する。"},
@@ -568,23 +568,23 @@ function spellEffectText(sp){
  }
  return "";
 }
-/* v75: 神殿廃止。中断オートセーブは別キーで、地上・居住区に入った時に記録し、再開・死亡で消える。
+/* v77: 中断オートセーブは毎ターン（問いが出るたび）に別キーへ記録し、最後の問いから再開する。
    旧神殿記録（SAVE_KEY）は読み込み互換のため残すが、新規には書かない */
 var AUTOSAVE_KEY="yorn-autosave-v1";
 function save(){ if(G&&!G.over){ try{localStorage.setItem(SAVE_KEY,JSON.stringify(G));}catch(e){} } }
 function clearSave(){ try{localStorage.removeItem(SAVE_KEY);}catch(e){} }
 function loadSave(){ try{var s=localStorage.getItem(SAVE_KEY); return s?JSON.parse(s):null;}catch(e){return null;} }
-function autosave(){ if(G&&!G.over){ try{localStorage.setItem(AUTOSAVE_KEY,JSON.stringify(G));}catch(e){} } }
+var _qSnap=null; /* 直近の問い（文・補助文・反転）。再開時の復元用 */
+function autosave(){
+ if(!G||G.over)return;
+ try{ localStorage.setItem(AUTOSAVE_KEY,JSON.stringify({v77:1,g:G,log:(typeof logLines!=="undefined"?logLines:[]),q:_qSnap})); }catch(e){}
+}
 function clearAutosave(){ try{localStorage.removeItem(AUTOSAVE_KEY);}catch(e){} }
 function loadAutosave(){ try{var s=localStorage.getItem(AUTOSAVE_KEY); return s?JSON.parse(s):null;}catch(e){return null;} }
+/* 記録（新形式 {v77,g,log,q}／旧形式はGそのもの）から状態を取り出す */
+function saveState(sv){ return sv?(sv.v77?sv.g:sv):null; }
 var _wasStreet=false,_autosaveSuppress=false;
-function autosaveTick(){
- if(!G||G.over)return;
- var street=(G.area===0&&!G.inDungeon);
- if(street&&!_wasStreet&&!_autosaveSuppress)autosave();
- if(!street)_autosaveSuppress=false;
- _wasStreet=street;
-}
+function autosaveTick(){ /* v77: 記録はsetQ側で行う。ここは互換のため残す */ }
 /* v75: 連続被り防止。何も起きない・モンスターを除く選択は2連続同じにしない */
 function runEv(key,fn,accUsed){
  if(key&&G._lastEv===key){ stepEvent(true,accUsed||0); return; }
@@ -939,6 +939,52 @@ var MON_ART_IMG={};
 function monArtImg(name){ if(!MON_ART[name])return null; var im=MON_ART_IMG[name]; if(!im){ im=new Image(); im.onload=function(){ if(G&&G.scene==="enemy")drawScene(); }; im.src=MON_ART[name]; MON_ART_IMG[name]=im; } return (im.complete&&im.naturalWidth)?im:null; }
 var ART_IMG={};
 function artImg(key,src){ if(!src)return null; var im=ART_IMG[key]; if(!im){ im=new Image(); im.onload=function(){ if(G)drawScene(); }; im.src=src; ART_IMG[key]=im; } return (im.complete&&im.naturalWidth)?im:null; }
+/* v77: 画像プリロード。共通分＋現在階層＋隣階層のモンスター／やられ絵を、
+   空き時間に小分けで先読みし、表示側のキャッシュ（ART_IMG/MON_ART_IMG）へ登録する */
+var _preloadQueue=[],_preloadQueued={},_preloadRunning=false;
+function queuePreload(key,src,isMon){
+ if(!src||_preloadQueued[src])return;
+ if(isMon?MON_ART_IMG[key]:ART_IMG[key])return;
+ _preloadQueued[src]=1; _preloadQueue.push([key,src,isMon]);
+}
+function pumpPreload(){
+ if(_preloadRunning)return; _preloadRunning=true;
+ var step=function(){
+   var n=0;
+   while(_preloadQueue.length&&n<4){
+     var it=_preloadQueue.shift(); n++;
+     if(it[2]){ if(!MON_ART_IMG[it[0]]){ var mi=new Image(); mi.src=it[1]; MON_ART_IMG[it[0]]=mi; } }
+     else if(!ART_IMG[it[0]]){ var ai=new Image(); ai.onload=function(){ if(G)drawScene(); }; ai.src=it[1]; ART_IMG[it[0]]=ai; }
+   }
+   if(_preloadQueue.length){
+     if(window.requestIdleCallback)requestIdleCallback(step,{timeout:500});
+     else setTimeout(step,120);
+   } else _preloadRunning=false;
+ };
+ if(window.requestIdleCallback)requestIdleCallback(step,{timeout:500});
+ else setTimeout(step,120);
+}
+function preloadArt(){
+ /* 共通分：主人公・店・人・その他 */
+ HERO_ARTS.forEach(function(src,i){ queuePreload("hero"+i,src,false); });
+ Object.keys(SHOP_ART).forEach(function(k){ queuePreload("shop:"+k,SHOP_ART[k],false); });
+ Object.keys(PERSON_ART).forEach(function(k){ queuePreload("person:"+k,PERSON_ART[k],false); });
+ queuePreload("clerk",CLERK_ART,false); queuePreload("mayoi",MAYOI_ART,false);
+ queuePreload("levelup",LEVELUP_ART,false); queuePreload("goddess",GODDESS_ART,false);
+ queuePreload("merchant",MERCHANT_ART,false); queuePreload("corpse",CORPSE_ART,false);
+ queuePreload("recovery",RECOVERY_ART,false);
+ Object.keys(ZEGEN_ART).forEach(function(k){ queuePreload("zegen:"+k,ZEGEN_ART[k],false); });
+ /* 現在階層＋隣階層のモンスターとやられ絵 */
+ var f=G?(G.area===0?(G.fromArea||1):G.area):1;
+ [f-1,f,f+1].forEach(function(fl){
+   if(fl<1||fl>8||!AREAS[fl])return;
+   AREAS[fl].mon.forEach(function(m){
+     queuePreload(m[0],MON_ART[m[0]],true);
+     if(MON_YARARE[m[0]])queuePreload("yarare:"+m[0],MON_YARARE[m[0]],false);
+   });
+ });
+ pumpPreload();
+}
 /* 主人公の大破段階（v50）：鎧を着ていれば0。鎧破壊で1、鎧なしでさらに破壊されると2。
    鎧を再装備すると0に戻る（装備時に heroDmg をリセット）。旧セーブで鎧なしなら1として扱う */
 function heroStage(){ if(G&&G.armor&&G.armor.name!=="なし")return 0; return Math.max(1,Math.min(2,(G&&G.heroDmg)||1)); }
@@ -1880,9 +1926,12 @@ function statDisp(s){
  var bn=eff(s)-b;
  return '<span><span class="sn">'+STAT_1[s]+"</span><b>"+b+"/"+capOf(s)+"</b>"+(bn>0?("+"+bn):"")+"</span>";
 }
+var _preloadFloor=0;
 function render(){
  if(!G)return;
- autosaveTick(); /* v75 */
+ autosaveTick();
+ var _pf=G.area===0?(G.fromArea||1):G.area;
+ if(_pf!==_preloadFloor){ _preloadFloor=_pf; preloadArt(); } /* v77: 階層が変わったら隣階層まで先読み */
  var hpPct=Math.max(0,Math.round(G.hp/G.maxhp*100));
  var hpCls=hpPct<=20?" low":(hpPct<=40?" mid":"");
  var fc=foodCap(); var foodPct=fc>0?Math.min(100,Math.round(G.food/fc*100)):0;
@@ -1931,7 +1980,9 @@ function setQ(text,sub,onYes,onNo){
  curQ={onYes:onYes,onNo:onNo};
  document.getElementById("btnY").disabled=false;
  document.getElementById("btnN").disabled=false;
+ _qSnap={text:text,sub:sub||"",inv:!!(G&&G._qInv)};
  render();
+ autosave(); /* v77: 毎ターン記録。最後の問いから再開できる */
 }
 /* 主問い qA（意図A）/ 反転問い qB（意図B）。反転時 y=意図B, n=意図A。
    反転しても音は通常とまったく同じにする（音でバレたら引っ掛けが死ぬ） */
@@ -1946,12 +1997,13 @@ function rollInvert(){
 }
 function askPair(qA,qB,fnA,fnB,sub){
  var inv=rollInvert();
+ if(G)G._qInv=inv;
  if(inv){ setQ(qB,sub,fnB,fnA); }
  else setQ(qA,sub,fnA,fnB);
 }
 function answer(v){
  if(!curQ||G.over)return;
- var q=curQ; curQ=null;
+ var q=curQ; curQ=null; if(G)G._pending=null; /* v77: 答えた問いの復元情報は消す（次の問いが新たに立てる） */
  document.getElementById("btnY").disabled=true;
  document.getElementById("btnN").disabled=true;
  if(v)SFX.decide(); else SFX.no();
@@ -1966,6 +2018,7 @@ function movePrompt(){
  if(G.inDungeon){ dungeonPrompt(); return; }
  G.scene="field";
  var inv=rollInvert();
+ G._pending={kind:"move",inv:inv}; G._qInv=false;
  /* 通常：y=進む, n=留まる（現在HPの1%回復）。反転時は「留まりますか？」になり、yで留まってVITの1/10回復、n（留まらない）で必ずイベントへ移行する */
  if(inv){ setQ("留まりますか？","",stayReversed,function(){ doMove(true); }); }
  else setQ("進みますか？","",doMove,stay);
@@ -1976,6 +2029,7 @@ function movePrompt(){
 function dungeonPrompt(){
  G.scene="dungeonIn";
  var inv=rollInvert();
+ G._pending={kind:"move",inv:inv}; G._qInv=false;
  if(inv){ setQ("留まりますか？","",stayReversed,function(){ doMove(true); }); }
  else setQ("進みますか？","",doMove,stay);
 }
@@ -2171,7 +2225,7 @@ function stepEvent(forceEvent,accUsed){
       イベント帯が78%→73%に縮む。報告が済めば通常配分に戻る */
    var qb=(G.quest&&G.quest.done)?0.10:0;
    var zegenP=((G.fromArea||1)===1)?0.01:0; /* v76: 女衒は地上の街のみ、何も起きないから1% */
-   var streetP=0.05, nothingP=(qb>0?0.01:0.04)+zegenP, innP=0.02, foodP=0.02; /* v74: 何も起こらないから宿屋1%・食料品店2%を直で。道迷い/ワープ各0.5%の浮き1%も宿屋直へ */
+   var streetP=0.05, nothingP=(qb>0?0.03:0.04)+zegenP, innP=0.02, foodP=0.02; /* v77: クエスト達成中も何も起こらない2%を石板屋・女衒に当て、特別施設2%は据え置き */ /* v74: 何も起こらないから宿屋1%・食料品店2%を直で。道迷い/ワープ各0.5%の浮き1%も宿屋直へ */
    /* v70: 階層ごとの特別施設（B1神通屋/B2ヴァルハラ銀行/B3仕立て屋/B4 S.H.I.E.L.D./B5武器庫/B6四次元屋）は
       「何も起こらない」から2%（通常時は何も起こらない7%→5%） */
    var specialP=SPECIAL_FACILITY[curFloor()]?0.02:0;
@@ -2210,6 +2264,12 @@ function stepEvent(forceEvent,accUsed){
    if(r<0.01){ runEv("monolith",function(){monolithEvent();},accUsed); render(); return; }
    if(r<0.02){ runEv("corpse",function(){corpseEvent();},accUsed); render(); return; } /* v73 */
    if(r<0.03&&deathRecoveryHere()){ runEv("recovery",function(){recoveryEvent();},accUsed); render(); return; }
+   /* v77: クエスト達成中は迷宮内の何もないから2%（3〜5%枠）を出張案内人に直で */
+   if(G.quest&&G.quest.done&&r>=0.03&&r<0.05){
+     if(encounterBlocked())nothingOutcome(forceEvent,accUsed);
+     else personEvent("出張案内人");
+     render(); return;
+   }
    nothingOutcome(forceEvent,accUsed); render(); return;
  }
  else er=r-nothing;
@@ -3745,7 +3805,7 @@ function pickTip(){
  pool.push("暴食の鎧は性能50の鎧だが、食料消費が一歩ごとに+2される。");
  pool.push("拾った食料には毒や腐敗の判定がある。買った食料は安全だ。毒は運と知恵で避けられる――知は身を助く。");
  pool.push("安全地帯では VIT×2 ＋ 最大HPの20% が回復する。");
- pool.push("復活の宝玉を持っていれば、死んでも地上・居住区に入った時の姿で蘇れる。");
+ pool.push("復活の宝玉を持っていれば、死んでも地上の街へ戻って回復して蘇れる。ただし、また潜らなければならない。");
  pool.push("同じモンスターを倒し続けると、そのモンスターは少しずつ弱くなっていく。ただし弱くなるのは、本来の強さの半分までだ。");
  pool.push("留まると少しだけ回復する。進まないのも、時には手だ。");
  pool.push("街道以外の各エリアにはダンジョンが一つある。中は敵と宝箱と出口だけで、泉も安全地帯も出ない。その代わり食料の減りは半分だ。出口を見つけるまで出られない。長く潜って稼ぐ場所だが、回復は持ち込み頼みになる。");
@@ -3753,10 +3813,10 @@ function pickTip(){
 }
 var PERSON_TYPES=["旅人","行者","警邏官","旅芸人","巡礼者","薬売り","異邦人","村娘","冒険者","おたずね者","出張案内人","盗賊娘"];
 var DEMANDERS=["旅人","行者","巡礼者","異邦人"];
-function personEvent(){
+function personEvent(forced){
  G.scene="person";
- var name=pick(PERSON_TYPES);
- if(G._lastEv==="person:"+name){ personEvent(); return; } /* v75 */
+ var name=forced||pick(PERSON_TYPES);
+ if(!forced&&G._lastEv==="person:"+name){ personEvent(); return; } /* v75 */
  G._lastEv="person:"+name;
  /* v73: 地上の街で裸（heroDmg=2）の時に警邏官に会うと問答無用で牢獄ゲームオーバー */
  if(name==="警邏官"&&G.area===0&&(G.fromArea||1)===1&&G.heroDmg===2){
@@ -4249,6 +4309,7 @@ function mimicBattle(kind){
  G.scene="enemy"; G._monArch="shadow"; G._monName=kind; G._monCap=kind+"（特殊）";
  G._afterBattle=function(){ afterChest(); };
  log("宝箱だと思ったら"+kind+"だった！","bad");
+ G._pending={kind:"enemy",e:e,sub:"危険度 ★★★",after:"chest"};
  askPair("戦いますか？","逃げますか？",function(){ fight(e,false); },function(){ fight(e,true); },"危険度 ★★★");
  render();
 }
@@ -4266,6 +4327,7 @@ function corpseEvent(){
      G.scene="enemy"; G._monArch="shadow"; G._monName="リビングデッド"; G._monCap="リビングデッド（特殊）";
      G._afterBattle=null;
      log("死体が起き上がった！ リビングデッドだ！","bad");
+     G._pending={kind:"enemy",e:e,sub:"危険度 ★★★"};
      askPair("戦いますか？","逃げますか？",function(){ fight(e,false); },function(){ fight(e,true); },"危険度 ★★★");
    } else {
      var pr=Math.random();
@@ -4408,6 +4470,7 @@ function beginEncounter(e){
  G._monCap=e.name+(e.special?"（特殊）":"");
  log(e.name+" が現れた！","warn");
  var sub=enemyKnown(e)?("危険度 "+((e.special||e.fixedPct!=null)?"★★★":dangerBand(enemyDiff(e)).stars)):"危険度 ？？";
+ G._pending={kind:"enemy",e:e,sub:sub};
  askPair("戦いますか？","逃げますか？",
   function(){ fight(e,false); },
   function(){ fight(e,true); },
@@ -4632,17 +4695,12 @@ function onDeath(e){
    });
    G.scene="field"; movePrompt(); render(); return;
  }
- /* v75: 復活の宝玉は、地上・居住区に入った時のオートセーブ（旧神殿記録があればそれ）で蘇る */
- var ts=loadAutosave()||loadSave();
- if(ts&&hasItem("houju")){
-   G=ts; G.over=false;
-   var needManaR=(G.mana==null);
-   if(needManaR)G.mana=manaMax();
-   clearSave(); clearAutosave(); _autosaveSuppress=true; _wasStreet=(G.area===0&&!G.inDungeon);
-   if(G.item&&G.item.id==="houju")G.item=null;
+ /* v77: 復活の宝玉は、死んだら地上の街へ戻って回復して蘇る（また潜らなければならない） */
+ if(hasItem("houju")){
+   G.item=null; G.hp=G.maxhp; G.mana=manaMax();
+   G.fromArea=1; G.area=0; G.inDungeon=false; G._foodFrac=0; G._afterBattle=null; G._preview=null; G._previewDungeon=false; G._pending=null;
    SFX.revive();
-   log("復活の宝玉が砕け、光に包まれた――記録された時の姿で蘇った！","good");
-   log("宝玉と記録は失われた。また蘇りたければ、地上・居住区に入り直すこと。","sys");
+   log("復活の宝玉が砕け、光に包まれた――地上の街で目覚めた！ 体力とマナは全回復した。","good");
    G.scene="field"; movePrompt();
    render(); return;
  }
@@ -4681,7 +4739,7 @@ function startNew(){
  document.getElementById("endArea").innerHTML="";
  log("冒険が始まった。地上の街に立っている。魔王を倒すのが目的だ。","info");
  log("問いの1割は反転する。よく読んで答えること。","warn");
- log("地上・居住区に入ると自動で記録される。再開・死亡で記録は消える。","sys");
+ log("毎ターン自動で記録される。閉じても最後の問いから再開できる。死ねば記録は消える。","sys");
  movePrompt(); render();
 }
 function migrateRenames(){
@@ -4690,8 +4748,9 @@ function migrateRenames(){
  if(G.quest&&map[G.quest.target])G.quest.target=map[G.quest.target];
 }
 function startContinue(saved){
- clearSave(); clearAutosave(); /* v75: 再開でオートセーブ消去 */
- G=saved; logLines=[]; migrateRenames();
+ clearSave();
+ var st=saveState(saved);
+ G=st; logLines=(saved&&saved.v77&&saved.log)?saved.log:[]; migrateRenames();
  _autosaveSuppress=true; _wasStreet=(G.area===0&&!G.inDungeon);
  /* マナが記録にない場合は、上限いっぱいで読み込む */
  var needMana=(G.mana==null);
@@ -4701,7 +4760,22 @@ function startContinue(saved){
  document.getElementById("playArea").classList.remove("hidden");
  document.getElementById("endArea").innerHTML="";
  log("冒険を再開した。","info");
- movePrompt();
+ /* v77: 最後の問いから再開。移動と戦闘の問いはそのまま復元し、それ以外は移動の問いへ戻す */
+ var pd=G._pending;
+ if(pd&&pd.kind==="enemy"&&pd.e){
+   G.scene="enemy"; G._monName=pd.e.name; G._monCap=pd.e.name+(pd.e.special?"（特殊）":""); G._monArch=pd.e.arch||"slime";
+   if(pd.after==="chest")G._afterBattle=function(){ afterChest(); };
+   var invE=!!(saved&&saved.q&&saved.q.inv);
+   G._qInv=false;
+   if(invE)setQ("逃げますか？",pd.sub||"",function(){ fight(pd.e,true); },function(){ fight(pd.e,false); });
+   else setQ("戦いますか？",pd.sub||"",function(){ fight(pd.e,false); },function(){ fight(pd.e,true); });
+ } else if(pd&&pd.kind==="move"){
+   G.scene=G.inDungeon?"dungeonIn":"field"; G._qInv=false;
+   if(pd.inv)setQ("留まりますか？","",stayReversed,function(){ doMove(true); });
+   else setQ("進みますか？","",doMove,stay);
+ } else {
+   movePrompt();
+ }
  render();
 }
 function showTitle(){
@@ -4709,9 +4783,10 @@ function showTitle(){
  document.getElementById("gameScreen").classList.add("hidden");
  document.getElementById("titleScreen").classList.remove("hidden");
  document.getElementById("continueBtn").classList.toggle("hidden",!sv);
- document.getElementById("saveInfo").textContent=sv
-  ?("中断記録あり：Lv "+sv.lv+" ／ ターン "+sv.turns+" ―「つづきから」でこの状態に戻れる（再開で記録は消える）。復活の宝玉があれば、死んでもこの状態で蘇れる")
-  :"中断記録なし（地上・居住区に入ると自動で記録される）";
+ var sst=saveState(sv);
+ document.getElementById("saveInfo").textContent=sst
+  ?("中断記録あり：Lv "+sst.lv+" ／ ターン "+sst.turns+" ―「つづきから」で最後の問いから再開できる")
+  :"中断記録なし（プレイ中は毎ターン自動で記録される）";
 }
 document.addEventListener("DOMContentLoaded",function(){
  logEl=document.getElementById("log");
@@ -4769,6 +4844,7 @@ document.addEventListener("DOMContentLoaded",function(){
    document.addEventListener("pointerdown",tryFs);
  }
  document.getElementById("cfgTitle").addEventListener("click",function(){ cfgPanel.classList.add("hidden"); showTitle(); });
+ preloadArt(); /* v77: タイトル表示中から共通分＋B1と隣階層を先読み */
  showTitle();
 });
 </script>
