@@ -1,0 +1,2171 @@
+{
+ "id": "ep29",
+ "epLabel": "第29話",
+ "titleLine": "第29話「追撃のカイン」",
+ "endTitle": "第24話「束の間の、まどろみ」",
+ "cardVoice": "assets/audio/ep1/se_title_awake_voice.mp3",
+ "previewVoice": "assets/audio/ep1/se_preview_nexttime_voice.mp3",
+ "eyecatch": "assets/images/ep1/ef_swordcane01.mp4",
+ "harrySe": {
+  "harryMid": "assets/audio/common/se_harry_mid.mp3",
+  "harryHigh": "assets/audio/common/se_harry_high.mp3",
+  "harryLow": "assets/audio/common/se_harry_low.mp3"
+ },
+ "bgm": {
+  "narration": {
+   "url": "assets/audio/ep1/se_bgm_narration.mp3",
+   "name": "ナレーション曲"
+  },
+  "dreamEscape": {
+   "url": "assets/audio/ep1/se_bgm_dream_escape.mp3",
+   "name": "焦燥"
+  },
+  "battle1": {
+   "url": "assets/audio/ep1/se_bgm_battle1.mp3",
+   "name": "戦闘用1曲目"
+  },
+  "battle2": {
+   "url": "assets/audio/ep1/se_bgm_battle2.mp3",
+   "name": "戦闘用2曲目"
+  },
+  "shairon": {
+   "url": "assets/audio/ep1/se_bgm_shairon.mp3",
+   "name": "シャイロン登場の曲"
+  },
+  "preview": {
+   "url": "assets/audio/ep1/se_bgm_preview.mp3",
+   "name": "次回予告曲"
+  }
+ },
+ "bg": {
+  "space": "assets/images/ep1/bg_space.webp",
+  "bridge": "assets/images/ep1/bg_bridge.webp",
+  "deck": "assets/images/ep1/bg_deck.webp",
+  "ruins": "assets/images/ep1/bg_ruins.webp",
+  "ruins2": "assets/images/ep1/bg_ruins2.webp",
+  "room": "assets/images/ep1/bg_room.webp",
+  "deck2": "assets/images/ep1/bg_deck2.webp",
+  "airport": "assets/images/ep1/bg_airport.webp",
+  "cockpit": "assets/images/ep1/bg_cockpit.webp",
+  "cockpit3rd": "assets/images/ep1/bg_cockpit_3rd.webp",
+  "corridor": "assets/images/ep1/bg_corridor.webp",
+  "enemyBridge": "assets/images/ep1/bg_enemy_bridge.webp",
+  "cockpitFrame": "assets/images/ep1/bg_cockpit_frame.webp",
+  "dockCorridor": "assets/images/ep1/bg_corridor_dock.webp",
+  "hangar": "assets/images/ep1/bg_hangar_author_anime_v2.webp",
+  "briefing": "assets/images/ep1/bg_briefing.webp",
+  "settlement": "assets/images/ep1/bg_settlement.webp",
+  "door": "assets/images/ep1/bg_door.webp",
+  "hatch": "assets/images/ep1/bg_hatch.webp",
+  "office": "assets/images/ep1/bg_office.webp",
+  "command": "assets/images/ep1/bg_command.webp",
+  "city": "assets/images/ep1/bg_settlement.webp"
+ },
+ "ms": {
+  "vortex": "assets/images/common/t_vortex.webp",
+  "swordcane": "assets/images/common/swordcane_full.webp",
+  "burgundy": "assets/images/common/b_burgundy.webp",
+  "bordeaux": "assets/images/common/t_bordeaux04.webp",
+  "settlement": "assets/images/ep1/bg_settlement.webp",
+  "odysseia": "assets/images/common/odysseia.webp",
+  "suzaku": "assets/images/ep2/b_suzaku02.webp",
+  "swordcane_ready": "assets/images/common/swordcane_ready.webp",
+  "cipher": "assets/images/common/b_gcipher03.webp",
+  "fencer": "assets/images/common/ms_fencer.webp",
+  "crossbow": "assets/images/common/ms_crossbow_0.webp",
+  "auricular": "assets/images/common/ms_auric_0.webp",
+  "sledge": "assets/images/common/b_burgundy.webp",
+  "behind": "assets/images/common/b_burgundy.webp",
+  "matrix": "assets/images/common/odysseia.webp",
+  "caradbolg": "assets/images/common/b_caradob.webp",
+  "caradcolg": "assets/images/common/b_caradoc.webp",
+  "assault": "assets/images/common/ms_ga.webp",
+  "zanq": "assets/images/common/ms_zanq_0.webp",
+  "gadi": "assets/images/common/ms_gadi_0.webp",
+  "fals": "assets/images/common/ms_fals_0.webp",
+  "guilty": "assets/images/common/b_gg.webp",
+  "arbalest": "assets/images/common/ms_galbrest_0.webp",
+  "blaze": "assets/images/common/ms_gblaze_0.webp",
+  "saturos": "assets/images/common/ms_saturos_0.webp",
+  "fa_sledge": "assets/images/common/ms_gsfa.webp",
+  "workmachine": "assets/images/common/b_burgundy.webp",
+  "proto_g": "assets/images/common/b_burgundy.webp"
+ },
+ "msReady": {
+  "burgundy": "assets/images/common/ms_bourgogne_3.webp",
+  "bordeaux": "assets/images/common/t_bordeaux04.webp"
+ },
+ "msNames": {
+  "vortex": "Ｇヴォーテックス",
+  "swordcane": "Ｇソードケイン",
+  "burgundy": "バーガンディ",
+  "bordeaux": "ボルドー",
+  "settlement": "セツルメント",
+  "odysseia": "オデッセイア",
+  "suzaku": "スザク",
+  "swordcane_ready": "ソードケイン(構え)",
+  "cipher": "サイファー",
+  "fencer": "Ｇフェンサー",
+  "crossbow": "クロスボウ",
+  "auricular": "アーリキュラー",
+  "sledge": "スレッジ",
+  "behind": "ビハインド",
+  "matrix": "マトリックス",
+  "caradbolg": "カラドボルグ",
+  "caradcolg": "カラドコルグ",
+  "assault": "アサルト",
+  "zanq": "ザンクα",
+  "gadi": "ガディ",
+  "fals": "ファルスＧ",
+  "guilty": "ギルティ",
+  "arbalest": "アーバレスト",
+  "blaze": "ブレイズ",
+  "saturos": "サテュロス",
+  "fa_sledge": "ＦＡスレッジ",
+  "workmachine": "作業用マシン",
+  "proto_g": "プロトＧ"
+ },
+ "figures": {
+  "euniceFull": "assets/images/common/t_eunice03.webp",
+  "carolineFull": "assets/images/common/t_caroline02.webp",
+  "harry": "assets/images/common/harry_cutout.webp",
+  "evelynFull": "assets/images/common/t_evelyn_pilot01.webp"
+ },
+ "standby": [
+  "assets/images/ep1/bg_cockpit_angle.webp",
+  "assets/images/ep1/bg_corridor_dock.webp",
+  "assets/images/ep1/bg_briefing.webp",
+  "assets/images/common/swordcane_ready.webp",
+  "assets/images/common/ms_bourgogne_3.webp",
+  "assets/images/common/t_caroline02.webp",
+  "assets/images/common/odysseia.webp",
+  "assets/images/ep1/bg_settlement.webp",
+  "assets/images/common/greyzon_logo_v5.webp",
+  "assets/images/ep1/bg_hangar_author_anime_v2.webp",
+  "assets/images/common/b_lumi02.webp",
+  "assets/images/common/b_operetta.webp",
+  "assets/images/common/t_evelyn_pilot01.webp"
+ ],
+ "cast": {
+  "アベル": {
+   "shade": "#e8e8e8",
+   "img": "assets/images/common/b_abel01.webp",
+   "icon": "assets/images/common/i_abel.webp"
+  },
+  "アベル(P)": {
+   "shade": "#e8e8e8",
+   "img": "assets/images/common/b_abel_pilot03.webp",
+   "icon": "assets/images/common/i_abel_pilot06.webp",
+   "scale": 0.95
+  },
+  "アベル(NH)": {
+   "shade": "#e8e8e8",
+   "img": "assets/images/common/b_abel_pilot02.webp",
+   "icon": "assets/images/common/i_abel_pilot01.webp",
+   "scale": 0.95
+  },
+  "キャロライン": {
+   "shade": "#cfcfcf",
+   "img": "assets/images/common/b_caroline02.webp",
+   "icon": "assets/images/common/i_caroline02.webp",
+   "scale": 0.84
+  },
+  "ＡＪ": {
+   "shade": "#b5b5b5",
+   "img": "assets/images/common/b_aj02.webp",
+   "icon": "assets/images/common/i_aj02.webp",
+   "scale": 0.97
+  },
+  "ダニエル": {
+   "shade": "#9c9c9c",
+   "img": "assets/images/common/b_daniel02.webp",
+   "icon": "assets/images/common/i_daniel.webp",
+   "scale": 0.94
+  },
+  "ユーニス": {
+   "shade": "#f4f4f4",
+   "img": "assets/images/common/b_eunice01.webp",
+   "icon": "assets/images/common/i_eunice.webp",
+   "scale": 0.99
+  },
+  "ジーン": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_jean01.webp",
+   "icon": "assets/images/common/i_jean.webp",
+   "scale": 0.81
+  },
+  "隊長": {
+   "shade": "#767676",
+   "img": "assets/images/common/b_captain.webp",
+   "icon": "assets/images/common/i_captain.webp",
+   "scale": 0.75
+  },
+  "隊員": {
+   "shade": "#626262",
+   "img": "assets/images/common/b_comms01.webp",
+   "icon": "assets/images/common/i_comms.webp",
+   "scale": 0.86
+  },
+  "警備隊": {
+   "shade": "#565656",
+   "icon": "assets/images/common/i_guardnoise.webp",
+   "noStage": true
+  },
+  "兵士": {
+   "shade": "#4c4c4c",
+   "img": "assets/images/common/b_guardcap.webp",
+   "icon": "assets/images/common/i_soldier.webp",
+   "scale": 0.77
+  },
+  "船員": {
+   "shade": "#6a6a6a",
+   "icon": "assets/images/common/i_mobsoldier02.webp",
+   "noStage": true
+  },
+  "イヴリン": {
+   "shade": "#dedede",
+   "img": "assets/images/common/b_evelyn01.webp",
+   "icon": "assets/images/common/i_evelyn.webp",
+   "scale": 0.95
+  },
+  "シャイロン": {
+   "shade": "#a8a8a8",
+   "img": "assets/images/common/b_shairon01.webp",
+   "icon": "assets/images/common/i_shairon.webp",
+   "scale": 0.98
+  },
+  "ルクレール": {
+   "shade": "#c2c2c2",
+   "img": "assets/images/common/b_leclerc01.webp",
+   "icon": "assets/images/common/i_leclerc.webp",
+   "scale": 0.77
+  },
+  "ハリー": {
+   "shade": "#e6e6e6",
+   "icon": "assets/images/common/harry_cutout.webp",
+   "noStage": true,
+   "floatFigure": true
+  },
+  "グレイゾンロゴ": {
+   "shade": "#9db8cc",
+   "img": "assets/images/common/greyzon_logo_v5.webp",
+   "noStage": true
+  },
+  "ルミ": {
+   "icon": "assets/images/common/i_lumi.webp",
+   "img": "assets/images/common/b_lumi02.webp",
+   "scale": 0.95,
+   "shade": "#d8d8d8"
+  },
+  "オペレッタ": {
+   "icon": "assets/images/common/i_operetta02.webp",
+   "img": "assets/images/common/b_operetta.webp",
+   "scale": 0.95,
+   "shade": "#c4c4c4"
+  },
+  "バーガンディ": {
+   "shade": "#7a4a56",
+   "img": "assets/images/common/b_burgundy.webp",
+   "noStage": true
+  },
+  "モブ兵士1": {
+   "shade": "#626262",
+   "img": "assets/images/common/b_comms01.webp",
+   "icon": "assets/images/common/i_comms.webp"
+  },
+  "モブ兵士2": {
+   "shade": "#6a6a6a",
+   "img": "assets/images/common/b_mobsoldier02.webp",
+   "icon": "assets/images/common/i_mobsoldier02.webp"
+  },
+  "モブ兵士3": {
+   "shade": "#4c4c4c",
+   "img": "assets/images/common/b_guardcap.webp",
+   "icon": "assets/images/common/i_soldier.webp"
+  },
+  "モブ上官1": {
+   "shade": "#767676",
+   "img": "assets/images/common/b_captain.webp",
+   "icon": "assets/images/common/i_captain.webp"
+  },
+  "ハン": {
+   "shade": "#7a7a7a",
+   "img": "assets/images/ep2/b_han.webp",
+   "icon": "assets/images/ep2/i_han.webp"
+  },
+  "ナディア": {
+   "shade": "#e2e2e2",
+   "img": "assets/images/ep2/b_nadia.webp",
+   "icon": "assets/images/ep2/i_nadia.webp"
+  },
+  "アッサム": {
+   "shade": "#666666",
+   "img": "assets/images/ep2/b_assam.webp",
+   "icon": "assets/images/ep2/i_assam.webp"
+  },
+  "シャヒーナ": {
+   "shade": "#bcbcbc",
+   "img": "assets/images/ep2/b_shaheena.webp",
+   "icon": "assets/images/ep2/i_shaheena.webp"
+  },
+  "整備兵": {
+   "shade": "#565656"
+  },
+  "管制室": {
+   "shade": "#5a5a5a"
+  },
+  "敵隊長": {
+   "shade": "#747474"
+  },
+  "敵隊員": {
+   "shade": "#484848"
+  },
+  "ダグ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_dag.webp",
+   "icon": "assets/images/common/i_dag.webp"
+  },
+  "ミラマン": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_miraman.webp",
+   "icon": "assets/images/common/i_miraman.webp"
+  },
+  "ギルバート": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_gilbert02.webp",
+   "icon": "assets/images/common/i_gilbert.webp"
+  },
+  "店員": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_clerk.webp",
+   "icon": "assets/images/common/i_clerk.webp"
+  },
+  "司令": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_captain.webp",
+   "icon": "assets/images/common/i_captain.webp"
+  },
+  "兵士Ａ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobsoldier.webp",
+   "icon": "assets/images/common/i_mobsoldier.webp"
+  },
+  "兵士Ｂ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_segmentsoldier.webp",
+   "icon": "assets/images/common/i_segmentsoldier.webp"
+  },
+  "兵士Ｃ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_guard.webp",
+   "icon": "assets/images/common/i_guard.webp"
+  },
+  "兵士Ｄ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_ecclesiamob.webp",
+   "icon": "assets/images/common/i_ecclesiamob.webp"
+  },
+  "影Ａ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobcoat.webp",
+   "icon": "assets/images/common/i_mobcoat.webp"
+  },
+  "影Ｂ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_specialforces.webp",
+   "icon": "assets/images/common/i_specialforces.webp"
+  },
+  "影Ｃ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_officer.webp",
+   "icon": "assets/images/common/i_officer.webp"
+  },
+  "ザカリア": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_zakaria.webp",
+   "icon": "assets/images/common/i_zakaria.webp"
+  },
+  "ホセ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_jose.webp",
+   "icon": "assets/images/common/i_jose.webp"
+  },
+  "バーナバス": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_barnabas.webp",
+   "icon": "assets/images/common/i_barnabas.webp"
+  },
+  "パーチ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_parch.webp",
+   "icon": "assets/images/common/i_parch.webp"
+  },
+  "ケネス": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_kenneth05.webp",
+   "icon": "assets/images/common/i_kenneth05.webp"
+  },
+  "ケーラー": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_kehler.webp",
+   "icon": "assets/images/common/i_kehler.webp"
+  },
+  "コッツォ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobcoat.webp",
+   "icon": "assets/images/common/i_mobcoat.webp"
+  },
+  "ボッシュ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_bosch04.webp",
+   "icon": "assets/images/common/i_bosch04.webp"
+  },
+  "ボワイエ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_boyer.webp",
+   "icon": "assets/images/common/i_boyer.webp"
+  },
+  "カザニス": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_kazanis.webp",
+   "icon": "assets/images/common/i_kazanis.webp"
+  },
+  "デュバル": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_duval.webp",
+   "icon": "assets/images/common/i_duval.webp"
+  },
+  "クブラカン": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_kuburakan.webp",
+   "icon": "assets/images/common/i_kuburakan.webp"
+  },
+  "サーナイア": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_sarnia.webp",
+   "icon": "assets/images/common/i_sarnia.webp"
+  },
+  "技術兵": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobpilot.webp",
+   "icon": "assets/images/common/i_mobpilot.webp"
+  },
+  "警備員": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_guard.webp",
+   "icon": "assets/images/common/i_guard.webp"
+  },
+  "通信兵": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_comms01.webp",
+   "icon": "assets/images/common/i_comms.webp"
+  },
+  "クルー": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_kruger.webp",
+   "icon": "assets/images/common/i_kruger.webp"
+  },
+  "セイン": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_sein.webp",
+   "icon": "assets/images/common/i_sein.webp"
+  },
+  "ハワード": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_howard.webp",
+   "icon": "assets/images/common/i_howard.webp"
+  },
+  "ロイド": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_lloyd.webp",
+   "icon": "assets/images/common/i_lloyd02.webp"
+  },
+  "リポーター": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_reporter.webp",
+   "icon": "assets/images/common/i_reporter01.webp"
+  },
+  "イブレイ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_ibray.webp",
+   "icon": "assets/images/common/i_ibray.webp"
+  },
+  "後ろの男": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_gilbert02.webp",
+   "icon": "assets/images/common/i_gilbert.webp"
+  },
+  "ガードマン": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_guard.webp",
+   "icon": "assets/images/common/i_guard.webp"
+  },
+  "警務所員": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_guard.webp",
+   "icon": "assets/images/common/i_guard.webp"
+  },
+  "警備兵": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_segmentsoldier.webp",
+   "icon": "assets/images/common/i_segmentsoldier.webp"
+  },
+  "警備": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_guard.webp",
+   "icon": "assets/images/common/i_guard.webp"
+  },
+  "囚人": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_prisoner.webp",
+   "icon": "assets/images/common/i_prisoner.webp"
+  },
+  "囚人Ａ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_prisoner.webp",
+   "icon": "assets/images/common/i_prisoner.webp"
+  },
+  "囚人Ｂ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_prisoner2.webp",
+   "icon": "assets/images/common/i_prisoner2.webp"
+  },
+  "囚人Ｃ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_prisoner.webp",
+   "icon": "assets/images/common/i_prisoner.webp"
+  },
+  "囚人ＡＢＣＤ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_prisoner2.webp",
+   "icon": "assets/images/common/i_prisoner2.webp"
+  },
+  "ジン": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_jin.webp",
+   "icon": "assets/images/common/i_jin.webp"
+  },
+  "回収船員": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobcoat.webp",
+   "icon": "assets/images/common/i_mobcoat.webp"
+  },
+  "回収員": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobcoat.webp",
+   "icon": "assets/images/common/i_mobcoat.webp"
+  },
+  "市長": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mayor02.webp",
+   "icon": "assets/images/common/i_mayor.webp"
+  },
+  "政治犯たち": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_polprisoner.webp",
+   "icon": "assets/images/common/i_polprisoner.webp"
+  },
+  "エナ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_ena01.webp",
+   "icon": "assets/images/common/i_ena.webp"
+  },
+  "ミア": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mia.webp",
+   "icon": "assets/images/common/i_mia.webp"
+  },
+  "ルーシアス": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_lucius.webp",
+   "icon": "assets/images/common/i_lucius.webp"
+  },
+  "声": {
+   "shade": "#8a8a8a"
+  },
+  "ルオ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_luozuotong.webp",
+   "icon": "assets/images/common/i_luozuotong.webp"
+  },
+  "部下": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobcoat.webp",
+   "icon": "assets/images/common/i_mobcoat.webp"
+  },
+  "女": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobwoman.webp",
+   "icon": "assets/images/common/i_mobwoman.webp"
+  },
+  "ハイライン": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_highline.webp",
+   "icon": "assets/images/common/i_highline.webp"
+  },
+  "影": {
+   "shade": "#8a8a8a"
+  },
+  "子供": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_cradlekid.webp",
+   "icon": "assets/images/common/i_cradlekid.webp"
+  },
+  "パイロット": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobpilot.webp",
+   "icon": "assets/images/common/i_mobpilot.webp"
+  },
+  "マシンからの声": {
+   "shade": "#8a8a8a"
+  },
+  "農場主": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobcoat.webp",
+   "icon": "assets/images/common/i_mobcoat.webp"
+  },
+  "男": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobcoat.webp",
+   "icon": "assets/images/common/i_mobcoat.webp"
+  },
+  "男たち": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobcoat.webp",
+   "icon": "assets/images/common/i_mobcoat.webp"
+  },
+  "アーサー": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_arthur.webp",
+   "icon": "assets/images/common/i_arthur02.webp"
+  },
+  "職員": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_clerk.webp",
+   "icon": "assets/images/common/i_clerk.webp"
+  },
+  "エドガー": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_edgar.webp",
+   "icon": "assets/images/common/i_edgar02.webp"
+  },
+  "リカード": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_ricard02.webp",
+   "icon": "assets/images/common/i_ricard02.webp"
+  },
+  "ハインツ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_heinz.webp",
+   "icon": "assets/images/common/i_heinz.webp"
+  },
+  "カイン": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_cain.webp",
+   "icon": "assets/images/common/i_cain.webp"
+  },
+  "アン": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_annsunan.webp",
+   "icon": "assets/images/common/i_annsunan.webp"
+  },
+  "作業員": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_guardcap.webp",
+   "icon": "assets/images/common/i_soldier.webp"
+  },
+  "？？？": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_eunice01.webp",
+   "icon": "assets/images/common/i_eunice.webp"
+  },
+  "ネルガル": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_nergal.webp",
+   "icon": "assets/images/common/i_nergal.webp"
+  },
+  "特殊部隊員": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_specialforces.webp",
+   "icon": "assets/images/common/i_specialforces.webp"
+  },
+  "特殊部隊員Ａ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_specialforces.webp",
+   "icon": "assets/images/common/i_specialforces.webp"
+  },
+  "特殊部隊員Ｂ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_specialforces.webp",
+   "icon": "assets/images/common/i_specialforces.webp"
+  },
+  "コンパニオン": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobwoman.webp",
+   "icon": "assets/images/common/i_mobwoman.webp"
+  },
+  "ライリー": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_riley.webp",
+   "icon": "assets/images/common/i_riley.webp"
+  },
+  "社員": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_clerk.webp",
+   "icon": "assets/images/common/i_clerk.webp"
+  },
+  "フィランヌ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_philanne.webp",
+   "icon": "assets/images/common/i_philanne.webp"
+  },
+  "オルダス": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_oldas01.webp",
+   "icon": "assets/images/common/i_oldas01.webp"
+  },
+  "フォルビシュ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_folbish.webp",
+   "icon": "assets/images/common/i_folbish01.webp"
+  },
+  "少女": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_nonamegirl_pilot.webp",
+   "icon": "assets/images/common/i_nonamegirl_pilot.webp"
+  },
+  "少年": {
+   "shade": "#e8e8e8",
+   "img": "assets/images/common/b_abel01.webp",
+   "icon": "assets/images/common/i_abel.webp"
+  },
+  "転校生": {
+   "shade": "#bcbcbc",
+   "img": "assets/images/ep2/b_shaheena.webp",
+   "icon": "assets/images/ep2/i_shaheena.webp"
+  },
+  "女生徒": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobwoman.webp",
+   "icon": "assets/images/common/i_mobwoman.webp"
+  },
+  "不良": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_zakaria.webp",
+   "icon": "assets/images/common/i_zakaria.webp"
+  },
+  "先生": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_kehler.webp",
+   "icon": "assets/images/common/i_kehler.webp"
+  },
+  "相手校": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobcoat.webp",
+   "icon": "assets/images/common/i_mobcoat.webp"
+  },
+  "相手選手": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobcoat.webp",
+   "icon": "assets/images/common/i_mobcoat.webp"
+  },
+  "チームメイト": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_heinz.webp",
+   "icon": "assets/images/common/i_heinz.webp"
+  },
+  "放送": {
+   "shade": "#8a8a8a"
+  },
+  "群衆": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobcoat.webp",
+   "icon": "assets/images/common/i_mobcoat.webp"
+  },
+  "ベニー": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_benny.webp",
+   "icon": "assets/images/common/i_mobpilot.webp"
+  },
+  "ウィリー": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_willy.webp",
+   "icon": "assets/images/common/i_willy.webp"
+  },
+  "ナオミ": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_naomi.webp",
+   "icon": "assets/images/common/i_naomi02.webp"
+  },
+  "キャロル": {
+   "shade": "#cfcfcf",
+   "img": "assets/images/common/b_caroline02.webp",
+   "icon": "assets/images/common/i_caroline02.webp",
+   "scale": 0.84
+  },
+  "マーヴィン": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_marvin.webp",
+   "icon": "assets/images/common/i_marvin.webp"
+  },
+  "クルー達": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_kruger.webp",
+   "icon": "assets/images/common/i_kruger.webp"
+  }
+ },
+ "entries": [
+  {
+   "t": "scene",
+   "tx": "執務室フェイドイン15",
+   "label": "執務室",
+   "bg": "office",
+   "fx": "fadein",
+   "fadeMs": 1500
+  },
+  {
+   "t": "say",
+   "sp": "影",
+   "tx": "つまり、マグワイアが、よからぬ事を企んでいると？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "正確には、セイン将軍です。マグワイアは乗せられているに過ぎません。セインも、現時点では、ユニオンに利益を運びますが、放っておけば・・・",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "影",
+   "tx": "しかし、彼の功績で理想的なミリタリー・バランスが構築された事は事実だ",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "確かに、現在のミリタリー・バランスは絶妙ですが、セインには何のヴィジョンもなく、己の欲望のままに動いた結果、そうなったに過ぎません。まだ力を欲しがっています。そして、いずれユニオンに牙を剥きます",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "影",
+   "tx": "ユニオンに楯突くなどと、馬鹿げた事をするかね？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "お言葉ですが、セインは馬鹿ですから。・・・早めに手を打ちませんと",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "影",
+   "tx": "わかった。君がそこまで言うなら、調査はさせよう",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "ありがとうございます、ヴァンスタイン理事長",
+   "slot": 2
+  },
+  {
+   "t": "bgm",
+   "track": "narration"
+  },
+  {
+   "t": "scene",
+   "tx": "宇宙フェイドチェンジ15",
+   "label": "宇宙",
+   "bg": "space",
+   "fx": "fadechange",
+   "fadeMs": 1500
+  },
+  {
+   "t": "nar",
+   "tx": "体制勢力、議会・セグメント連合と、反体制勢力、エクレシアの戦いは、膠着状態に入っていた。それは、その陰に潜むユニオンの仕組んだ戦争に他ならない。アベルは、ユニオンに利用されていた真実を知り、ユニオンと戦う決意をする",
+   "narr": true
+  },
+  {
+   "t": "nar",
+   "tx": "だが、アベルたちを追うユニオンの魔手は、次第にその距離を狭めてくるのだった・・・"
+  },
+  {
+   "t": "fx",
+   "kind": "fadeout",
+   "tx": "フェイドアウト15",
+   "fadeMs": 1500
+  },
+  {
+   "t": "title",
+   "tx": "追撃のカイン — Kaine's pursuit —",
+   "txJa": "追撃のカイン",
+   "txEn": "Kaine's pursuit"
+  },
+  {
+   "t": "bgm",
+   "track": null
+  },
+  {
+   "t": "scene",
+   "tx": "ブリーフィング室フェイドイン15",
+   "label": "ブリーフィング室",
+   "bg": "briefing",
+   "fx": "fadein",
+   "fadeMs": 1500
+  },
+  {
+   "t": "bgm",
+   "track": null
+  },
+  {
+   "t": "say",
+   "sp": "ボッシュ",
+   "tx": "さて、明日が見えたのはイイが、明日の方角はどっちだ？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ハインツ",
+   "tx": "そりゃ、地球圏じゃないの？ この場所がいつまでも見つからない訳ァないし",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "そう行きたいが、Ｂ．ａ．ｄカンパニーのお陰でこっちの所在はモロバレだからな",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "何処かに、抜け道はないんですか？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ボッシュ",
+   "tx": "まあ、この広い宇宙だ。逃げ道なら何処にだってある・・・が",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "ただ、逃げた先に燃料も食料もありゃしねえがな",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ハインツ",
+   "tx": "それも、Ｂ．ａ．ｄの裏切りで、補給は中途半端だし・・・",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ボッシュ",
+   "tx": "地球への降下を半年遅らせるなら、後退って手もあるが、連中の事だ。そう易々と退かせちゃくれないだろう。隠れる場所も限られる",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "月・地球圏に入れば、セツルメントの基数が増すだけ、身を隠すにゃ楽だ",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "つまり、強行突破しかない、と",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ボッシュ",
+   "tx": "ま。戻る・隠れる・進むの三つなら、進むしかないって事だな",
+   "slot": 1
+  },
+  {
+   "t": "scene",
+   "tx": "艦内廊下フェイドチェンジ15",
+   "label": "艦内廊下",
+   "bg": "corridor",
+   "fx": "fadechange",
+   "fadeMs": 1500
+  },
+  {
+   "t": "say",
+   "sp": "シャヒーナ",
+   "tx": "会議、どうだった？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "地球圏へ強行突破。コースは予測されてるだろうから、ちょっと厳しい戦いになるかも",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "シャヒーナ",
+   "tx": "そうね",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "でも、それさえ抜ければ、地球だよ",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "シャヒーナ",
+   "tx": "セツルメントとは違うのかしら",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "わからないけど・・・。でも、地球を離れたがらない人が多いんだから、きっと、いい所だよ",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "シャヒーナ",
+   "tx": "地球圏・・・か",
+   "slot": 2
+  },
+  {
+   "t": "scene",
+   "tx": "執務室フェイドチェンジ15",
+   "label": "執務室",
+   "bg": "office",
+   "fx": "fadechange",
+   "fadeMs": 1500
+  },
+  {
+   "t": "say",
+   "sp": "ロイド",
+   "tx": "ち、地球圏を離れる！？ は、ハワード、それでは私は・・・",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "安心してください。・・・言っているでしょう。甘い汁は吸わせてやると。・・・あなたは私が与えた仕事だけをしてればいい",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ロイド",
+   "tx": "し、しかしな、ハワード・・・",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "心配しなくても、すぐに戻りますから。・・・それに、あなたが演技以外、何一つ出来ない無能である事は熟知しています。予定表に書かれたスケジュールを、順番にこなすだけで良いんです。・・・出来るでしょう？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ロイド",
+   "tx": "そうは言うが、この予定通りにマグワイアが失墜すれば私は・・・",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "ロイド副議長。此度の開戦でセイン将軍が身の程知らずにも政界への進出を謀っている。マグワイアはあなたを嫌ってそれに加担した。彼らをのさばらせる方が、あなたの地位を危うくする",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ロイド",
+   "tx": "あ、ああ。そ、そうだな。・・・だが私は・・・",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "わかっています。次期議長には、ハト派のヒース連邦法務官を就任させる。あなたはその陰の功労者として、理事会へ推薦される・・・",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ロイド",
+   "tx": "り、理事会に？ 私が理事会に？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "２年待ちなさい。私はこうやって、あなたをこの地位にまでのし上げてきた。今までと同じように、私の言う通りしていれば、理事長の肩書きも夢ではない。もともとあなたは舞台役者じゃない。・・・議長の椅子よりも理事の椅子。違いますか？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ロイド",
+   "tx": "に・・・２年だな。わかった。留守の間の、マグワイアの件は承知しよう",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "結構です",
+   "slot": 2
+  },
+  {
+   "t": "scene",
+   "tx": "執務室フェイドチェンジ10",
+   "label": "執務室",
+   "bg": "office",
+   "fx": "fadechange",
+   "fadeMs": 1000
+  },
+  {
+   "t": "say",
+   "sp": "ルーシアス",
+   "tx": "相変わらずですね、副議長も",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "俗物はモノなど考えずにいてくれた方が助かるのだがな",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ルーシアス",
+   "tx": "でも、セイン将軍の狙いは何です？ この戦争でパワー・バランスは均衡に近付いたはずなのに・・・",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "セインは日和見の議会軍を参戦させた事を自分の功労だと勘違いしている。そのまま調子づいて、セグメントを完全にスレイヴ化させたいらしいな",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ルーシアス",
+   "tx": "でも、内政だけで経済をコントロールするのは難しいはずですよね",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "だからセインは馬鹿なのだ。敵がいなくなれば軍も経済も争わなくなる事さえわかっていない",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ルーシアス",
+   "tx": "なまじっか、将軍の過激な発言に人気があるのは厄介ですね",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ハワード",
+   "tx": "極端な事でも言わなければ、愚衆には理解されんからな。・・・ルーシアス、宇宙へ出る準備は整ってるな？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ルーシアス",
+   "tx": "はい",
+   "slot": 2
+  },
+  {
+   "t": "scene",
+   "tx": "敵艦ブリッジフェイドチェンジ15",
+   "label": "敵艦ブリッジ",
+   "bg": "enemyBridge",
+   "fx": "fadechange",
+   "fadeMs": 1500
+  },
+  {
+   "t": "say",
+   "sp": "イブレイ",
+   "tx": "フォルビシュ・・・、予定通りに事は進んでるな？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "フォルビシュ",
+   "tx": "勿論です。ただ・・・",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "イブレイ",
+   "tx": "ただ、何だ？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "フォルビシュ",
+   "tx": "ね、ネルガル中将に勘付かれていた可能性が",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "イブレイ",
+   "tx": "フォルビシュ・・・、それは予定通りとは言わん",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "フォルビシュ",
+   "tx": "も、申し訳ありません",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "イブレイ",
+   "tx": "細かい事は言わなくてもわかるな？ くれぐれも、君の口から私の名前が出ることのないように",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "フォルビシュ",
+   "tx": "も、勿論です",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "dir",
+   "tx": "通信を切るイブレイ。"
+  },
+  {
+   "t": "say",
+   "sp": "イブレイ",
+   "tx": "無能が・・・！",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "イブレイ",
+   "tx": "まあ、邪魔な女神殿の足止めは出来る。問題はこの先の包囲網だな。カインがうまくやってくれれば、何も問題はないが・・・",
+   "slot": 1
+  },
+  {
+   "t": "scene",
+   "tx": "ブリッジフェイドチェンジ15",
+   "label": "ブリッジ",
+   "bg": "bridge",
+   "fx": "fadechange",
+   "fadeMs": 1500
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "何ですって！？ 議会駐在軍が造反・・・？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "エドガー",
+   "tx": "ん？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "まんまとやられましたね",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "どう言うことなの・・・？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "あくまで俺の推測ですがね。聞きます？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "・・・ええ",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "議会駐在軍のフォルビシュって男が、議会に対して造反。それも、ユニオンと直接の繋がりを持たない末端のエクレシアと共謀してる。偶然のクーデターと言えなくはないんですけど・・・",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "そうね",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "確かに、フォルビシュも、表向きはユニオンとは繋がりを持ってませんが、オケアノスの破壊失敗後、イブレイが接触してます",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "先の読める話ね",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "そのフォルビシュが、無理をおしての謀反でパワー・バランスを崩そうとしている・・・",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "それも、私たちの目と鼻の先で・・・、私たちは、この造反を止める義務がある・・・",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "つまり、この造反の絵図は、俺らの足止めのために",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "それだけのために、そこまでやるの？ ・・・イブレイは！",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "あの人、根が暗そうですからねぇ。・・・で、どうします？ 海賊の包囲に遅れて失脚か、駐在軍の造反を許して失脚か・・・",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "どちらを選んでも・・・",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "エドガー",
+   "tx": "くっくっ",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "エドガー・パウエル！？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "エドガー",
+   "tx": "面白そうな話だったんでな。・・・が、俺のいる艦が遊ばれるのは面白くない",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "何か策がお有りのようね",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "エドガー",
+   "tx": "俺と、もう１人兵隊を貸せ。造反組は黙らせてやる。あんた方は包囲へ向かえばいい",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "そんな無茶苦茶な・・・！",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "エドガー",
+   "tx": "俺はどっちでもイイぜ。片方を選んで失脚するか、両方を選んで助かるか",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "兵隊はどっちがいい？ イヴリンか、ザカリアか",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "ブラントン中尉！？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "エドガー",
+   "tx": "選べるなら、姉ちゃんじゃない方が助かるな",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "許可する。直ちに造反組を殲滅して、可能な限り素早く包囲網に合流しろ",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "エドガー",
+   "tx": "了解した",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "ブラントン中尉・・・！",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "ま。処罰ぐらい受けますよ、人手不足で有能な副官に困らないならね",
+   "slot": 2
+  },
+  {
+   "t": "fx",
+   "kind": "fadeout",
+   "tx": "フェイドアウト10",
+   "fadeMs": 1000
+  },
+  {
+   "t": "card",
+   "tx": "アイキャッチ"
+  },
+  {
+   "t": "scene",
+   "tx": "宇宙フェイドイン15",
+   "label": "宇宙",
+   "bg": "space",
+   "fx": "fadein",
+   "fadeMs": 1500
+  },
+  {
+   "t": "ms",
+   "ms": "assault",
+   "tx": "アサルト"
+  },
+  {
+   "t": "bgm",
+   "track": "battle1"
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "ようやく目標補足",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "スクラップに隠れてたいのはわかるけど・・・、まだこんなセツルメント傍をウロウロしてたのは失策だね",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "前回の借りは返させて貰うよ",
+   "slot": 1
+  },
+  {
+   "t": "scene",
+   "tx": "デッキフェイドチェンジ10",
+   "label": "デッキ",
+   "fx": "fadechange",
+   "fadeMs": 1000
+  },
+  {
+   "t": "bgm",
+   "track": null
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "どうした？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "いえ、今、随分と近くに流星みたいな光が・・・",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "はン・・・、流星ね。りゅうせ・・・ッ！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "どうしたんですか？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "アベル！ デッキへ急げ！ 敵襲だ！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "え、ええっ！？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "ハインツ！ 例のピカピカ野郎だ！ 出るぞ！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ハインツ",
+   "tx": "んなッ！？",
+   "slot": 2
+  },
+  {
+   "t": "scene",
+   "tx": "ブリッジフェイドチェンジ10",
+   "label": "ブリッジ",
+   "bg": "bridge",
+   "fx": "fadechange",
+   "fadeMs": 1000
+  },
+  {
+   "t": "say",
+   "sp": "ボッシュ",
+   "tx": "第一戦闘体勢！ 各員、可能な限り火器へ回れ！ 繰り返す！ 各員、可能な限り火器へ回れ！",
+   "slot": 1
+  },
+  {
+   "t": "scene",
+   "tx": "デッキフェイドチェンジ10",
+   "label": "デッキ",
+   "fx": "fadechange",
+   "fadeMs": 1000
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "何なんです！？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "どうやら、やっこさんは最新型のＧだ。この前、俺とハインツがいいように遊ばれた。今度は遊んじゃくれない！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "最新型の・・・、Ｇ！",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ハインツ",
+   "tx": "ヴォーテックス！ 出るぞ！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "続いて、サイファー！ 出る！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "ソードケイン、出ます！",
+   "slot": 1
+  },
+  {
+   "t": "scene",
+   "tx": "ブリッジフェイドチェンジ10",
+   "label": "ブリッジ",
+   "bg": "bridge",
+   "fx": "fadechange",
+   "fadeMs": 1000
+  },
+  {
+   "t": "say",
+   "sp": "ボッシュ",
+   "tx": "頼むぜ・・・、ご褒美を目前にして沈みたくはないからな・・・",
+   "slot": 1
+  },
+  {
+   "t": "scene",
+   "tx": "宇宙フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "fx": "fadechange",
+   "fadeMs": 1000
+  },
+  {
+   "t": "bgm",
+   "track": "battle1"
+  },
+  {
+   "t": "ms",
+   "ms": "swordcane",
+   "tx": "ソードケイン"
+  },
+  {
+   "t": "ms",
+   "ms": "assault",
+   "tx": "アサルト",
+   "slot": "b"
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "こっちは長旅で疲れてるんだ・・・。ご褒美ぐらいは貰わないとね・・・",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "あッは！ 素早い対応だね・・・。ま。ご褒美とは言え、艦ごと沈めるなんて無粋な真似はしたくなかったし・・・ちょうどイイや！",
+   "slot": 2
+  },
+  {
+   "t": "se",
+   "se": "beam"
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "アベル！ コイツは生半可な攻撃は全部無力化する！ ビームも実弾もだ！ とにかく足止めしてエネルギーを消費させろ！",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "はい！ 了解です！",
+   "slot": 1,
+   "art": "アベル(P)"
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "ハインツ！ お前は前に出るな！ ひたすら旋回して援護射撃に徹せ！",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "ハインツ",
+   "tx": "了解！ ・・・地味な役でも、正直、今回は助かるぜ",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "３対１なら勝てると思ってるの？ その思い上がりを砕いてあげるよ！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ハインツ",
+   "tx": "うわっ！ やっぱ速いよコイツ！",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "気ィ抜くな！ 相手は動くビームだと思え！",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "この・・・！",
+   "slot": 1,
+   "art": "アベル(P)"
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "何だよ、コイツ・・・",
+   "slot": 2
+  },
+  {
+   "t": "se",
+   "se": "beam"
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "チョロチョロと小賢しいな！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "ハインツ！",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "ハインツ",
+   "tx": "うわッ！！ かわせた・・・？",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "ハインツさん！",
+   "slot": 1,
+   "art": "アベル(P)"
+  },
+  {
+   "t": "say",
+   "sp": "ハインツ",
+   "tx": "生きてる・・・けど",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "変形してシールド張って後退しろ！ 機動力ナシじゃ的にされるだけだ！",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "ハインツ",
+   "tx": "しゃあねえッ！ 悪いけど・・・！",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "これで２対１・・・",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "・・・まずいね。無駄弾が多すぎる・・・！ このままじゃ、先にこっちのエネルギーが切れる・・・",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "ケネスさん！ エネルギーを温存して、後から付いてきてください！",
+   "slot": 1,
+   "art": "アベル(P)"
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "あ？ どうする気だ！？ 無茶すんな！",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "大丈夫です！ 僕に考えが！",
+   "slot": 1,
+   "art": "アベル(P)"
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "アベル！ 艦に近付くな！ 敵をマトリックスに近付けるんじゃない！",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "あは。なにコイツ？ 尻尾巻いて逃げ出すの？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "ついて来てよ・・・！",
+   "slot": 1,
+   "art": "アベル(P)"
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "逃がさないよ・・・！ そんなゴミに隠れたって・・・",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "ここなら！",
+   "slot": 1,
+   "art": "アベル(P)"
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "こんなゴミぐらいで、ＤＲＥＳＳが・・・くっ！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "動きさえ鈍れば・・・！",
+   "slot": 1,
+   "art": "アベル(P)"
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "くっ！ こんな・・・！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "・・・なるほどね。いくら弾丸だろうと、貫けるモノと貫けないモノがあるってか",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "糞ッ！ ＤＲＥＳＳ解除！",
+   "slot": 2
+  },
+  {
+   "t": "se",
+   "se": "beam"
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "いただきぃ",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "させるか！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "止めるか！",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "アサルトの武器がＤＲＥＳＳだけだと思うなよ",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "ライフルじゃない！？ 剣なの！？",
+   "slot": 1,
+   "art": "アベル(P)"
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "アサルトの装備にはディバイダーしかないけど、それが何でかわかる？ これが万能なんだよ！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "くっ！",
+   "slot": 1,
+   "art": "アベル(P)"
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "うざったいね！ お前！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "こいつ・・・！ 強い！",
+   "slot": 1,
+   "art": "アベル(P)"
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "易々と撃たせちゃくれないってか！",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "こっちは単独行動で、物資の補給まで間があるんだ！ とっとと沈めよ！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "くッ・・・。このままじゃエネルギーが持たない・・・か。燃料切れのアサルトは鉄屑以下だし・・・",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "ちっ、撤退するしかないじゃないか！",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "こんな事なら、１機でも木っ端微塵にすべきだったよッ",
+   "slot": 2
+  },
+  {
+   "t": "ms",
+   "ms": "assault",
+   "tx": "アサルト←10",
+   "move": {
+    "dir": "left",
+    "ms": 1000
+   },
+   "slot": "b"
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "逃げる！？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "ケネス",
+   "tx": "待てアベル！ 追いたいのは山々だが・・・",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "エネルギー残量が・・・。向こうも弾切れのハズなのに・・・ッッ",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "カイン",
+   "tx": "２度も・・・！ ２度も僕を虚仮にして・・・！ イブレイさんに怒られるじゃないか！ 絶対に泣かしてやるからな！ 泣くまで追い詰めてやるからな！",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "scene",
+   "tx": "デッキフェイドチェンジ15",
+   "label": "デッキ",
+   "fx": "fadechange",
+   "fadeMs": 1500
+  },
+  {
+   "t": "bgm",
+   "track": null
+  },
+  {
+   "t": "dir",
+   "tx": "デッキから発進する小型艇。"
+  },
+  {
+   "t": "dir",
+   "tx": "それを見送るダニエルとキャロライン。"
+  },
+  {
+   "t": "say",
+   "sp": "エドガー",
+   "tx": "海賊とやらを、上手に追い詰めておけ。始末は俺がつけてやる。・・・パウエル、出るぞ！",
+   "voice": true,
+   "remote": true
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "了解した。武運を祈る",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "・・・ブラントン中尉",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "何です？ 艦長",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "あの、エドガーという男、信用できて？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "任務には忠実らしいですよ",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "では、包囲網を狭めるにあたって、クロスボウのイヴリンだけで対処できると思う？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "ダニエル",
+   "tx": "まあ、間に合わなくて面子が立たないよりはマシです。それに、包囲網は複数です。アベルたちがこっちに来るとは限りませんよ",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "キャロライン",
+   "tx": "そう・・・、そうね",
+   "slot": 2
+  },
+  {
+   "t": "scene",
+   "tx": "自室フェイドチェンジ15",
+   "label": "アベルの自室",
+   "bg": "room",
+   "fx": "fadechange",
+   "fadeMs": 1500
+  },
+  {
+   "t": "say",
+   "sp": "シャヒーナ",
+   "tx": "どうしたの？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "さっきの敵・・・、何か妙だったんだ",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "シャヒーナ",
+   "tx": "妙？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "エナやミア、ザカリアでもない・・・、でも、気配はすごく似てて・・・",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "シャヒーナ",
+   "tx": "・・・他にも、造られた兵士が？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "そうかも知れない",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "シャヒーナ",
+   "tx": "大丈夫よ",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "え？",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "シャヒーナ",
+   "tx": "アベルには、意志があるでしょう？",
+   "slot": 2
+  },
+  {
+   "t": "say",
+   "sp": "アベル",
+   "tx": "あ・・・、うん。そうだね。うん",
+   "slot": 1
+  },
+  {
+   "t": "say",
+   "sp": "シャヒーナ",
+   "tx": "なら、大丈夫よ",
+   "slot": 2
+  },
+  {
+   "t": "fx",
+   "kind": "fadeout",
+   "tx": "フェイドアウト15",
+   "fadeMs": 1500
+  },
+  {
+   "t": "scene",
+   "tx": "宇宙",
+   "label": "宇宙",
+   "bg": "space"
+  },
+  {
+   "t": "bgm",
+   "track": "preview"
+  },
+  {
+   "t": "nar",
+   "tx": "追撃に備え、訓練するアベルたち。だが、アベルたちの知らないその一方で、フォルビシュの謀反を叩くべく、ユニオンの兵たちが暗躍する・・・。次回、『混戦の果てに』 Ｇの鼓動が、今目覚める",
+   "narr": true,
+   "voice": "assets/audio/ep1/se_preview_nexttime_voice.mp3"
+  }
+ ]
+}
