@@ -332,7 +332,7 @@
   },
   "ギルバート": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_gilbert02.webp",
+   "img": "assets/images/common/b_gilbert04.webp",
    "icon": "assets/images/common/i_gilbert.webp"
   },
   "店員": {
@@ -637,7 +637,7 @@
   "アーサー": {
    "shade": "#8a8a8a",
    "img": "assets/images/common/b_arthur.webp",
-   "icon": "assets/images/common/i_arthur02.webp"
+   "icon": "assets/images/common/arthur_icon_v1-192.png"
   },
   "職員": {
    "shade": "#8a8a8a",
@@ -666,7 +666,7 @@
   },
   "アン": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_annsunan.webp",
+   "img": "assets/images/common/b_annsunan02.webp",
    "icon": "assets/images/common/i_annsunan.webp"
   },
   "作業員": {
@@ -785,7 +785,7 @@
   "ベニー": {
    "shade": "#8a8a8a",
    "img": "assets/images/common/b_benny.webp",
-   "icon": "assets/images/common/i_mobpilot.webp"
+   "icon": "assets/images/common/benny_icon_v1-192.png"
   },
   "ウィリー": {
    "shade": "#8a8a8a",
