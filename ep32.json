@@ -70,7 +70,10 @@
   "forest2": "assets/images/common/bg_forest2_author_anime_v2.webp",
   "forestNight": "assets/images/common/bg_forest_night.webp",
   "factoryNight": "assets/images/common/bg_factory_night.webp",
-  "factoryCityNight": "assets/images/common/bg_factory_city_night.webp"
+  "factoryCityNight": "assets/images/common/bg_factory_city_night.webp",
+  "residential": "assets/images/common/bg_residential.webp",
+  "classroom": "assets/images/common/bg_classroom.webp",
+  "gymnasium": "assets/images/common/bg_gymnasium.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -742,8 +745,8 @@
   },
   "少女": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_nonamegirl_v2.webp",
-   "icon": "assets/images/common/i_nonamegirl.webp"
+   "img": "assets/images/common/b_dreamgirl_v2.webp",
+   "icon": "assets/images/common/i_dreamgirl_v3.png"
   },
   "少年": {
    "shade": "#e8e8e8",
@@ -752,8 +755,8 @@
   },
   "転校生": {
    "shade": "#bcbcbc",
-   "img": "assets/images/ep2/b_shaheena.webp",
-   "icon": "assets/images/ep2/i_shaheena.webp"
+   "img": "assets/images/common/b_transfer_v1.webp",
+   "icon": "assets/images/common/i_transfer_v1.png"
   },
   "女生徒": {
    "shade": "#8a8a8a",
@@ -826,15 +829,36 @@
   },
   "少女(P)": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_nonamegirl_pilot_v2.webp",
-   "icon": "assets/images/common/i_nonamegirl_pilot.webp"
+   "img": "assets/images/common/b_nonamegirl_pilot_v3.webp",
+   "icon": "assets/images/common/i_nonamegirl_pilot_v2.png"
+  },
+  "イヴリン冒頭": {
+   "shade": "#dedede",
+   "img": "assets/images/common/b_evelyn_opening_v1.webp",
+   "icon": "assets/images/common/i_evelyn_opening_v1.png"
+  },
+  "モブ女生徒1": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobgirl1_v3.webp",
+   "icon": "assets/images/common/i_mobgirl1_v1.png"
+  },
+  "モブ女生徒2": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_mobgirl2_v8.webp",
+   "icon": "assets/images/common/i_mobgirl2_v1.png"
+  },
+  "ベニーのチームメイト": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_bennyteammate_v1.webp",
+   "icon": "assets/images/common/i_bennyteammate_v1.png"
   }
  },
  "entries": [
   {
    "t": "scene",
-   "tx": "夢の中フェイドイン25",
-   "label": "夢の中",
+   "tx": "住宅街フェイドイン25",
+   "label": "住宅街",
+   "bg": "residential",
    "fx": "fadein",
    "fadeMs": 2500
   },
@@ -872,7 +896,8 @@
    "t": "say",
    "sp": "女",
    "tx": "よッ、おはよ。随分と早起きね",
-   "slot": 2
+   "slot": 2,
+   "art": "イヴリン冒頭"
   },
   {
    "t": "say",
@@ -884,7 +909,8 @@
    "t": "say",
    "sp": "女",
    "tx": "遅刻？ こんな時間に？",
-   "slot": 2
+   "slot": 2,
+   "art": "イヴリン冒頭"
   },
   {
    "t": "say",
@@ -896,7 +922,8 @@
    "t": "say",
    "sp": "女",
    "tx": "はン？ 軽音がこんなに早くから練習？",
-   "slot": 2
+   "slot": 2,
+   "art": "イヴリン冒頭"
   },
   {
    "t": "say",
@@ -908,7 +935,8 @@
    "t": "say",
    "sp": "女",
    "tx": "あはは。今度はバスケ？ また、助っ人？ あんたも軽音楽じゃなくて、初めッからスポーツやってりゃ、オリンピック行けたかもね",
-   "slot": 2
+   "slot": 2,
+   "art": "イヴリン冒頭"
   },
   {
    "t": "say",
@@ -920,7 +948,8 @@
    "t": "say",
    "sp": "女",
    "tx": "ふふン。バスケ部に補欠は山ほどいると思うけど。ま、やるからには頑張ンなさいよ",
-   "slot": 2
+   "slot": 2,
+   "art": "イヴリン冒頭"
   },
   {
    "t": "say",
@@ -932,7 +961,8 @@
    "t": "say",
    "sp": "女",
    "tx": "・・・それと、おいてけぼりにすると、うるさいわよ",
-   "slot": 2
+   "slot": 2,
+   "art": "イヴリン冒頭"
   },
   {
    "t": "dir",
@@ -966,7 +996,8 @@
    "t": "say",
    "sp": "女",
    "tx": "走りながら、よくそんだけ話せるモンね。ま、遅刻して先輩にどやされないようにね",
-   "slot": 2
+   "slot": 2,
+   "art": "イヴリン冒頭"
   },
   {
    "t": "dir",
@@ -990,8 +1021,9 @@
   },
   {
    "t": "scene",
-   "tx": "夢の中フェイドチェンジ10",
-   "label": "夢の中",
+   "tx": "体育館フェイドチェンジ10",
+   "label": "体育館",
+   "bg": "gymnasium",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1003,31 +1035,36 @@
    "t": "say",
    "sp": "女生徒",
    "tx": "きゃあっ",
-   "slot": 2
+   "slot": 2,
+   "art": "ミア"
   },
   {
    "t": "say",
    "sp": "女生徒",
    "tx": "カッコイ〜〜っ",
-   "slot": 2
+   "slot": 2,
+   "art": "モブ女生徒1"
   },
   {
    "t": "say",
    "sp": "女生徒",
    "tx": "なんで？ あんなに身長差あるのにっ！",
-   "slot": 2
+   "slot": 2,
+   "art": "モブ女生徒2"
   },
   {
    "t": "say",
    "sp": "女生徒",
    "tx": "この間も、サッカー部に呼ばれてたじゃん",
-   "slot": 2
+   "slot": 2,
+   "art": "ミア"
   },
   {
    "t": "say",
    "sp": "女生徒",
    "tx": "あんな可愛い顔で、頭脳明晰にスポーツ万能かァ",
-   "slot": 2
+   "slot": 2,
+   "art": "モブ女生徒2"
   },
   {
    "t": "dir",
@@ -1043,37 +1080,43 @@
    "t": "say",
    "sp": "女生徒",
    "tx": "アレで、小姑さえいなきゃ、ねえ",
-   "slot": 2
+   "slot": 2,
+   "art": "アン"
   },
   {
    "t": "say",
    "sp": "女生徒",
    "tx": "あの子にうんざりして諦めたって話は山ほど聞くじゃない？",
-   "slot": 2
+   "slot": 2,
+   "art": "エナ"
   },
   {
    "t": "say",
    "sp": "女生徒",
    "tx": "でもアレ、妹じゃないんでしょ？",
-   "slot": 2
+   "slot": 2,
+   "art": "モブ女生徒2"
   },
   {
    "t": "say",
    "sp": "女生徒",
    "tx": "でも彼、妹としてしか見てないじゃん",
-   "slot": 2
+   "slot": 2,
+   "art": "モブ女生徒1"
   },
   {
    "t": "say",
    "sp": "女生徒",
    "tx": "あっちはそうでもないみたいだけど",
-   "slot": 2
+   "slot": 2,
+   "art": "モブ女生徒2"
   },
   {
    "t": "say",
    "sp": "女生徒",
    "tx": "うっざ〜",
-   "slot": 2
+   "slot": 2,
+   "art": "ミア"
   },
   {
    "t": "say",
@@ -1194,8 +1237,9 @@
   },
   {
    "t": "scene",
-   "tx": "夢の中フェイドチェンジ10",
-   "label": "夢の中",
+   "tx": "教室フェイドチェンジ10",
+   "label": "教室",
+   "bg": "classroom",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1263,8 +1307,9 @@
   },
   {
    "t": "scene",
-   "tx": "夢の中フェイドチェンジ10",
-   "label": "夢の中",
+   "tx": "体育館フェイドチェンジ10",
+   "label": "体育館",
+   "bg": "gymnasium",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1280,19 +1325,22 @@
    "t": "say",
    "sp": "相手校",
    "tx": "・・・な、なんだ、あのチビ。ちょっと異様じゃないか？",
-   "slot": 2
+   "slot": 2,
+   "art": "ベニー"
   },
   {
    "t": "say",
    "sp": "相手選手",
    "tx": "主将がそう思うなら、まず間違いないと思います。俺らから見ても、スピードもバネも、超高校級ですよ、アレ",
-   "slot": 2
+   "slot": 2,
+   "art": "ベニーのチームメイト"
   },
   {
    "t": "say",
    "sp": "相手校",
    "tx": "あんな選手がいるなんて、聞いてねえぞ・・・。何としても、あの坊ちゃんヅラに痛い目を見せてやるぜ・・・",
-   "slot": 2
+   "slot": 2,
+   "art": "ベニー"
   },
   {
    "t": "dir",
@@ -1312,8 +1360,9 @@
   },
   {
    "t": "scene",
-   "tx": "夢の中フェイドチェンジ10",
-   "label": "夢の中",
+   "tx": "体育館フェイドチェンジ10",
+   "label": "体育館",
+   "bg": "gymnasium",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1325,7 +1374,8 @@
    "t": "say",
    "sp": "女生徒",
    "tx": "あ、始まってる始まってる",
-   "slot": 2
+   "slot": 2,
+   "art": "ミア"
   },
   {
    "t": "say",
@@ -1337,7 +1387,8 @@
    "t": "say",
    "sp": "女生徒",
    "tx": "見るべきは試合じゃなくて、彼よ。ウチのガッコのアイドルなんだから！ この間もサッカー部の助っ人に呼ばれてて・・・",
-   "slot": 2
+   "slot": 2,
+   "art": "アン"
   },
   {
    "t": "say",
@@ -1349,7 +1400,8 @@
    "t": "say",
    "sp": "女生徒",
    "tx": "あっ、きゃあっ",
-   "slot": 2
+   "slot": 2,
+   "art": "モブ女生徒1"
   },
   {
    "t": "dir",
@@ -1403,7 +1455,8 @@
    "t": "say",
    "sp": "相手校",
    "tx": "な、なにッ？",
-   "slot": 2
+   "slot": 2,
+   "art": "ベニー"
   },
   {
    "t": "dir",
@@ -1413,7 +1466,8 @@
    "t": "say",
    "sp": "女生徒",
    "tx": "ぬ、抜いちゃった・・・",
-   "slot": 2
+   "slot": 2,
+   "art": "モブ女生徒1"
   },
   {
    "t": "say",
@@ -1425,7 +1479,8 @@
    "t": "say",
    "sp": "相手校",
    "tx": "今度は抜かせるかァッ！！",
-   "slot": 2
+   "slot": 2,
+   "art": "ベニー"
   },
   {
    "t": "say",
@@ -1445,7 +1500,8 @@
    "t": "say",
    "sp": "女生徒",
    "tx": "きゃああああぁぁっ",
-   "slot": 2
+   "slot": 2,
+   "art": "モブ女生徒1"
   },
   {
    "t": "dir",
@@ -1513,8 +1569,9 @@
   },
   {
    "t": "scene",
-   "tx": "夢の中フェイドチェンジ10",
-   "label": "夢の中",
+   "tx": "医務室フェイドチェンジ10",
+   "label": "医務室",
+   "bg": "medical",
    "fx": "fadechange",
    "fadeMs": 1000
   },
