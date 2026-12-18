@@ -65,7 +65,12 @@
   "cityStreet": "assets/images/common/bg_city_street.webp",
   "cityOverlook": "assets/images/common/bg_city_overlook.webp",
   "medical": "assets/images/common/bg_medical.webp",
-  "cafeteria": "assets/images/common/bg_cafeteria.webp"
+  "cafeteria": "assets/images/common/bg_cafeteria.webp",
+  "forest1": "assets/images/common/bg_forest1_author_anime_v2.webp",
+  "forest2": "assets/images/common/bg_forest2_author_anime_v2.webp",
+  "forestNight": "assets/images/common/bg_forest_night.webp",
+  "factoryNight": "assets/images/common/bg_factory_night.webp",
+  "factoryCityNight": "assets/images/common/bg_factory_city_night.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -873,9 +878,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドイン15",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "工場フェイドイン15",
+   "label": "工場",
+   "bg": "factoryNight",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -1034,9 +1039,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ15",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "工業都市フェイドチェンジ15",
+   "label": "工業都市",
+   "bg": "factoryCityNight",
    "fx": "fadechange",
    "fadeMs": 1500
   },
