@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v82 -->
+<!-- ヴェーレンヨルン v83 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -1902,14 +1902,14 @@ function drawScene(){
   else drawStairsGraphic(ctx,previewStairDown(prev));
  }
  if(G.scene==="shop"&&G._shopKind==="church"){ drawTempleBg(ctx); var cha=artImg("shop:church",SHOP_ART.church); if(cha)drawArtFit(ctx,cha,160,176,120,112,true); }
- else if(G.scene==="hitokage"){ drawHero(ctx,72,110); var sa=artImg("hitokage",SHADOW_ART); drawShadow(ctx,224,182,34); if(sa)drawArtFit(ctx,sa,224,184,168,168,false); } /* v80: 人影 */
+ else if(G.scene==="hitokage"){ drawHero(ctx,72,110); var sa=artImg("hitokage",SHADOW_ART); drawShadow(ctx,224,182,26); if(sa)drawArtFit(ctx,sa,224,184,120,120,false); } /* v83: 人影を小さく（168→120） */
  else if(G.scene==="person"){ var pp=PERSON_PALS[G._personKind]||PAL_PERSON;
   drawHero(ctx,72,110);
   var pa=artImg("person:"+G._personKind,PERSON_ART[G._personKind]);
   drawShadow(ctx,224,182,34);
   if(pa)drawArtFit(ctx,pa,224,184,168,168,true); } /* v75: 人の旧グラフィック予備表示なし */
  else if(G.scene==="enemy"){ var art=(G._monName==="超高速うさぎ")?artImg("rabbit",RABBIT_ART):(["偽勇者","シャドウマン","ドッペルゲンガー","シェイプシフター","ミラージュモンスター","鏡面人間","闇の勇者","心の闇"].indexOf(G._monName)>=0)?heroArtImg():(monArtImg(G._monName)||artImg("person:"+G._monName,PERSON_ART[G._monName]));
-  if(art){ var aw=art.naturalWidth, ah=art.naturalHeight, sc=Math.min(238/aw,196/ah);
+  if(art){ var aw=art.naturalWidth, ah=art.naturalHeight, sc=Math.min(238/aw,196/ah)*(G._monSmall?0.8:1); /* v83: 気付かれていない敵は一回り小さく */
    var dw=aw*sc, dh=ah*sc, dx=196-dw/2, dy=190-dh;
    if(!ART_ALPHA[G._monName]){ ctx.fillStyle="rgba(255,255,255,0.92)"; ctx.fillRect(dx-4,dy-4,dw+8,dh+8); }
    ctx.drawImage(art,dx,dy,dw,dh); }
@@ -4022,8 +4022,8 @@ function monFightEvent(){
    else if(e2.req>e1.req){ winner=e2; loser=e1; }
    else if(Math.random()<0.5){ winner=e1; loser=e2; } else { winner=e2; loser=e1; }
    var diff=Math.abs(e1.req-e2.req), state, corr;
-   if(diff>=8){ state="無傷"; corr=0; }
-   else if(diff>=4){ state="負傷"; corr=-1; }
+   if(diff>=12){ state="無傷"; corr=0; } /* v83: 境界を広げる */
+   else if(diff>=6){ state="負傷"; corr=-1; }
    else { var st=pick([["重症",-2],["手負",2],["凶暴",4]]); state=st[0]; corr=st[1]; }
    winner.req+=corr; /* 補正は必要換算のみ。金貨・ドロップには効かせない */
    winner.noSleep=true;
@@ -4032,10 +4032,10 @@ function monFightEvent(){
    galleryUnlock(winner.name,"seen");
    log(winner.name+"が勝ったが、"+state+"のようだ。","warn");
    if(Math.random()<0.50){
-     log(winner.name+"はこちらに気付いた！","bad");
+     G._monSmall=false; log(winner.name+"はこちらに気付いた！","bad");
      fight(winner,false); /* 自動戦闘、逃げられない */
    } else {
-     winner.sleeping=true; /* 気付いていない時は寝ているモンスターと同じ扱い（削られ率半分） */
+     winner.sleeping=true; G._monSmall=true; /* v83: 気付かれていない間は一回り小さく表示 */
      log("まだこちらに気付いていない。","info");
      var sub=enemyKnown(winner)?("危険度 "+dangerBand(enemyDiff(winner)).stars):"危険度 ？？";
      if(G.type==="mage"&&spellActive("instinct")&&(G.kills[winner.name]||0)>0)sub+=" ✓";
@@ -4766,6 +4766,7 @@ G._monCap=e.name+(e.special?"（特殊）":"")+(alien?"【非在来種】":""); 
 galleryUnlock(e.name,"seen"); /* v78 */
 /* v81: 寝ているモンスター。敵遭遇の1/(30+階層×5)。特殊敵・ボスは対象外 */
 if(!e.special&&!e.boss&&!e.noSleep&&Math.random()<1/(30+(e.floor||G.area)*5))e.sleeping=true;
+G._monSmall=!!e.sleeping; /* v83 */
 log(e.name+" が現れた！"+(alien?"【非在来種】":"")+(e.sleeping?" まだこちらに気付いていない。":""),"warn"); /* v79/v81 */
 var sub=enemyKnown(e)?("危険度 "+((e.special||e.fixedPct!=null)?"★★★":dangerBand(enemyDiff(e)).stars)):"危険度 ？？";
 if(G.type==="mage"&&spellActive("instinct")&&(G.kills[e.name]||0)>0)sub+=" ✓"; /* v78: 魔術師型+インスティンクトで討伐済み✓ */
@@ -4824,6 +4825,7 @@ function damageToPlayer(raw){
  return {dmg:d,evaded:false,wall:wallAbs};
 }
 function fight(e,fleeing){
+ G._monSmall=false; /* v83: 戦闘前に通常サイズへ */
  G.turns++;
  if(e.rabbit){ /* v81: 超高速うさぎ。70%で倒せて毎回レベルアップ、30%は逃げられる。ダメージなし */
    if(Math.random()<0.70){
