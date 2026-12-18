@@ -59,7 +59,13 @@
   "hatch": "assets/images/ep1/bg_hatch.webp",
   "office": "assets/images/ep1/bg_office.webp",
   "command": "assets/images/ep1/bg_command.webp",
-  "city": "assets/images/ep1/bg_settlement.webp"
+  "city": "assets/images/common/bg_city_bazaar.webp",
+  "farm": "assets/images/common/bg_farm.webp",
+  "industrial": "assets/images/common/bg_industrial.webp",
+  "cityStreet": "assets/images/common/bg_city_street.webp",
+  "cityOverlook": "assets/images/common/bg_city_overlook.webp",
+  "medical": "assets/images/common/bg_medical.webp",
+  "cafeteria": "assets/images/common/bg_cafeteria.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -269,7 +275,7 @@
   },
   "ナディア": {
    "shade": "#e2e2e2",
-   "img": "assets/images/ep2/b_nadia.webp",
+   "img": "assets/images/common/b_nadia04.webp",
    "icon": "assets/images/ep2/i_nadia.webp"
   },
   "アッサム": {
@@ -1244,9 +1250,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント全景フェイドチェンジ10",
-   "label": "セツルメント全景",
-   "bg": "settlement",
+   "tx": "セツルメント見下ろしフェイドチェンジ10",
+   "label": "セツルメント見下ろし",
+   "bg": "cityOverlook",
    "fx": "fadechange",
    "fadeMs": 1000
   },
