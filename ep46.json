@@ -59,7 +59,13 @@
   "hatch": "assets/images/ep1/bg_hatch.webp",
   "office": "assets/images/ep1/bg_office.webp",
   "command": "assets/images/ep1/bg_command.webp",
-  "city": "assets/images/ep1/bg_settlement.webp"
+  "city": "assets/images/common/bg_city_bazaar.webp",
+  "farm": "assets/images/common/bg_farm.webp",
+  "industrial": "assets/images/common/bg_industrial.webp",
+  "cityStreet": "assets/images/common/bg_city_street.webp",
+  "cityOverlook": "assets/images/common/bg_city_overlook.webp",
+  "medical": "assets/images/common/bg_medical.webp",
+  "cafeteria": "assets/images/common/bg_cafeteria.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -149,8 +155,8 @@
  "cast": {
   "アベル": {
    "shade": "#e8e8e8",
-   "img": "assets/images/common/b_abel01.webp",
-   "icon": "assets/images/common/i_abel.webp"
+   "img": "assets/images/common/b_abel03.webp",
+   "icon": "assets/images/common/i_abel01.webp"
   },
   "アベル(P)": {
    "shade": "#e8e8e8",
@@ -295,7 +301,7 @@
   },
   "ナディア": {
    "shade": "#e2e2e2",
-   "img": "assets/images/ep2/b_nadia.webp",
+   "img": "assets/images/common/b_nadia04.webp",
    "icon": "assets/images/ep2/i_nadia.webp"
   },
   "アッサム": {
@@ -1043,9 +1049,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ15",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "市街フェイドチェンジ15",
+   "label": "市街",
+   "bg": "cityStreet",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1260,9 +1266,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ10",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "市街フェイドチェンジ10",
+   "label": "市街",
+   "bg": "cityStreet",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1363,9 +1369,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ10",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "市街フェイドチェンジ10",
+   "label": "市街",
+   "bg": "cityStreet",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1505,9 +1511,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ10",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "市街フェイドチェンジ10",
+   "label": "市街",
+   "bg": "cityStreet",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1736,9 +1742,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ10",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "市街フェイドチェンジ10",
+   "label": "市街",
+   "bg": "cityStreet",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2051,9 +2057,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ10",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "市街フェイドチェンジ10",
+   "label": "市街",
+   "bg": "cityStreet",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2333,9 +2339,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ15",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "市街フェイドチェンジ15",
+   "label": "市街",
+   "bg": "cityStreet",
    "fx": "fadechange",
    "fadeMs": 1500
   },
