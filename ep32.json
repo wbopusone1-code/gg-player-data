@@ -65,7 +65,12 @@
   "cityStreet": "assets/images/common/bg_city_street.webp",
   "cityOverlook": "assets/images/common/bg_city_overlook.webp",
   "medical": "assets/images/common/bg_medical.webp",
-  "cafeteria": "assets/images/common/bg_cafeteria.webp"
+  "cafeteria": "assets/images/common/bg_cafeteria.webp",
+  "forest1": "assets/images/common/bg_forest1_author_anime_v2.webp",
+  "forest2": "assets/images/common/bg_forest2_author_anime_v2.webp",
+  "forestNight": "assets/images/common/bg_forest_night.webp",
+  "factoryNight": "assets/images/common/bg_factory_night.webp",
+  "factoryCityNight": "assets/images/common/bg_factory_city_night.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -737,13 +742,13 @@
   },
   "少女": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_nonamegirl_pilot.webp",
-   "icon": "assets/images/common/i_nonamegirl_pilot.webp"
+   "img": "assets/images/common/b_nonamegirl_v2.webp",
+   "icon": "assets/images/common/i_nonamegirl.webp"
   },
   "少年": {
    "shade": "#e8e8e8",
-   "img": "assets/images/common/b_abel01.webp",
-   "icon": "assets/images/common/i_abel.webp"
+   "img": "assets/images/common/b_abel03.webp",
+   "icon": "assets/images/common/i_abel01.webp"
   },
   "転校生": {
    "shade": "#bcbcbc",
@@ -818,6 +823,11 @@
    "shade": "#8a8a8a",
    "img": "assets/images/common/b_kruger.webp",
    "icon": "assets/images/common/i_kruger.webp"
+  },
+  "少女(P)": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_nonamegirl_pilot_v2.webp",
+   "icon": "assets/images/common/i_nonamegirl_pilot.webp"
   }
  },
  "entries": [
@@ -1970,6 +1980,7 @@
    "sp": "少女",
    "tx": "あ・・・、お兄ちゃん・・・！",
    "voice": true,
+   "art": "少女(P)",
    "remote": true
   },
   {
@@ -1984,6 +1995,7 @@
    "sp": "少女",
    "tx": "・・・あたし、いらないの？ ・・・いらない子なの？",
    "voice": true,
+   "art": "少女(P)",
    "remote": true
   },
   {
@@ -1998,6 +2010,7 @@
    "sp": "少女",
    "tx": "ここにいちゃ駄目なの？ 居場所が・・・何処にも・・・",
    "voice": true,
+   "art": "少女(P)",
    "remote": true
   },
   {
@@ -2012,6 +2025,7 @@
    "sp": "少女",
    "tx": "お兄ちゃんの・・・、ここに、いても・・・、ねえ",
    "voice": true,
+   "art": "少女(P)",
    "remote": true
   },
   {
