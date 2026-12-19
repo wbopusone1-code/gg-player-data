@@ -1011,8 +1011,8 @@
   },
   "執事": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_clerk2.webp",
-   "icon": "assets/images/common/i_clerk2.webp"
+   "img": "assets/images/common/b_clerk_sp6_v1.png",
+   "icon": "assets/images/common/i_clerk_sp6_v1.png"
   },
   "青年": {
    "shade": "#8a8a8a",
