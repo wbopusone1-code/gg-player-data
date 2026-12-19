@@ -965,13 +965,13 @@
   },
   "国王": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_captain.webp",
-   "icon": "assets/images/common/i_captain.webp"
+   "img": "assets/images/common/b_fixer1.webp",
+   "icon": "assets/images/common/i_fixer101.webp"
   },
   "団長": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_officer.webp",
-   "icon": "assets/images/common/i_officer.webp"
+   "img": "assets/images/common/b_dancho_v2.png",
+   "icon": "assets/images/common/i_dancho_v4.png"
   },
   "長兄": {
    "shade": "#8a8a8a",
@@ -1000,8 +1000,8 @@
   },
   "機動隊員": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_mobsoldier02.webp",
-   "icon": "assets/images/common/i_mobsoldier02.webp"
+   "img": "assets/images/common/b_specialforces.webp",
+   "icon": "assets/images/common/i_specialforces.webp"
   },
   "アナウンサー": {
    "shade": "#8a8a8a",
