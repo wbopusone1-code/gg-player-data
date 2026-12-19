@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v86 -->
+<!-- ヴェーレンヨルン v87 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -2007,11 +2007,14 @@ function statDisp(s){
 var _preloadFloor=0;
 
 /* ================= BGM v84 ================= */
-var BGM_TRACKS={town:"music/town.mp3",residence:"music/residence.mp3",maze:"music/maze.mp3",battle:"music/battle.mp3"};
+var BGM_TRACKS={town:"music/town.mp3",residence:"music/residence.mp3",maze:"music/maze.mp3",battle:"music/battle.mp3",death:"music/death.mp3",defeat:"music/defeat.mp3"}; /* v87 */
 var bgmOn=true; try{ bgmOn=localStorage.getItem("yorn-bgm")!=="off"; }catch(e){}
 var bgmAudio=null,bgmCur=null;
 function bgmWant(){
- if(!bgmOn||!G||G.over)return null;
+ if(!bgmOn||!G)return null;
+ if(G._death)return "death"; /* v87: 死んだ時の曲 */
+ if(G.over)return null;
+ if(G._yarare)return "defeat"; /* v87: やられ絵表示中の曲 */
  if(G._battle)return "battle";
  if(G.area===0)return (G.fromArea||1)===1?"town":"residence";
  return "maze";
@@ -2027,7 +2030,7 @@ function updateBGM(){
 }
 function setBgmOn(v){ bgmOn=v; try{ localStorage.setItem("yorn-bgm",v?"on":"off"); }catch(e){} bgmCur="__force"; updateBGM(); }
 /* v86: 勝利音・レベルアップ音。鳴っている間BGMを小さくし、重なったら順番に鳴らす */
-var JINGLES={victory:{src:"music/victory.mp3",dur:2000},levelup:{src:"music/levelup.mp3",dur:2500}};
+var JINGLES={victory:{src:"music/victory.mp3",dur:2000,vol:0.20},levelup:{src:"music/levelup.mp3",dur:2500,vol:0.35},chest:{src:"music/chest.mp3",dur:1400,vol:0.55}}; /* v87: 音量を他と合わせ、宝箱ジングル追加 */
 var jingleUntil=0;
 function playJingle(name){
  if(!bgmOn)return;
@@ -2036,7 +2039,7 @@ function playJingle(name){
  jingleUntil=now+wait+j.dur;
  setTimeout(function(){
   if(bgmAudio)bgmAudio.volume=0.15;
-  var a=new Audio(j.src); a.volume=0.9; a.play().catch(function(){});
+  var a=new Audio(j.src); a.volume=j.vol||0.55; a.play().catch(function(){});
   setTimeout(function(){ if(bgmAudio)bgmAudio.volume=0.55; },j.dur);
  },wait);
 }
@@ -4327,6 +4330,7 @@ function trapNameOf(id){ for(var i=0;i<TRAP_DEFS.length;i++)if(TRAP_DEFS[i].id==
    中身の抽選は開ける瞬間（openChest）まで行わない。
    最初の問いは「罠を調べますか？」（v34・フローの作り替え） */
 function chestEvent(fromEnemy){
+ playJingle("chest"); /* v87 */
  var depth=Math.max(0,G.area-1); /* 0..6（街道は梯子の対象外なので引く） */
  /* 鍵・罠の配分（v36）：なし20%／鍵だけ30%／罠だけ35%／両方15%（罠率50%・鍵率45%） */
  var cr=Math.random();
@@ -5073,7 +5077,7 @@ function onDeath(e){
  SFX.death(); gameOver(e);
 }
 function gameOver(e){
- G.over=true; clearSave(); clearAutosave(); /* v75: 死亡でオートセーブ消去 */
+ G.over=true; G._death=true; /* v87 */ clearSave(); clearAutosave(); /* v75: 死亡でオートセーブ消去 */
  document.getElementById("playArea").classList.add("hidden");
  document.getElementById("endArea").innerHTML=
   '<div class="overlay"><h2>GAME OVER</h2>'+
@@ -5166,6 +5170,7 @@ function renderGallery(){
  box.querySelectorAll(".galimg").forEach(function(im){ im.addEventListener("click",function(){ var L=document.getElementById("galLight"); document.getElementById("galLightImg").src=im.src; document.getElementById("galLightCap").textContent=im.getAttribute("data-cap")||im.alt; L.classList.remove("hidden"); }); }); /* v79: 絵タップでアップ */
 }
 function showTitle(){
+ if(G)G._death=false; updateBGM(); /* v87: タイトルでは無音に戻す */
  var sv=loadAutosave()||loadSave();
  document.getElementById("gameScreen").classList.add("hidden");
  var _gs=document.getElementById("galleryScreen"); if(_gs)_gs.classList.add("hidden");
