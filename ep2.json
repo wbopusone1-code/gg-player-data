@@ -76,7 +76,16 @@
   "gymnasium": "assets/images/common/bg_gymnasium.webp",
   "slum": "assets/images/common/bg_slum.webp",
   "slumCity": "assets/images/common/bg_slum_city.webp",
-  "cityAirbattle": "assets/images/common/bg_city_airbattle_yellow_v2.png"
+  "cityAirbattle": "assets/images/common/bg_city_airbattle_yellow_v2.png",
+  "horizon": "assets/images/common/bg_horizon_seamless_v1.png",
+  "school": "assets/images/common/bg_school_yellow_anime_v2.png",
+  "nightCity": "assets/images/common/bg_night_city_anime_v3.webp",
+  "sunsetCity": "assets/images/common/bg_sunset_city_anime_v1.webp",
+  "launchHangar": "assets/images/common/bg_launch_hangar.webp",
+  "ancestorDeck": "assets/images/common/bg_hangar_tall_anime_v1.png",
+  "blueHull": "assets/images/common/bg_blue_hull_anime_v2.webp",
+  "bar": "assets/images/common/bg_bar_anime_v1.png",
+  "stage": "assets/images/common/bg_stage_anime_v4.png"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -179,7 +188,7 @@
   },
   "隊員": {
    "shade": "#626262",
-   "img": "assets/images/common/b_guardcap.webp",
+   "img": "assets/images/common/b_comms01.webp",
    "icon": "assets/images/common/i_soldier.webp"
   },
   "警備隊": {
@@ -849,9 +858,9 @@
   },
   {
    "t": "scene",
-   "tx": "格納庫フェイドイン15",
-   "label": "格納庫",
-   "bg": "hangar",
+   "tx": "出撃前ハンガーフェイドイン15",
+   "label": "出撃前ハンガー",
+   "bg": "launchHangar",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -880,8 +889,7 @@
    "t": "say",
    "sp": "兵士",
    "tx": "うっひょー、戦争でもおっぱじめんの？　たかだかバルバロイ相手にスザク１２機かよ",
-   "slot": 1,
-   "art": "セグメント兵士"
+   "slot": 1
   },
   {
    "t": "say",
@@ -893,8 +901,7 @@
    "t": "say",
    "sp": "兵士",
    "tx": "ま、いいじゃん。俺たちこれで、のんびりＴＶでも観られるって事で・・・",
-   "slot": 1,
-   "art": "セグメント兵士"
+   "slot": 1
   },
   {
    "t": "say",
@@ -906,8 +913,7 @@
    "t": "say",
    "sp": "兵士",
    "tx": "あ、あれ？　・・・映り悪いな",
-   "slot": 1,
-   "art": "セグメント兵士"
+   "slot": 1
   },
   {
    "t": "say",
@@ -919,8 +925,7 @@
    "t": "say",
    "sp": "兵士",
    "tx": "違う・・・",
-   "slot": 1,
-   "art": "セグメント兵士"
+   "slot": 1
   },
   {
    "t": "say",
@@ -932,14 +937,13 @@
    "t": "say",
    "sp": "兵士",
    "tx": "バルバロイの連中、ふざけてやがるぜ",
-   "slot": 1,
-   "art": "セグメント兵士"
+   "slot": 1
   },
   {
    "t": "scene",
-   "tx": "格納庫フェイドチェンジ15拡大30",
-   "label": "格納庫",
-   "bg": "hangar",
+   "tx": "出撃前ハンガーフェイドチェンジ15拡大30",
+   "label": "出撃前ハンガー",
+   "bg": "launchHangar",
    "fx": "fadechange",
    "fadeMs": 1500,
    "scale": 1.3
