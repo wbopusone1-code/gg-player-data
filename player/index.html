@@ -228,7 +228,7 @@
 
       /* interstitial (title card / eyecatch) */
       #interstitial {
-        position: absolute; inset: 0; z-index: 7; display: none;
+        position: absolute; inset: 0; z-index: 9; display: none;
         flex-direction: column; align-items: center; justify-content: center; padding: 0 32px;
       }
       #interstitial.on { display: flex; }
@@ -397,7 +397,7 @@
       /* ---------- curtain / panels ---------- */
       /* カーテン（フェイドアウト／ホワイトアウト／フラッシュ／フェイドイン）は
          表示画面（舞台）の中だけに収める。セリフ枠・ボタン・外枠は覆わない。
-         舞台内の最上層（幕間 z7 の上）に置く */
+         幕間（z9）はカーテンより上：黒地の上にタイトルが出る（2026-12-19 作者裁定） */
       #curtain { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: #000; opacity: 0; }
       .panel {
         position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.95);
