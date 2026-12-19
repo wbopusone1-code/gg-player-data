@@ -322,8 +322,8 @@
   },
   "店員": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_clerk.webp",
-   "icon": "assets/images/common/i_clerk.webp"
+   "img": "assets/images/common/b_clerk2.webp",
+   "icon": "assets/images/common/i_clerk2.webp"
   },
   "司令": {
    "shade": "#8a8a8a",
