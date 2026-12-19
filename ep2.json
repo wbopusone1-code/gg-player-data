@@ -3,7 +3,7 @@
  "epLabel": "第２話",
  "titleLine": "第2話「Ｇの再来」",
  "endTitle": "第2話「Ｇの再来」",
- "cardVoice": "assets/audio/ep1/se_title_awake_voice.mp3",
+ "cardVoice": "assets/audio/common/se_title_return_of_g_voice.mp3",
  "previewVoice": "assets/audio/ep1/se_preview_nexttime_voice.mp3",
  "eyecatch": "assets/images/ep1/ef_swordcane01.mp4",
  "harrySe": {
@@ -65,7 +65,18 @@
   "cityStreet": "assets/images/common/bg_city_street.webp",
   "cityOverlook": "assets/images/common/bg_city_overlook.webp",
   "medical": "assets/images/common/bg_medical.webp",
-  "cafeteria": "assets/images/common/bg_cafeteria.webp"
+  "cafeteria": "assets/images/common/bg_cafeteria.webp",
+  "forest1": "assets/images/common/bg_forest1_author_anime_v2.webp",
+  "forest2": "assets/images/common/bg_forest2_author_anime_v2.webp",
+  "forestNight": "assets/images/common/bg_forest_night.webp",
+  "factoryNight": "assets/images/common/bg_factory_night.webp",
+  "factoryCityNight": "assets/images/common/bg_factory_city_night.webp",
+  "residential": "assets/images/common/bg_residential.webp",
+  "classroom": "assets/images/common/bg_classroom.webp",
+  "gymnasium": "assets/images/common/bg_gymnasium.webp",
+  "slum": "assets/images/common/bg_slum.webp",
+  "slumCity": "assets/images/common/bg_slum_city.webp",
+  "cityAirbattle": "assets/images/common/bg_city_airbattle_yellow_v2.png"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -168,9 +179,8 @@
   },
   "隊員": {
    "shade": "#626262",
-   "img": "assets/images/common/b_comms01.webp",
-   "icon": "assets/images/common/i_comms.webp",
-   "scale": 0.86
+   "img": "assets/images/common/b_guardcap.webp",
+   "icon": "assets/images/common/i_soldier.webp"
   },
   "警備隊": {
    "shade": "#565656",
@@ -275,16 +285,34 @@
    "icon": "assets/images/ep2/i_shaheena.webp"
   },
   "整備兵": {
-   "shade": "#565656"
+   "shade": "#565656",
+   "img": "assets/images/common/b_guardcap.webp",
+   "icon": "assets/images/common/i_soldier.webp"
   },
   "管制室": {
-   "shade": "#5a5a5a"
+   "shade": "#5a5a5a",
+   "img": "assets/images/common/b_comms01.webp",
+   "icon": "assets/images/common/i_comms.webp"
   },
   "敵隊長": {
-   "shade": "#747474"
+   "shade": "#747474",
+   "img": "assets/images/common/b_segmentofficer.webp",
+   "icon": "assets/images/common/i_segmentofficer.webp"
   },
   "敵隊員": {
-   "shade": "#484848"
+   "shade": "#484848",
+   "img": "assets/images/common/b_mobpilot.webp",
+   "icon": "assets/images/common/i_mobpilot.webp"
+  },
+  "セグメント兵士": {
+   "shade": "#4c4c4c",
+   "img": "assets/images/common/b_segmentsoldier.webp",
+   "icon": "assets/images/common/i_segmentsoldier.webp"
+  },
+  "エクレシア兵士": {
+   "shade": "#4c4c4c",
+   "img": "assets/images/common/b_ecclesiamob.webp",
+   "icon": "assets/images/common/i_ecclesiamob.webp"
   }
  },
  "entries": [
@@ -852,7 +880,8 @@
    "t": "say",
    "sp": "兵士",
    "tx": "うっひょー、戦争でもおっぱじめんの？　たかだかバルバロイ相手にスザク１２機かよ",
-   "slot": 1
+   "slot": 1,
+   "art": "セグメント兵士"
   },
   {
    "t": "say",
@@ -864,7 +893,8 @@
    "t": "say",
    "sp": "兵士",
    "tx": "ま、いいじゃん。俺たちこれで、のんびりＴＶでも観られるって事で・・・",
-   "slot": 1
+   "slot": 1,
+   "art": "セグメント兵士"
   },
   {
    "t": "say",
@@ -876,7 +906,8 @@
    "t": "say",
    "sp": "兵士",
    "tx": "あ、あれ？　・・・映り悪いな",
-   "slot": 1
+   "slot": 1,
+   "art": "セグメント兵士"
   },
   {
    "t": "say",
@@ -888,7 +919,8 @@
    "t": "say",
    "sp": "兵士",
    "tx": "違う・・・",
-   "slot": 1
+   "slot": 1,
+   "art": "セグメント兵士"
   },
   {
    "t": "say",
@@ -900,7 +932,8 @@
    "t": "say",
    "sp": "兵士",
    "tx": "バルバロイの連中、ふざけてやがるぜ",
-   "slot": 1
+   "slot": 1,
+   "art": "セグメント兵士"
   },
   {
    "t": "scene",
@@ -935,9 +968,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街ワイプチェンジ↓",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "スラムワイプチェンジ↓",
+   "label": "スラム",
+   "bg": "slum",
    "fx": "wipe",
    "dir": "down",
    "fadeMs": 1500
@@ -1160,9 +1193,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ10",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "スラム市街フェイドチェンジ10",
+   "label": "スラム市街",
+   "bg": "slumCity",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1180,7 +1213,8 @@
    "t": "say",
    "sp": "兵士",
    "tx": "まずいですよ、撤退しましょう",
-   "slot": 2
+   "slot": 2,
+   "art": "エクレシア兵士"
   },
   {
    "t": "say",
@@ -1192,7 +1226,8 @@
    "t": "say",
    "sp": "兵士",
    "tx": "五分なんて無理ですよ",
-   "slot": 2
+   "slot": 2,
+   "art": "エクレシア兵士"
   },
   {
    "t": "say",
@@ -1204,7 +1239,8 @@
    "t": "say",
    "sp": "兵士",
    "tx": "うわわぁぁぁぁ",
-   "slot": 2
+   "slot": 2,
+   "art": "エクレシア兵士"
   },
   {
    "t": "se",
@@ -1224,9 +1260,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街スクロール←15",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "市街地空中戦スクロール←15",
+   "label": "市街地空中戦",
+   "bg": "cityAirbattle",
    "scroll": "left",
    "scrollMs": 1500
   },
@@ -1239,7 +1275,7 @@
    "t": "say",
    "sp": "敵隊長",
    "tx": "そんな装備で、こっちの最新式に勝てる訳ないだろ",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "say",
@@ -1251,7 +1287,7 @@
    "t": "say",
    "sp": "敵隊長",
    "tx": "未確認？　オートマターを６機沈めたってアレか！？",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "say",
@@ -1404,25 +1440,25 @@
    "t": "say",
    "sp": "敵隊長",
    "tx": "なんて早さだ！",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "say",
    "sp": "敵隊長",
    "tx": "だが、一機だけでどうにかなると思うな",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "say",
    "sp": "敵隊長",
    "tx": "全機、増援の一機を叩くぞ",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "say",
    "sp": "敵隊長",
    "tx": "そんなビーム兵器で、この鉄壁を崩せるとでも・・・なに！？",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "fx",
@@ -1441,7 +1477,7 @@
    "t": "say",
    "sp": "敵隊長",
    "tx": "おい！　ビームシールドの展開忘れてたのか！？",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "dir",
@@ -1451,19 +1487,19 @@
    "t": "say",
    "sp": "敵隊長",
    "tx": "ち・・・違う！",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "say",
    "sp": "敵隊長",
    "tx": "ピアシング・レーザーだと！？　馬鹿な！？　あれは議会軍でさえまだ開発中だって話だぞ！　なんでバルバロイの連中がそんなものを！！",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街ワイプチェンジ↓",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "スラム市街ワイプチェンジ↓",
+   "label": "スラム市街",
+   "bg": "slumCity",
    "fx": "wipe",
    "dir": "down",
    "fadeMs": 1500
@@ -1482,9 +1518,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街ワイプチェンジ→",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "スラムワイプチェンジ→",
+   "label": "スラム",
+   "bg": "slum",
    "fx": "wipe",
    "dir": "right",
    "fadeMs": 1500
@@ -1541,7 +1577,7 @@
    "t": "say",
    "sp": "敵隊長",
    "tx": "くそっ、何でたかが一機を落とせない！",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "say",
@@ -1553,7 +1589,7 @@
    "t": "say",
    "sp": "敵隊長",
    "tx": "一機の装備など、戦場では数の論理に勝てる訳がないだろう！",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "scene",
@@ -1605,9 +1641,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街スクロール→10",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "市街地空中戦スクロール→10",
+   "label": "市街地空中戦",
+   "bg": "cityAirbattle",
    "scroll": "right",
    "scrollMs": 1000
   },
@@ -1625,7 +1661,7 @@
    "t": "say",
    "sp": "敵隊長",
    "tx": "二機だと！",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "se",
@@ -1646,7 +1682,7 @@
    "t": "say",
    "sp": "敵隊長",
    "tx": "・・・てっ・・・、撤退しろ！　撤退だ！！",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "dir",
@@ -1656,7 +1692,7 @@
    "t": "say",
    "sp": "敵隊長",
    "tx": "馬鹿な・・・、こんな、虚仮に・・・俺を・・・",
-   "voice": true
+   "slot": 1
   },
   {
    "t": "scene",
@@ -1702,9 +1738,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ20",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "スラムフェイドチェンジ20",
+   "label": "スラム",
+   "bg": "slum",
    "fx": "fadechange",
    "fadeMs": 2000
   },
