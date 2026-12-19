@@ -640,8 +640,8 @@
   },
   "女": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_mobwoman.webp",
-   "icon": "assets/images/common/i_mobwoman.webp"
+   "img": "assets/images/common/b_luo_mother_v3.png",
+   "icon": "assets/images/common/i_luo_mother_v4.png"
   },
   "ハイライン": {
    "shade": "#8a8a8a",
@@ -955,13 +955,13 @@
   },
   "師範": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_officer.webp",
-   "icon": "assets/images/common/i_officer.webp"
+   "img": "assets/images/common/b_dancho_v2.png",
+   "icon": "assets/images/common/i_dancho_v4.png"
   },
   "首領": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_captain.webp",
-   "icon": "assets/images/common/i_captain.webp"
+   "img": "assets/images/common/b_fixer3.webp",
+   "icon": "assets/images/common/i_fixer303.webp"
   },
   "国王": {
    "shade": "#8a8a8a",
@@ -975,18 +975,18 @@
   },
   "長兄": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_mobcoat.webp",
-   "icon": "assets/images/common/i_mobcoat.webp"
+   "img": "assets/images/common/b_choukei_v1.png",
+   "icon": "assets/images/common/i_choukei_v1.png"
   },
   "次男": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_mobcoat.webp",
-   "icon": "assets/images/common/i_mobcoat.webp"
+   "img": "assets/images/common/b_jikei_v2.png",
+   "icon": "assets/images/common/i_jikei_v1.png"
   },
   "母親": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_mobwoman.webp",
-   "icon": "assets/images/common/i_mobwoman.webp"
+   "img": "assets/images/common/b_shairon_mother_v2.png",
+   "icon": "assets/images/common/i_shairon_mother_v1.png"
   },
   "影武者": {
    "shade": "#8a8a8a",
@@ -1010,8 +1010,8 @@
   },
   "執事": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_clerk.webp",
-   "icon": "assets/images/common/i_clerk.webp"
+   "img": "assets/images/common/b_clerk_sp6_v1.png",
+   "icon": "assets/images/common/i_clerk_sp6_v1.png"
   },
   "青年": {
    "shade": "#a8a8a8",
