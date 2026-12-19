@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v85 -->
+<!-- ヴェーレンヨルン v86 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -2026,6 +2026,20 @@ function updateBGM(){
  bgmAudio.play().catch(function(){});
 }
 function setBgmOn(v){ bgmOn=v; try{ localStorage.setItem("yorn-bgm",v?"on":"off"); }catch(e){} bgmCur="__force"; updateBGM(); }
+/* v86: 勝利音・レベルアップ音。鳴っている間BGMを小さくし、重なったら順番に鳴らす */
+var JINGLES={victory:{src:"music/victory.mp3",dur:2000},levelup:{src:"music/levelup.mp3",dur:2500}};
+var jingleUntil=0;
+function playJingle(name){
+ if(!bgmOn)return;
+ var j=JINGLES[name]; if(!j)return;
+ var now=Date.now(), wait=Math.max(0,jingleUntil-now);
+ jingleUntil=now+wait+j.dur;
+ setTimeout(function(){
+  if(bgmAudio)bgmAudio.volume=0.15;
+  var a=new Audio(j.src); a.volume=0.9; a.play().catch(function(){});
+  setTimeout(function(){ if(bgmAudio)bgmAudio.volume=0.55; },j.dur);
+ },wait);
+}
 function render(){
  if(!G)return;
  updateBGM(); /* v84 */
@@ -4857,7 +4871,7 @@ function fight(e,fleeing){
  if(e.rabbit){ /* v81: 超高速うさぎ。70%で倒せて毎回レベルアップ、30%は逃げられる。ダメージなし */
    if(Math.random()<0.70){
      if(fleeing)log("逃走路でぶつかった！","good");
-     log("超高速うさぎを倒した！","good");
+     log("超高速うさぎを倒した！","good"); playJingle("victory"); /* v86 */
      G.kills[e.name]=(G.kills[e.name]||0)+1; G.wins++;
      levelUp();
    } else log("逃げられた…","sys");
@@ -4952,6 +4966,7 @@ if(fdmg>0&&fdmg<=eff("VIT")&&hpBeforeFlee>=2&&G.hp<1){ G.hp=1; log("踏みとど
  winBattle(e,isMaou);
 }
 function winBattle(e,isMaou){
+ playJingle("victory"); /* v86 */
  G.wins++;
  var prevKills=G.kills[e.name]||0;
  /* おたずね者も含め、戦う敵はすべて種として数える（初回討伐でレベルアップ） */
@@ -5012,7 +5027,7 @@ function levelUp(){
  if(hasItem("selfbook")){ STATS.forEach(function(s){ addCapBonus(s,1); }); }
  addCapBonus(pick(STATS),1); /* v76: レベルアップ時にランダムな能力1つの限界値+1（告知なし） */
  var hpg=Math.floor(eff("VIT")*0.3); G.maxhp+=hpg;
- SFX.levelup();
+ playJingle("levelup"); /* v86 */
  G._levelup=true; /* v56: レベルアップ画像を出す（次に歩くまで） */
  log("レベルアップ！ Lv"+G.lv+" になった。（最大HP+"+hpg+hidenNote+"）","good");
 }
