@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v83 -->
+<!-- ヴェーレンヨルン v84 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -220,6 +220,7 @@
       <div class="cfgstatus hidden" id="cfgStatus"></div>
       <div class="cbtns">
         <button class="sbtn cfgbtn" id="cfgSound" type="button">音：ON</button>
+        <button class="sbtn cfgbtn" id="cfgBgm" type="button">BGM：ON</button>
         <div class="cfglabel">表示モード</div>
         <button class="sbtn cfgbtn dmode" data-mode="full" type="button">通常フルスクリーン表示</button>
         <button class="sbtn cfgbtn dmode" data-mode="fit" type="button">ブラウザ縮小版</button>
@@ -963,7 +964,7 @@ var TENBIN_DIGIT=[]; for(var _td=0;_td<10;_td++)TENBIN_DIGIT.push("使用中画�
 var TENBIN_LETTER={"イ":"使用中画像/その他/天秤文字イ.webp","ン":"使用中画像/その他/天秤文字ン.webp","ビ":"使用中画像/その他/天秤文字ビ.webp","ジ":"使用中画像/その他/天秤文字ジ.webp","ブ":"使用中画像/その他/天秤文字ブ.webp","ル":"使用中画像/その他/天秤文字ル.webp"};
 var SHOP_ART={"dojo": "使用中画像/店/dojo.webp", "magic": "使用中画像/店/magic.webp", "merchant": "使用中画像/店/merchant.webp", "inn": "使用中画像/店/inn.webp", "blacksmith": "使用中画像/店/blacksmith.webp", "armorer": "使用中画像/店/armorer.webp", "tateya": "使用中画像/店/tateya.webp", "yoroya": "使用中画像/店/armorer.webp", "item": "使用中画像/店/item.webp", "church": "使用中画像/店/church.webp", "quest": "使用中画像/店/quest.webp", "fortune": "使用中画像/店/fortune.webp", "gamble": "使用中画像/店/gamble.webp", "gondola": "使用中画像/店/gondola.webp", "guild_hero": "使用中画像/店/guild_hero.webp", "guild_warrior": "使用中画像/店/guild_warrior.webp", "guild_thief": "使用中画像/店/guild_thief.webp", "guild_mage": "使用中画像/店/guild_mage.webp", "bank": "使用中画像/店/bank.webp", "shintsuya": "使用中画像/店/shintsuya.webp", "shitateya": "使用中画像/店/shitateya.webp", "shield": "使用中画像/店/shield.webp", "bukiko": "使用中画像/店/bukiko.webp", "yojigenya": "使用中画像/店/yojigenya.webp", "sekibanya": "使用中画像/店/sekibanya.webp"};
 var ART_SOURCE={"モンスター:スライム": "使用中画像/モンスター/スライム.webp", "モンスター:大イモムシ": "使用中画像/モンスター/大イモムシ.webp", "モンスター:ツノウサギ": "使用中画像/モンスター/ツノウサギ.webp", "モンスター:剣甲虫": "使用中画像/モンスター/剣甲虫.webp", "モンスター:鈎ネズミ": "使用中画像/モンスター/鈎ネズミ.webp", "モンスター:Gスパイダー": "使用中画像/モンスター/Gスパイダー.webp", "モンスター:Gスネーク": "使用中画像/モンスター/Gスネーク.webp", "モンスター:ゴブリン": "使用中画像/モンスター/ゴブリン.webp", "モンスター:コボルド": "使用中画像/モンスター/コボルド.webp", "モンスター:オーク": "使用中画像/モンスター/オーク.webp", "モンスター:野盗": "使用中画像/モンスター/野盗.webp", "モンスター:リザードマン": "使用中画像/モンスター/リザードマン.webp", "モンスター:オーガ": "使用中画像/モンスター/オーガ.webp", "モンスター:アウルベア": "使用中画像/モンスター/アウルベア.webp", "モンスター:草原の暴君ライオネル": "使用中画像/モンスター/草原の暴君ライオネル.webp", "モンスター:砂ネズミ": "使用中画像/モンスター/砂ネズミ.webp", "モンスター:毒サソリ": "使用中画像/モンスター/毒サソリ.webp", "モンスター:ハゲタカ": "使用中画像/モンスター/ハゲタカ.webp", "モンスター:砂スライム": "使用中画像/モンスター/砂スライム.webp", "モンスター:岩トカゲ": "使用中画像/モンスター/岩トカゲ.webp", "モンスター:ゴブリナ": "使用中画像/モンスター/ゴブリナ.webp", "モンスター:ランドフィッシュ": "使用中画像/モンスター/ランドフィッシュ.webp", "モンスター:グール": "使用中画像/モンスター/グール.webp", "モンスター:バジリスク": "使用中画像/モンスター/バジリスク.webp", "モンスター:ゴーレム": "使用中画像/モンスター/ゴーレム.webp", "モンスター:ナーガ": "使用中画像/モンスター/ナーガ.webp", "モンスター:荒野の盗賊団": "使用中画像/モンスター/荒野の盗賊団.webp", "モンスター:キメラ": "使用中画像/モンスター/キメラ.webp", "モンスター:レッドオーガ": "使用中画像/モンスター/レッドオーガ.webp", "モンスター:荒野の王ストーンバック": "使用中画像/モンスター/荒野の王ストーンバック.webp", "モンスター:木の精": "使用中画像/モンスター/木の精.webp", "モンスター:シュリーカー": "使用中画像/モンスター/シュリーカー.webp", "モンスター:森ネズミ": "使用中画像/モンスター/森ネズミ.webp", "モンスター:レッドキャップ": "使用中画像/モンスター/レッドキャップ.webp", "モンスター:森スライム": "使用中画像/モンスター/森スライム.webp", "モンスター:ドリアード幼生": "使用中画像/モンスター/ドリアード幼生.webp", "モンスター:リンクス": "使用中画像/モンスター/リンクス.webp", "モンスター:ウェアウルフ": "使用中画像/モンスター/ウェアウルフ.webp", "モンスター:トレント": "使用中画像/モンスター/トレント.webp", "モンスター:ダークエルフ": "使用中画像/モンスター/ダークエルフ.webp", "モンスター:アルラウネ": "使用中画像/モンスター/アルラウネ.webp", "モンスター:グリフォン幼体": "使用中画像/モンスター/グリフォン幼体.webp", "モンスター:ベヒーモス": "使用中画像/モンスター/ベヒーモス.webp", "モンスター:トロール": "使用中画像/モンスター/トロール.webp", "モンスター:森の主グリーンドラゴン": "使用中画像/モンスター/森の主グリーンドラゴン.webp", "モンスター:リッチ": "使用中画像/モンスター/リッチ.webp", "モンスター:ビッキー": "使用中画像/モンスター/ビッキー.webp", "モンスター:ヒバゴン": "使用中画像/モンスター/ヒバゴン.webp", "モンスター:ハーピー": "使用中画像/モンスター/ハーピー.webp", "モンスター:フジツボ": "使用中画像/モンスター/フジツボ.webp", "モンスター:ケンタウラ": "使用中画像/モンスター/ケンタウラ.webp", "モンスター:グリフォン": "使用中画像/モンスター/グリフォン.webp", "モンスター:メデューサ": "使用中画像/モンスター/メデューサ.webp", "モンスター:バーバリアン": "使用中画像/モンスター/バーバリアン.webp", "モンスター:ワイバーン": "使用中画像/モンスター/ワイバーン.webp", "モンスター:キマイラ": "使用中画像/モンスター/キマイラ.webp", "モンスター:トラファルガー": "使用中画像/モンスター/トラファルガー.webp", "モンスター:天空の覇者ロック鳥": "使用中画像/モンスター/天空の覇者ロック鳥.webp", "モンスター:ギャラガー": "使用中画像/モンスター/ギャラガー.webp", "モンスター:サボテン男": "使用中画像/モンスター/サボテン男.webp", "モンスター:サンドシャーク": "使用中画像/モンスター/サンドシャーク.webp", "モンスター:エビライダー": "使用中画像/モンスター/エビライダー.webp", "モンスター:ミイラ": "使用中画像/モンスター/ミイラ.webp", "モンスター:バンシー": "使用中画像/モンスター/バンシー.webp", "モンスター:サルコファガス": "使用中画像/モンスター/サルコファガス.webp", "モンスター:サンドワーム": "使用中画像/モンスター/サンドワーム.webp", "モンスター:サンドクラブ": "使用中画像/モンスター/サンドクラブ.webp", "モンスター:リビングデッド": "使用中画像/モンスター/リビングデッド.webp", "モンスター:ファントム": "使用中画像/モンスター/ファントム.webp", "モンスター:イフリート": "使用中画像/モンスター/イフリート.webp", "モンスター:ジーニー": "使用中画像/モンスター/ジーニー.webp", "モンスター:フェニックス": "使用中画像/モンスター/フェニックス.webp", "モンスター:砂の王ファラオ": "使用中画像/モンスター/砂の王ファラオ.webp", "モンスター:ピクシー": "使用中画像/モンスター/ピクシー.webp", "モンスター:ローパー": "使用中画像/モンスター/ローパー.webp", "モンスター:ネコ娘": "使用中画像/モンスター/ネコ娘.webp", "モンスター:ケルピー": "使用中画像/モンスター/ケルピー.webp", "モンスター:森の妖精": "使用中画像/モンスター/森の妖精.webp", "モンスター:リリィパッド": "使用中画像/モンスター/リリィパッド.webp", "モンスター:サメ女": "使用中画像/モンスター/サメ女.webp", "モンスター:ロリコーン": "使用中画像/モンスター/ロリコーン.webp", "モンスター:エルフの騎士": "使用中画像/モンスター/エルフの騎士.webp", "モンスター:セントール": "使用中画像/モンスター/セントール.webp", "モンスター:ゴースト": "使用中画像/モンスター/ゴースト.webp", "モンスター:聖獣キリン": "使用中画像/モンスター/聖獣キリン.webp", "モンスター:エンシェントフェアリー": "使用中画像/モンスター/エンシェントフェアリー.webp", "モンスター:白銀のユニコーン": "使用中画像/モンスター/白銀のユニコーン.webp", "モンスター:妖精王オベロン": "使用中画像/モンスター/妖精王オベロン.webp", "モンスター:ヴァンパイア": "使用中画像/モンスター/ヴァンパイア.webp", "モンスター:ブッチャー": "使用中画像/モンスター/ブッチャー.webp", "モンスター:バウンダー": "使用中画像/モンスター/バウンダー.webp", "モンスター:アラクネ": "使用中画像/モンスター/アラクネ.webp", "モンスター:戦闘巫女": "使用中画像/モンスター/戦闘巫女.webp", "モンスター:ヴォーパルバニー": "使用中画像/モンスター/ヴォーパルバニー.webp", "モンスター:メンヘラー": "使用中画像/モンスター/メンヘラー.webp", "モンスター:サムライ": "使用中画像/モンスター/サムライ.webp", "モンスター:修験者": "使用中画像/モンスター/修験者.webp", "モンスター:禰宜": "使用中画像/モンスター/禰宜.webp", "モンスター:ヘヴィウェポン": "使用中画像/モンスター/ヘヴィウェポン.webp", "モンスター:武者": "使用中画像/モンスター/武者.webp", "モンスター:闇落ち勇者": "使用中画像/モンスター/闇落ち勇者.webp", "モンスター:テュポーン": "使用中画像/モンスター/テュポーン.webp", "モンスター:おでん": "使用中画像/モンスター/おでん.webp", "モンスター:ティアマト": "使用中画像/モンスター/ティアマト.webp", "モンスター:ミノタウロス": "使用中画像/モンスター/ミノタウロス.webp", "モンスター:ガーゴイル": "使用中画像/モンスター/ガーゴイル.webp", "やられ絵:ツノウサギ": "使用中画像/やられ絵/ツノウサギ.webp", "やられ絵:聖獣キリン": "使用中画像/やられ絵/聖獣キリン.webp", "やられ絵:ウェアウルフ": "使用中画像/やられ絵/ウェアウルフ.webp", "やられ絵:野盗": "使用中画像/やられ絵/野盗.webp", "やられ絵:森ネズミ": "使用中画像/やられ絵/森ネズミ.webp", "やられ絵:レッドキャップ": "使用中画像/やられ絵/レッドキャップ.webp", "やられ絵:森スライム": "使用中画像/やられ絵/森スライム.webp", "やられ絵:ケンタウラ": "使用中画像/やられ絵/ケンタウラ.webp", "やられ絵:サンドシャーク": "使用中画像/やられ絵/サンドシャーク.webp", "やられ絵:ミイラ": "使用中画像/やられ絵/ミイラ.webp", "やられ絵:ファントム": "使用中画像/やられ絵/ファントム.webp", "やられ絵:フェニックス": "使用中画像/やられ絵/フェニックス.webp", "やられ絵:ネコ娘": "使用中画像/やられ絵/ネコ娘.webp", "やられ絵:エルフの騎士": "使用中画像/やられ絵/エルフの騎士.webp", "やられ絵:サルコファガス": "使用中画像/やられ絵/サルコファガス.webp", "やられ絵:白銀のユニコーン": "使用中画像/やられ絵/白銀のユニコーン.webp", "やられ絵:バウンダー": "使用中画像/やられ絵/バウンダー.webp", "やられ絵:ガーゴイル": "使用中画像/やられ絵/ガーゴイル.webp", "人:村娘": "使用中画像/人/村娘.webp", "人:旅人": "使用中画像/人/旅人.webp", "人:異邦人": "使用中画像/人/異邦人.webp", "人:巡礼者": "使用中画像/人/巡礼者.webp", "人:旅芸人": "使用中画像/人/旅芸人.webp", "人:行者": "使用中画像/人/行者.webp", "人:冒険者": "使用中画像/人/冒険者.webp", "人:薬売り": "使用中画像/人/薬売り.webp", "人:出張案内人": "使用中画像/人/出張案内人.webp", "人:警邏官": "使用中画像/人/刑吏.webp", "人:おたずね者": "使用中画像/人/おたずね者.webp", "人:盗賊娘": "使用中画像/人/盗賊娘.webp", "店:dojo": "使用中画像/店/dojo.webp", "店:magic": "使用中画像/店/magic.webp", "店:merchant": "使用中画像/店/merchant.webp", "店:inn": "使用中画像/店/inn.webp", "店:blacksmith": "使用中画像/店/blacksmith.webp", "店:armorer": "使用中画像/店/armorer.webp", "店:tateya": "使用中画像/店/tateya.webp", "店:yoroya": "使用中画像/店/armorer.webp", "店:item": "使用中画像/店/item.webp", "店:church": "使用中画像/店/church.webp", "店:quest": "使用中画像/店/quest.webp", "店:fortune": "使用中画像/店/fortune.webp", "店:gamble": "使用中画像/店/gamble.webp", "店:gondola": "使用中画像/店/gondola.webp", "店:guild_hero": "使用中画像/店/guild_hero.webp", "店:guild_warrior": "使用中画像/店/guild_warrior.webp", "店:guild_thief": "使用中画像/店/guild_thief.webp", "店:guild_mage": "使用中画像/店/guild_mage.webp", "店:食料品店員": "使用中画像/店/食料品店員.webp", "その他:迷い": "使用中画像/その他/迷い.webp", "その他:レベルアップ": "使用中画像/その他/レベルアップ.webp", "その他:女神": "使用中画像/その他/女神.webp", "その他:行商人": "使用中画像/その他/行商人.webp", "主人公:ヨルン1": "使用中画像/主人公/ヨルン1.webp", "主人公:ヨルン2": "使用中画像/主人公/ヨルン2.webp", "主人公:ヨルン3": "使用中画像/主人公/ヨルン3.webp", "モンスター:インプ": "使用中画像/モンスター/インプ.webp", "モンスター:ドラゴニュート": "使用中画像/モンスター/ドラゴニュート.webp", "モンスター:スケルトン": "使用中画像/モンスター/スケルトン.webp", "モンスター:ゾンビ": "使用中画像/モンスター/ゾンビ.webp", "モンスター:プチデビル": "使用中画像/モンスター/プチデビル.webp", "モンスター:吸血コウモリ": "使用中画像/モンスター/吸血コウモリ.webp", "モンスター:騙され女騎士": "使用中画像/モンスター/騙され女騎士.webp", "モンスター:サキュバス": "使用中画像/モンスター/サキュバス.webp", "モンスター:マスターキュートー": "使用中画像/モンスター/マスターキュートー.webp", "モンスター:デーモン": "使用中画像/モンスター/デーモン.webp", "モンスター:ラルヴァ": "使用中画像/モンスター/ラルヴァ.webp", "モンスター:死の騎士": "使用中画像/モンスター/死の騎士.webp", "モンスター:悪の女大幹部": "使用中画像/モンスター/悪の女大幹部.webp", "モンスター:魔王": "使用中画像/モンスター/魔王.webp", "やられ絵:ドラゴニュート": "使用中画像/やられ絵/ドラゴニュート.webp", "やられ絵:悪の女大幹部": "使用中画像/やられ絵/悪の女大幹部.webp", "その他:タイトルロゴ": "使用中画像/その他/タイトルロゴ.webp", "店:bank": "使用中画像/店/bank.webp", "店:shintsuya": "使用中画像/店/shintsuya.webp", "店:shitateya": "使用中画像/店/shitateya.webp", "店:shield": "使用中画像/店/shield.webp", "店:bukiko": "使用中画像/店/bukiko.webp", "店:yojigenya": "使用中画像/店/yojigenya.webp", "店:sekibanya": "使用中画像/店/sekibanya.webp", "その他:死体": "使用中画像/その他/死体.webp", "その他:見覚えのある死体": "使用中画像/その他/見覚えのある死体.webp", "やられ絵:リビングデッド": "使用中画像/やられ絵/リビングデッド.webp", "人:警邏官": "使用中画像/人/刑吏.webp", "その他:女衒100": "使用中画像/その他/女衒100.webp", "その他:女衒500": "使用中画像/その他/女衒500.webp", "その他:女衒1000": "使用中画像/その他/女衒1000.webp", "その他:女衒2000": "使用中画像/その他/女衒2000.webp", "その他:女衒3000": "使用中画像/その他/女衒3000.webp", "やられ絵:ティアマト": "使用中画像/やられ絵/ティアマト.webp", "やられ絵:ハゲタカ": "使用中画像/やられ絵/ハゲタカ.webp", "やられ絵:砂ネズミ": "使用中画像/やられ絵/砂ネズミ.webp", "やられ絵:ナーガ": "使用中画像/やられ絵/ナーガ.webp", "やられ絵:バジリスク": "使用中画像/やられ絵/バジリスク.webp", "やられ絵:フジツボ": "使用中画像/やられ絵/フジツボ.webp", "やられ絵:戦闘巫女": "使用中画像/やられ絵/戦闘巫女.webp", "やられ絵:騙され女騎士": "使用中画像/やられ絵/騙され女騎士.webp", "やられ絵:ランドフィッシュ": "使用中画像/やられ絵/ランドフィッシュ.webp", "その他:人影": "使用中画像/その他/人影.webp", "その他:超高速うさぎ": "使用中画像/その他/超高速うさぎ.webp"}; /* v60: 画像は外部参照（版番号なし。エディタ上書きがそのまま反映される） */
-var ART_ALPHA={"メデューサ":1,"ゴブリン":1,"リザードマン":1,"ドリアード幼生":1,"エルフの騎士":1,"HERO_ART":1,"偽勇者":1,"シャドウマン":1,"ドッペルゲンガー":1,"シェイプシフター":1,"ミラージュモンスター":1,"鏡面人間":1,"闇の勇者":1,"心の闇":1};
+var ART_ALPHA={"Gスネーク":1,"メデューサ":1,"ゴブリン":1,"リザードマン":1,"ドリアード幼生":1,"エルフの騎士":1,"HERO_ART":1,"偽勇者":1,"シャドウマン":1,"ドッペルゲンガー":1,"シェイプシフター":1,"ミラージュモンスター":1,"鏡面人間":1,"闇の勇者":1,"心の闇":1};
 var MON_ART_IMG={};
 function monArtImg(name){ if(!MON_ART[name])return null; var im=MON_ART_IMG[name]; if(!im){ im=new Image(); im.onload=function(){ if(G&&G.scene==="enemy")drawScene(); }; im.src=MON_ART[name]; MON_ART_IMG[name]=im; } return (im.complete&&im.naturalWidth)?im:null; }
 var ART_IMG={};
@@ -2004,8 +2005,30 @@ function statDisp(s){
  return '<span><span class="sn">'+STAT_1[s]+"</span><b>"+b+"/"+capOf(s)+"</b>"+(bn>0?("+"+bn):"")+"</span>";
 }
 var _preloadFloor=0;
+
+/* ================= BGM v84 ================= */
+var BGM_TRACKS={town:"music/town.mp3",residence:"music/residence.mp3",maze:"music/maze.mp3",battle:"music/battle.mp3"};
+var bgmOn=true; try{ bgmOn=localStorage.getItem("yorn-bgm")!=="off"; }catch(e){}
+var bgmAudio=null,bgmCur=null;
+function bgmWant(){
+ if(!bgmOn||!G||G.over)return null;
+ if(G._battle)return "battle";
+ if(G.area===0)return (G.fromArea||1)===1?"town":"residence";
+ return "maze";
+}
+function updateBGM(){
+ var want=bgmWant();
+ if(want===bgmCur){ if(bgmAudio&&bgmAudio.paused&&want)bgmAudio.play().catch(function(){}); return; }
+ bgmCur=want;
+ if(bgmAudio){ bgmAudio.pause(); bgmAudio=null; }
+ if(!want)return;
+ bgmAudio=new Audio(BGM_TRACKS[want]); bgmAudio.loop=true; bgmAudio.volume=0.55;
+ bgmAudio.play().catch(function(){});
+}
+function setBgmOn(v){ bgmOn=v; try{ localStorage.setItem("yorn-bgm",v?"on":"off"); }catch(e){} bgmCur="__force"; updateBGM(); }
 function render(){
  if(!G)return;
+ updateBGM(); /* v84 */
  autosaveTick();
  var _pf=G.area===0?(G.fromArea||1):G.area;
  if(_pf!==_preloadFloor){ _preloadFloor=_pf; preloadArt(); } /* v77: 階層が変わったら隣階層まで先読み */
@@ -2073,6 +2096,7 @@ function rollInvert(){
  return Math.random()<0.1;
 }
 function askPair(qA,qB,fnA,fnB,sub){
+ if(G&&qA.indexOf("戦いますか")===0){ G._battle=true; updateBGM(); } /* v84 */
  var inv=rollInvert();
  if(G)G._qInv=inv;
  if(inv){ setQ(qB,sub,fnB,fnA); }
@@ -2092,6 +2116,7 @@ function lifeStoneHeal(){
  if(hasItem("life")&&G.hp>0){ var h=G.maxhp*0.01; G.hp=Math.min(G.maxhp,G.hp+h); }
 }
 function movePrompt(){
+ if(G)G._battle=false; /* v84 */
  if(G.inDungeon){ dungeonPrompt(); return; }
  G.scene="field";
  var inv=rollInvert();
@@ -2104,6 +2129,7 @@ function movePrompt(){
 /* ダンジョン内の移動の問いもフィールドと同じ「進みますか？」「留まりますか？」。
    脱出は専用の問いでは行わず、移動イベントで「出口」が提示された時だけ出られる */
 function dungeonPrompt(){
+ if(G)G._battle=false; /* v84 */
  G.scene="dungeonIn";
  var inv=rollInvert();
  G._pending={kind:"move",inv:inv}; G._qInv=false;
@@ -4825,6 +4851,7 @@ function damageToPlayer(raw){
  return {dmg:d,evaded:false,wall:wallAbs};
 }
 function fight(e,fleeing){
+ G._battle=true; updateBGM(); /* v84 */
  G._monSmall=false; /* v83: 戦闘前に通常サイズへ */
  G.turns++;
  if(e.rabbit){ /* v81: 超高速うさぎ。70%で倒せて毎回レベルアップ、30%は逃げられる。ダメージなし */
@@ -5134,11 +5161,12 @@ function showTitle(){
   ?("中断記録あり：Lv "+sst.lv+" ／ ターン "+sst.turns+" ―「つづきから」で最後の問いから再開できる")
   :"中断記録なし（プレイ中は毎ターン自動で記録される）";
 }
+document.addEventListener("pointerdown",function(){ updateBGM(); }); /* v84: 最初の操作でBGM開始 */
 document.addEventListener("DOMContentLoaded",function(){
  logEl=document.getElementById("log");
  statusEl=document.getElementById("status");
  hlEl=document.getElementById("hlText");
- var th=document.getElementById("titleHero"); if(th)th.src=HERO_ARTS[0];
+ var th=document.getElementById("titleHero"); if(th)th.src="使用中画像/主人公/タイトルヨルン.webp"; /* v84: タイトル絵差し替え */
  qEl=document.getElementById("qtext"); qSubEl=document.getElementById("qsub");
  document.getElementById("btnY").addEventListener("click",function(){answer(true);});
  document.getElementById("btnN").addEventListener("click",function(){answer(false);});
@@ -5175,6 +5203,10 @@ document.addEventListener("DOMContentLoaded",function(){
  document.getElementById("cfgClose").addEventListener("click",function(){ cfgPanel.classList.add("hidden"); });
  cfgPanel.addEventListener("click",function(ev){ if(ev.target===cfgPanel)cfgPanel.classList.add("hidden"); });
  cfgSound.addEventListener("click",function(){ muted=!muted; syncSoundLabel(); if(!muted)SFX.decide(); });
+ var cfgBgm=document.getElementById("cfgBgm");
+ function syncBgmLabel(){ if(cfgBgm)cfgBgm.textContent=bgmOn?"BGM：ON":"BGM：OFF"; }
+ syncBgmLabel();
+ if(cfgBgm)cfgBgm.addEventListener("click",function(){ setBgmOn(!bgmOn); syncBgmLabel(); }); /* v84 */
  /* 表示モード：選択を保持し、次回も同じモードで始まる。ブラウザフルスクリーン版が保存されて
     いた場合は、読み込み直後の自動移行はできないので、最初のタップをきっかけに一度だけ試みる */
  var dmodes=document.querySelectorAll(".dmode");
