@@ -85,7 +85,26 @@
   "ancestorDeck": "assets/images/common/bg_hangar_tall_anime_v1.png",
   "blueHull": "assets/images/common/bg_blue_hull_anime_v2.webp",
   "bar": "assets/images/common/bg_bar_anime_v1.png",
-  "stage": "assets/images/common/bg_stage_anime_v4.png"
+  "stage": "assets/images/common/bg_stage_anime_v4.png",
+  "blueCorridor": "assets/images/common/bg_corridor_blue_anime_v2.webp",
+  "banquet": "assets/images/common/bg_banquet_anime_v1.webp",
+  "hotelLobby": "assets/images/common/bg_hotel_lobby_anime_v4.webp",
+  "hotelCorridor": "assets/images/common/bg_hotel_corridor_anime_v2.webp",
+  "hotelEntrance": "assets/images/common/bg_hotel_entrance_anime_v4.webp",
+  "offshorePlant": "assets/images/common/bg_offshore_plant_anime_v1.webp",
+  "shipsSea": "assets/images/common/bg_ships_sea_anime_v1.webp",
+  "prisonWall": "assets/images/common/bg_prison_wall_anime_v3.webp",
+  "reception": "assets/images/common/bg_reception_anime_v2.webp",
+  "tunnel": "assets/images/common/bg_tunnel_anime_v1.webp",
+  "island": "assets/images/common/bg_island_anime_v2.webp",
+  "underwater": "assets/images/common/bg_underwater_anime_v2.webp",
+  "cell": "assets/images/common/bg_cell_anime_v1.webp",
+  "racecourse": "assets/images/common/bg_racecourse_anime_v1.webp",
+  "park": "assets/images/common/bg_park_anime_v1.webp",
+  "luoHouse": "assets/images/common/bg_luo_house_anime_v1.webp",
+  "training": "assets/images/common/bg_training_anime_v1.webp",
+  "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
+  "shower": "assets/images/common/bg_shower_anime_v1.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1657,9 +1676,9 @@
   },
   {
    "t": "scene",
-   "tx": "廃墟フェイドイン15",
-   "label": "廃墟",
-   "bg": "ruins",
+   "tx": "青い廊下フェイドイン15",
+   "label": "青い廊下",
+   "bg": "blueCorridor",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -1758,9 +1777,9 @@
   },
   {
    "t": "scene",
-   "tx": "廃墟2フェイドチェンジ10",
-   "label": "廃墟2",
-   "bg": "ruins2",
+   "tx": "青い廊下フェイドチェンジ10",
+   "label": "青い廊下",
+   "bg": "blueCorridor",
    "fx": "fadechange",
    "fadeMs": 1000
   },
