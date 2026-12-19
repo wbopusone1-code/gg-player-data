@@ -65,7 +65,27 @@
   "cityStreet": "assets/images/common/bg_city_street.webp",
   "cityOverlook": "assets/images/common/bg_city_overlook.webp",
   "medical": "assets/images/common/bg_medical.webp",
-  "cafeteria": "assets/images/common/bg_cafeteria.webp"
+  "cafeteria": "assets/images/common/bg_cafeteria.webp",
+  "forest1": "assets/images/common/bg_forest1_author_anime_v2.webp",
+  "forest2": "assets/images/common/bg_forest2_author_anime_v2.webp",
+  "forestNight": "assets/images/common/bg_forest_night.webp",
+  "factoryNight": "assets/images/common/bg_factory_night.webp",
+  "factoryCityNight": "assets/images/common/bg_factory_city_night.webp",
+  "residential": "assets/images/common/bg_residential.webp",
+  "classroom": "assets/images/common/bg_classroom.webp",
+  "gymnasium": "assets/images/common/bg_gymnasium.webp",
+  "slum": "assets/images/common/bg_slum.webp",
+  "slumCity": "assets/images/common/bg_slum_city.webp",
+  "cityAirbattle": "assets/images/common/bg_city_airbattle_yellow_v2.png",
+  "horizon": "assets/images/common/bg_horizon_seamless_v1.png",
+  "school": "assets/images/common/bg_school_yellow_anime_v2.png",
+  "nightCity": "assets/images/common/bg_night_city_anime_v3.webp",
+  "sunsetCity": "assets/images/common/bg_sunset_city_anime_v1.webp",
+  "launchHangar": "assets/images/common/bg_launch_hangar.webp",
+  "ancestorDeck": "assets/images/common/bg_hangar_tall_anime_v1.png",
+  "blueHull": "assets/images/common/bg_blue_hull_anime_v2.webp",
+  "bar": "assets/images/common/bg_bar_anime_v1.png",
+  "stage": "assets/images/common/bg_stage_anime_v4.png"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1124,8 +1144,9 @@
   },
   {
    "t": "scene",
-   "tx": "デッキフェイドチェンジ15",
-   "label": "デッキ",
+   "tx": "アンセスターのデッキフェイドチェンジ15",
+   "label": "アンセスターのデッキ",
+   "bg": "ancestorDeck",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1260,8 +1281,9 @@
   },
   {
    "t": "scene",
-   "tx": "デッキフェイドチェンジ15",
-   "label": "デッキ",
+   "tx": "アンセスターのデッキフェイドチェンジ15",
+   "label": "アンセスターのデッキ",
+   "bg": "ancestorDeck",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -2405,8 +2427,9 @@
   },
   {
    "t": "scene",
-   "tx": "デッキフェイドチェンジ15",
-   "label": "デッキ",
+   "tx": "アンセスターのデッキフェイドチェンジ15",
+   "label": "アンセスターのデッキ",
+   "bg": "ancestorDeck",
    "fx": "fadechange",
    "fadeMs": 1500
   },
