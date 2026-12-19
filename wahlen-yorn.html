@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v87 -->
+<!-- ヴェーレンヨルン v88 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -2014,8 +2014,9 @@ function bgmWant(){
  if(!bgmOn||!G)return null;
  if(G._death)return "death"; /* v87: 死んだ時の曲 */
  if(G.over)return null;
+ if(G.scene==="chest")return G.area===0?((G.fromArea||1)===1?"town":"residence"):"maze"; /* v88: 宝箱中は通常曲 */
+ if(G._battle)return "battle"; /* v88: 戦闘曲をやられ絵の曲より優先 */
  if(G._yarare)return "defeat"; /* v87: やられ絵表示中の曲 */
- if(G._battle)return "battle";
  if(G.area===0)return (G.fromArea||1)===1?"town":"residence";
  return "maze";
 }
@@ -3024,9 +3025,13 @@ function shopFood(){
       G.gold-=costFull; G.food=foodCap(); SFX.coin();
       log("🍞 食料を満タンまで買った（"+lack+"個、-"+costFull+"G）。","good");
     } else {
-      var amt=G.gold*unit; G.food+=amt;
-      log("🍞 有り金全部で食料を "+amt+" 買った（-"+G.gold+"G）。","good");
-      G.gold=0; SFX.coin();
+      var amt=Math.floor(G.gold*unit); /* v88: 食料は整数で買う（小数点表示の修理） */
+      if(amt<=0){ log("金貨が足りず、食料を買えなかった。","warn"); }
+      else {
+        G.food=Math.min(foodCap(),G.food+amt);
+        log("🍞 有り金全部で食料を "+amt+" 買った（-"+G.gold+"G）。","good");
+        G.gold=0; SFX.coin();
+      }
     }
     facilityDone();
   },
@@ -3387,10 +3392,24 @@ function facGamble(){
  G.scene="gamble";
  askPair("賭場がある。遊んでいきますか？","賭場がある。立ち去りますか？",
   function(){
-    if(G.gold<=0){ log("金貨がない。賭場では遊べない。","warn"); facilityDone(); return; }
+    if(G.gold<=0){ gambleZero(); return; } /* v88: 金貨ゼロでも賭けられる */
     gambleRound(1,G.gold);
   },
   function(){ log("賭場では遊ばなかった。","sys"); facilityDone(); });
+}
+/* v88: 金貨ゼロの賭け。勝てば2G、負ければ身ぐるみを剥がされ全装備（魔法を除く）が「なし」になる */
+function gambleZero(){
+ if(Math.random()<0.5){
+   G.gold=2; SFX.coin();
+   log("賭場：落ちていた金貨を賭けて勝った！ 金貨は 2G になった。","good");
+ } else {
+   G.weapon={name:"なし",power:0,sp:null};
+   G.shield={name:"なし",power:0,sp:null};
+   if(G.armor&&G.armor.name!=="なし")G.heroDmg=1;
+   G.armor={name:"なし",power:0,sp:null};
+   log("賭場：落ちていた金貨を賭けたのがバレて、しかも負けた。身ぐるみを剥がされ、全装備を失った。","bad");
+ }
+ facilityDone();
 }
 function gambleRound(round,start){
  var bet=G.gold;
@@ -4174,7 +4193,7 @@ function wantedBattle(){
 }
 function personTalk(name){
  if(name==="薬売り"){
-  askPair("傷の手当てをしましょうか？","傷の手当てをしなくていいんですか？",
+  askPair("薬売り：「傷の手当てをしましょうか？」","薬売り：「傷の手当てをしなくていいんですか？」",
    function(){
      if(G.gold<1){ log("金貨が足りない（1枚必要）。","warn"); personDone(); return; }
      G.gold-=1; var heal=irnd(0,100)+eff("VIT");
@@ -4187,7 +4206,7 @@ function personTalk(name){
   return;
  }
  if(name==="村娘"&&G.area!==0){
-  askPair("私の町まで案内しようか？","私の町に来ないの？",
+  askPair("村娘：「私の町まで案内しようか？」","村娘：「私の町に来ないの？」",
    function(){
      var cur=curFloor(); G.fromArea=cur; G.area=0; G.inDungeon=false; G._foodFrac=0;
      log("村娘に案内されて、"+hereName()+"に着いた。","good");
