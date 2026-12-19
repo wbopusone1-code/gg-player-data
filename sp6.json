@@ -104,7 +104,8 @@
   "luoHouse": "assets/images/common/bg_luo_house_anime_v1.webp",
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
-  "shower": "assets/images/common/bg_shower_anime_v1.webp"
+  "shower": "assets/images/common/bg_shower_anime_v1.webp",
+  "hideout": "assets/images/common/bg_ecclesia_hideout_author_anime_v2.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1015,8 +1016,8 @@
   },
   "青年": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_bosch04.webp",
-   "icon": "assets/images/common/i_bosch04.webp"
+   "img": "assets/images/common/b_bosch_young_v2.png",
+   "icon": "assets/images/common/i_bosch_young_v2.png"
   }
  },
  "entries": [
@@ -1028,9 +1029,9 @@
   },
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドイン15",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "アジトフェイドイン15",
+   "label": "アジト",
+   "bg": "hideout",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -1098,9 +1099,9 @@
   },
   {
    "t": "scene",
-   "tx": "執務室フェイドチェンジ15",
-   "label": "執務室",
-   "bg": "office",
+   "tx": "応接室フェイドチェンジ15",
+   "label": "応接室",
+   "bg": "reception",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1310,9 +1311,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ15",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "市街フェイドチェンジ15",
+   "label": "市街",
+   "bg": "cityStreet",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1610,9 +1611,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ10",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "市街フェイドチェンジ10",
+   "label": "市街",
+   "bg": "cityStreet",
    "fx": "fadechange",
    "fadeMs": 1000
   },
