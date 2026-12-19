@@ -781,8 +781,8 @@
   },
   "少年": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_cradlekid.webp",
-   "icon": "assets/images/common/i_cradlekid.webp"
+   "img": "assets/images/common/b_shairon_young_v1.png",
+   "icon": "assets/images/common/i_shairon_young_v1.png"
   },
   "転校生": {
    "shade": "#bcbcbc",
@@ -1011,7 +1011,7 @@
   "執事": {
    "shade": "#8a8a8a",
    "img": "assets/images/common/b_clerk_sp6_v1.png",
-   "icon": "assets/images/common/i_clerk_sp6_v1.png"
+   "icon": "assets/images/common/i_clerk_sp6_v3.png"
   },
   "青年": {
    "shade": "#a8a8a8",
