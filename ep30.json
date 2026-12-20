@@ -65,7 +65,9 @@
   "cityStreet": "assets/images/common/bg_city_street.webp",
   "cityOverlook": "assets/images/common/bg_city_overlook.webp",
   "medical": "assets/images/common/bg_medical.webp",
-  "cafeteria": "assets/images/common/bg_cafeteria.webp"
+  "cafeteria": "assets/images/common/bg_cafeteria.webp",
+  "simulator": "assets/images/common/bg_simulator_v1.webp",
+  "smallcraft": "assets/images/common/bg_smallcraft_v2.png"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -823,9 +825,9 @@
  "entries": [
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドイン15",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "シミュレーター内フェイドイン15",
+   "label": "シミュレーター内",
+   "bg": "simulator",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -979,9 +981,9 @@
   },
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドイン15",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "シミュレーター内フェイドイン15",
+   "label": "シミュレーター内",
+   "bg": "simulator",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -1157,9 +1159,10 @@
   },
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドチェンジ15",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "セツルメント市街■小型艇内(1)フェイドチェンジ15",
+   "label": "セツルメント市街",
+   "bg": "city",
+   "frame": "smallcraft",
    "fx": "fadechange",
    "fadeMs": 1500
   },
