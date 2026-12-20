@@ -1472,8 +1472,9 @@
   },
   {
    "t": "scene",
-   "tx": "艦内廊下フェイドチェンジ10",
-   "label": "艦内廊下",
+   "tx": "青い廊下フェイドチェンジ10",
+   "label": "青い廊下",
+   "bg": "blueCorridor",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1570,8 +1571,9 @@
   },
   {
    "t": "scene",
-   "tx": "艦内廊下フェイドチェンジ10",
-   "label": "艦内廊下",
+   "tx": "青い廊下フェイドチェンジ10",
+   "label": "青い廊下",
+   "bg": "blueCorridor",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2251,9 +2253,9 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■マトリックスブリッジ(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "frame": "matrixBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
