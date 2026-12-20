@@ -86,7 +86,8 @@
   "blueHull": "assets/images/common/bg_blue_hull_anime_v2.webp",
   "bar": "assets/images/common/bg_bar_anime_v1.png",
   "stage": "assets/images/common/bg_stage_anime_v4.png",
-  "virtualConference": "assets/images/common/bg_virtual_conference_anime_v3.webp"
+  "virtualConference": "assets/images/common/bg_virtual_conference_anime_v3.webp",
+  "controlRoom": "assets/images/common/bg_control_room_v1.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -104,7 +105,8 @@
   "sledge": "assets/images/common/b_gs.webp",
   "behind": "assets/images/common/b_gb02.webp",
   "matrix": "assets/images/common/odysseia.webp",
-  "smallShip": "assets/images/common/ship_small_v5.webp"
+  "smallShip": "assets/images/common/ship_small_v5.webp",
+  "fencer_gun": "assets/images/common/ms_fencer_gun_v5.webp"
  },
  "msReady": {
   "burgundy": "assets/images/common/ms_bourgogne_3.webp",
@@ -126,7 +128,8 @@
   "sledge": "スレッジ",
   "behind": "ビハインド",
   "matrix": "マトリックス",
-  "smallShip": "小型艦"
+  "smallShip": "小型艦",
+  "fencer_gun": "フェンサー(銃)"
  },
  "figures": {
   "euniceFull": "assets/images/common/t_eunice03.webp",
@@ -547,9 +550,9 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドイン15",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "基地司令室フェイドイン15",
+   "label": "基地司令室",
+   "bg": "controlRoom",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -806,9 +809,9 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ15",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "基地司令室フェイドチェンジ15",
+   "label": "基地司令室",
+   "bg": "controlRoom",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1098,8 +1101,9 @@
   },
   {
    "t": "scene",
-   "tx": "デッキフェイドチェンジ15",
-   "label": "デッキ",
+   "tx": "食堂フェイドチェンジ15",
+   "label": "食堂",
+   "bg": "cafeteria",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1249,10 +1253,10 @@
   },
   {
    "t": "scene",
-   "tx": "宇宙フェイドイン15",
+   "tx": "宇宙ズームインチェンジ15",
    "label": "宇宙",
    "bg": "space",
-   "fx": "fadein",
+   "fx": "zoomin",
    "fadeMs": 1500
   },
   {
@@ -1370,8 +1374,9 @@
   },
   {
    "t": "scene",
-   "tx": "デッキフェイドチェンジ15",
-   "label": "デッキ",
+   "tx": "食堂フェイドチェンジ15",
+   "label": "食堂",
+   "bg": "cafeteria",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1551,9 +1556,9 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ15",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "基地司令室フェイドチェンジ15",
+   "label": "基地司令室",
+   "bg": "controlRoom",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1837,8 +1842,8 @@
   },
   {
    "t": "ms",
-   "ms": "fencer",
-   "tx": "Ｇフェンサー",
+   "ms": "fencer_gun",
+   "tx": "フェンサー(銃)",
    "slot": "b"
   },
   {
