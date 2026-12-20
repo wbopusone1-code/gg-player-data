@@ -1311,9 +1311,9 @@
   },
   {
    "t": "scene",
-   "tx": "艦内廊下フェイドチェンジ15",
-   "label": "艦内廊下",
-   "bg": "corridor",
+   "tx": "社内フェイドチェンジ15",
+   "label": "社内",
+   "bg": "officeInterior",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1641,9 +1641,9 @@
   },
   {
    "t": "scene",
-   "tx": "艦内廊下フェイドチェンジ10",
-   "label": "艦内廊下",
-   "bg": "corridor",
+   "tx": "社内フェイドチェンジ10",
+   "label": "社内",
+   "bg": "officeInterior",
    "fx": "fadechange",
    "fadeMs": 1000
   },
