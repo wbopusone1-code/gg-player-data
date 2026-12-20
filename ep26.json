@@ -104,7 +104,8 @@
   "luoHouse": "assets/images/common/bg_luo_house_anime_v1.webp",
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
-  "shower": "assets/images/common/bg_shower_anime_v1.webp"
+  "shower": "assets/images/common/bg_shower_anime_v1.webp",
+  "hideout": "assets/images/common/bg_ecclesia_hideout_author_anime_v2.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -412,18 +413,18 @@
   },
   "影Ａ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_mobcoat.webp",
-   "icon": "assets/images/common/i_mobcoat.webp"
+   "img": "assets/images/common/b_fixer1.webp",
+   "icon": "assets/images/common/i_fixer101.webp"
   },
   "影Ｂ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_specialforces.webp",
-   "icon": "assets/images/common/i_specialforces.webp"
+   "img": "assets/images/common/b_fixer2.webp",
+   "icon": "assets/images/common/i_fixer201.webp"
   },
   "影Ｃ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_officer.webp",
-   "icon": "assets/images/common/i_officer.webp"
+   "img": "assets/images/common/b_fixer3.webp",
+   "icon": "assets/images/common/i_fixer303.webp"
   },
   "ザカリア": {
    "shade": "#8a8a8a",
@@ -995,7 +996,8 @@
    "t": "say",
    "sp": "影",
    "tx": "君の部下の失態が招いている事態だろう。部下の失態は君の失態だよ",
-   "slot": 2
+   "slot": 2,
+   "art": "影Ａ"
   },
   {
    "t": "say",
@@ -1007,7 +1009,8 @@
    "t": "say",
    "sp": "影",
    "tx": "いいだろう。話せ",
-   "slot": 2
+   "slot": 2,
+   "art": "影Ａ"
   },
   {
    "t": "say",
@@ -1019,7 +1022,8 @@
    "t": "say",
    "sp": "影",
    "tx": "協力者がいる、と",
-   "slot": 2
+   "slot": 2,
+   "art": "影Ａ"
   },
   {
    "t": "say",
@@ -1031,7 +1035,8 @@
    "t": "say",
    "sp": "影",
    "tx": "何のために、ナディアやクブラカンを広告塔にしている。その操作のためだろうが！",
-   "slot": 2
+   "slot": 2,
+   "art": "影Ａ"
   },
   {
    "t": "say",
@@ -1043,7 +1048,8 @@
    "t": "say",
    "sp": "影",
    "tx": "なに？",
-   "slot": 2
+   "slot": 2,
+   "art": "影Ａ"
   },
   {
    "t": "say",
@@ -1055,7 +1061,8 @@
    "t": "say",
    "sp": "影",
    "tx": "ぬ・・・",
-   "slot": 2
+   "slot": 2,
+   "art": "影Ａ"
   },
   {
    "t": "say",
@@ -1067,7 +1074,8 @@
    "t": "say",
    "sp": "影",
    "tx": "ニセモノであることは明白だろう！",
-   "slot": 2
+   "slot": 2,
+   "art": "影Ａ"
   },
   {
    "t": "say",
@@ -1079,7 +1087,8 @@
    "t": "say",
    "sp": "影",
    "tx": "ナディアは！",
-   "slot": 2
+   "slot": 2,
+   "art": "影Ａ"
   },
   {
    "t": "say",
@@ -1091,7 +1100,8 @@
    "t": "say",
    "sp": "影",
    "tx": "・・・それで、私にどうしろと？",
-   "slot": 2
+   "slot": 2,
+   "art": "影Ａ"
   },
   {
    "t": "say",
@@ -1103,13 +1113,14 @@
    "t": "say",
    "sp": "影",
    "tx": "ぬう・・・",
-   "slot": 2
+   "slot": 2,
+   "art": "影Ａ"
   },
   {
    "t": "scene",
-   "tx": "自室フェイドチェンジ15",
-   "label": "アベルの自室",
-   "bg": "room",
+   "tx": "アジトフェイドチェンジ15",
+   "label": "アジト",
+   "bg": "hideout",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1325,9 +1336,9 @@
   },
   {
    "t": "scene",
-   "tx": "自室フェイドチェンジ10",
-   "label": "アベルの自室",
-   "bg": "room",
+   "tx": "アジトフェイドチェンジ10",
+   "label": "アジト",
+   "bg": "hideout",
    "fx": "fadechange",
    "fadeMs": 1000
   },
