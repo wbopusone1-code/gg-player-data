@@ -65,7 +65,8 @@
   "cityStreet": "assets/images/common/bg_city_street.webp",
   "cityOverlook": "assets/images/common/bg_city_overlook.webp",
   "medical": "assets/images/common/bg_medical.webp",
-  "cafeteria": "assets/images/common/bg_cafeteria.webp"
+  "cafeteria": "assets/images/common/bg_cafeteria.webp",
+  "commandRoom": "assets/images/common/bg_command_room_v1.png"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -2205,9 +2206,10 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ10",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "宇宙■司令室(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "commandRoom",
    "fx": "fadechange",
    "fadeMs": 1000
   },
