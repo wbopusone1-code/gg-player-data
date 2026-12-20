@@ -71,7 +71,8 @@
   "forestNight": "assets/images/common/bg_forest_night.webp",
   "factoryNight": "assets/images/common/bg_factory_night.webp",
   "factoryCityNight": "assets/images/common/bg_factory_city_night.webp",
-  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp"
+  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp",
+  "factoryInterior": "assets/images/common/bg_factory_interior_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -955,8 +956,9 @@
   },
   {
    "t": "scene",
-   "tx": "格納庫フェイドチェンジ10",
-   "label": "格納庫",
+   "tx": "工場内フェイドチェンジ10",
+   "label": "工場内",
+   "bg": "factoryInterior",
    "fx": "fadechange",
    "fadeMs": 1000
   },
