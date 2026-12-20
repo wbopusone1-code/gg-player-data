@@ -104,7 +104,8 @@
   "luoHouse": "assets/images/common/bg_luo_house_anime_v1.webp",
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
-  "shower": "assets/images/common/bg_shower_anime_v1.webp"
+  "shower": "assets/images/common/bg_shower_anime_v1.webp",
+  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1032,9 +1033,10 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドイン15",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■マトリックスブリッジ(1)フェイドイン15",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "matrixBridge",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -1308,9 +1310,10 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■マトリックスブリッジ(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "matrixBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1878,9 +1881,10 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■マトリックスブリッジ(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "matrixBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
