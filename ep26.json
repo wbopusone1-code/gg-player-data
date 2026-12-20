@@ -106,7 +106,9 @@
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
   "hideout": "assets/images/common/bg_ecclesia_hideout_author_anime_v2.webp",
-  "hideoutRoom": "assets/images/common/bg_hideout_v1.webp"
+  "hideoutRoom": "assets/images/common/bg_hideout_v1.webp",
+  "fountainRuins": "assets/images/common/bg_fountain_ruins_v2.webp",
+  "slumNight": "assets/images/common/bg_slum_night_v1.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1309,9 +1311,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ10",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "裏路地夜フェイドチェンジ10",
+   "label": "裏路地夜",
+   "bg": "slumNight",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2263,9 +2265,9 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ15",
-   "label": "セツルメント市街",
-   "bg": "city",
+   "tx": "噴水跡フェイドチェンジ15",
+   "label": "噴水跡",
+   "bg": "fountainRuins",
    "fx": "fadechange",
    "fadeMs": 1500
   },
