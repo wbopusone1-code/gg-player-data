@@ -106,7 +106,8 @@
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
   "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp",
-  "loghouse": "assets/images/common/bg_loghouse_v1.webp"
+  "loghouse": "assets/images/common/bg_loghouse_v1.webp",
+  "beach": "assets/images/common/bg_beach_v1.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -2163,9 +2164,9 @@
   },
   {
    "t": "scene",
-   "tx": "洋上艦フェイドチェンジ15",
-   "label": "洋上艦",
-   "bg": "shipsSea",
+   "tx": "砂浜フェイドチェンジ15",
+   "label": "砂浜",
+   "bg": "beach",
    "fx": "fadechange",
    "fadeMs": 1500
   },
