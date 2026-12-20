@@ -67,7 +67,8 @@
   "medical": "assets/images/common/bg_medical.webp",
   "cafeteria": "assets/images/common/bg_cafeteria.webp",
   "hill": "assets/images/common/bg_hill_v1.webp",
-  "grave": "assets/images/common/bg_grave_v1.webp"
+  "grave": "assets/images/common/bg_grave_v1.webp",
+  "lab": "assets/images/common/bg_lab_v2.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1503,9 +1504,9 @@
   },
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドチェンジ10",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "研究室フェイドチェンジ10",
+   "label": "研究室",
+   "bg": "lab",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1564,9 +1565,9 @@
   },
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドチェンジ10",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "研究室フェイドチェンジ10",
+   "label": "研究室",
+   "bg": "lab",
    "fx": "fadechange",
    "fadeMs": 1000
   },
