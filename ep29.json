@@ -373,18 +373,18 @@
   },
   "影Ａ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_mobcoat.webp",
-   "icon": "assets/images/common/i_mobcoat.webp"
+   "img": "assets/images/common/b_fixer1.webp",
+   "icon": "assets/images/common/i_fixer101.webp"
   },
   "影Ｂ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_specialforces.webp",
-   "icon": "assets/images/common/i_specialforces.webp"
+   "img": "assets/images/common/b_fixer2.webp",
+   "icon": "assets/images/common/i_fixer201.webp"
   },
   "影Ｃ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_officer.webp",
-   "icon": "assets/images/common/i_officer.webp"
+   "img": "assets/images/common/b_fixer3.webp",
+   "icon": "assets/images/common/i_fixer303.webp"
   },
   "ザカリア": {
    "shade": "#8a8a8a",
@@ -833,7 +833,8 @@
    "t": "say",
    "sp": "影",
    "tx": "つまり、マグワイアが、よからぬ事を企んでいると？",
-   "slot": 1
+   "slot": 1,
+   "art": "影Ｂ"
   },
   {
    "t": "say",
@@ -845,7 +846,8 @@
    "t": "say",
    "sp": "影",
    "tx": "しかし、彼の功績で理想的なミリタリー・バランスが構築された事は事実だ",
-   "slot": 1
+   "slot": 1,
+   "art": "影Ｂ"
   },
   {
    "t": "say",
@@ -857,7 +859,8 @@
    "t": "say",
    "sp": "影",
    "tx": "ユニオンに楯突くなどと、馬鹿げた事をするかね？",
-   "slot": 1
+   "slot": 1,
+   "art": "影Ｂ"
   },
   {
    "t": "say",
@@ -869,7 +872,8 @@
    "t": "say",
    "sp": "影",
    "tx": "わかった。君がそこまで言うなら、調査はさせよう",
-   "slot": 1
+   "slot": 1,
+   "art": "影Ｂ"
   },
   {
    "t": "say",
