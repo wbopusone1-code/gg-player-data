@@ -68,7 +68,8 @@
   "cafeteria": "assets/images/common/bg_cafeteria.webp",
   "hill": "assets/images/common/bg_hill_v1.webp",
   "grave": "assets/images/common/bg_grave_v1.webp",
-  "lab": "assets/images/common/bg_lab_v2.webp"
+  "lab": "assets/images/common/bg_lab_v2.webp",
+  "jeepInterior": "assets/images/common/bg_jeep_interior_v1.png"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -925,9 +926,10 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ10",
+   "tx": "セツルメント市街■車内(1)フェイドチェンジ10",
    "label": "セツルメント市街",
    "bg": "city",
+   "frame": "jeepInterior",
    "fx": "fadechange",
    "fadeMs": 1000
   },
