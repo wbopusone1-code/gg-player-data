@@ -72,7 +72,8 @@
   "factoryNight": "assets/images/common/bg_factory_night.webp",
   "factoryCityNight": "assets/images/common/bg_factory_city_night.webp",
   "forest3": "assets/images/common/bg_forest3_author_anime_v2.webp",
-  "demo": "assets/images/common/bg_demo_silhouette_v1.webp"
+  "demo": "assets/images/common/bg_demo_silhouette_v1.webp",
+  "commandRoom": "assets/images/common/bg_command_room_v1.png"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -841,9 +842,10 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ20",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "宇宙■司令室(1)フェイドチェンジ20",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "commandRoom",
    "fx": "fadechange",
    "fadeMs": 2000
   },
