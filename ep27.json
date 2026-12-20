@@ -104,7 +104,8 @@
   "luoHouse": "assets/images/common/bg_luo_house_anime_v1.webp",
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
-  "shower": "assets/images/common/bg_shower_anime_v1.webp"
+  "shower": "assets/images/common/bg_shower_anime_v1.webp",
+  "officeInterior": "assets/images/common/bg_office_v2.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1524,9 +1525,9 @@
   },
   {
    "t": "scene",
-   "tx": "執務室フェイドチェンジ15",
-   "label": "執務室",
-   "bg": "office",
+   "tx": "社内フェイドチェンジ15",
+   "label": "社内",
+   "bg": "officeInterior",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1699,9 +1700,9 @@
   },
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドチェンジ15",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "社内フェイドチェンジ15",
+   "label": "社内",
+   "bg": "officeInterior",
    "fx": "fadechange",
    "fadeMs": 1500
   },
