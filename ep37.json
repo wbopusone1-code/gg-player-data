@@ -105,7 +105,9 @@
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
-  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp"
+  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp",
+  "moonCityNight": "assets/images/common/bg_mooncity_night_v2.webp",
+  "bigBuilding": "assets/images/common/bg_bigbuilding_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -2378,6 +2380,22 @@
    "sp": "ケネス",
    "tx": "気にすンな。本音には違いねぇ",
    "slot": 2
+  },
+  {
+   "t": "scene",
+   "tx": "月都市夜景フェイドチェンジ15",
+   "label": "月都市夜景",
+   "bg": "moonCityNight",
+   "fx": "fadechange",
+   "fadeMs": 1500
+  },
+  {
+   "t": "scene",
+   "tx": "デカいビルフェイドチェンジ15",
+   "label": "デカいビル",
+   "bg": "bigBuilding",
+   "fx": "fadechange",
+   "fadeMs": 1500
   },
   {
    "t": "scene",
