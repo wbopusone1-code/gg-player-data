@@ -911,8 +911,8 @@
   },
   "老兵": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_officer.webp",
-   "icon": "assets/images/common/i_officer.webp"
+   "img": "assets/images/common/b_oldman_v1.webp",
+   "icon": "assets/images/common/i_oldman_v1.webp"
   },
   "補佐代理": {
    "shade": "#8a8a8a",
