@@ -105,7 +105,8 @@
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
-  "hideout": "assets/images/common/bg_ecclesia_hideout_author_anime_v2.webp"
+  "hideout": "assets/images/common/bg_ecclesia_hideout_author_anime_v2.webp",
+  "hideoutRoom": "assets/images/common/bg_hideout_v1.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1118,9 +1119,9 @@
   },
   {
    "t": "scene",
-   "tx": "アジトフェイドチェンジ15",
-   "label": "アジト",
-   "bg": "hideout",
+   "tx": "隠れ家フェイドチェンジ15",
+   "label": "隠れ家",
+   "bg": "hideoutRoom",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1336,9 +1337,9 @@
   },
   {
    "t": "scene",
-   "tx": "アジトフェイドチェンジ10",
-   "label": "アジト",
-   "bg": "hideout",
+   "tx": "隠れ家フェイドチェンジ10",
+   "label": "隠れ家",
+   "bg": "hideoutRoom",
    "fx": "fadechange",
    "fadeMs": 1000
   },
