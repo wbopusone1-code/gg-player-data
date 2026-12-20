@@ -104,7 +104,8 @@
   "luoHouse": "assets/images/common/bg_luo_house_anime_v1.webp",
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
-  "shower": "assets/images/common/bg_shower_anime_v1.webp"
+  "shower": "assets/images/common/bg_shower_anime_v1.webp",
+  "commandRoom": "assets/images/common/bg_command_room_v1.png"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -958,9 +959,10 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ15",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "宇宙■司令室(1)フェイドチェンジ15",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "commandRoom",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1068,9 +1070,10 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ15",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "宇宙■司令室(1)フェイドチェンジ15",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "commandRoom",
    "fx": "fadechange",
    "fadeMs": 1500
   },
