@@ -105,7 +105,8 @@
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
-  "lab": "assets/images/common/bg_lab_v2.webp"
+  "lab": "assets/images/common/bg_lab_v2.webp",
+  "rooftop": "assets/images/common/bg_rooftop_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -391,18 +392,18 @@
   },
   "影Ａ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_mobcoat.webp",
-   "icon": "assets/images/common/i_mobcoat.webp"
+   "img": "assets/images/common/b_fixer1.webp",
+   "icon": "assets/images/common/i_fixer101.webp"
   },
   "影Ｂ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_specialforces.webp",
-   "icon": "assets/images/common/i_specialforces.webp"
+   "img": "assets/images/common/b_fixer2.webp",
+   "icon": "assets/images/common/i_fixer201.webp"
   },
   "影Ｃ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_officer.webp",
-   "icon": "assets/images/common/i_officer.webp"
+   "img": "assets/images/common/b_fixer3.webp",
+   "icon": "assets/images/common/i_fixer303.webp"
   },
   "ザカリア": {
    "shade": "#8a8a8a",
@@ -1097,7 +1098,8 @@
    "t": "say",
    "sp": "影",
    "tx": "既に半数だ。口先だけで戦場を渡ってきた人間が多いと言うことだろうな",
-   "slot": 2
+   "slot": 2,
+   "art": "影Ａ"
   },
   {
    "t": "say",
@@ -1758,9 +1760,9 @@
   },
   {
    "t": "scene",
-   "tx": "廃墟2フェイドチェンジ15",
-   "label": "廃墟2",
-   "bg": "ruins2",
+   "tx": "屋上フェイドチェンジ15",
+   "label": "屋上",
+   "bg": "rooftop",
    "fx": "fadechange",
    "fadeMs": 1500
   },
