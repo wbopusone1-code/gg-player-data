@@ -688,10 +688,9 @@
   },
   {
    "t": "scene",
-   "tx": "宇宙■司令室(1)フェイドチェンジ20",
-   "label": "宇宙",
-   "bg": "space",
-   "frame": "commandRoom",
+   "tx": "執務室フェイドチェンジ20",
+   "label": "執務室",
+   "bg": "office",
    "fx": "fadechange",
    "fadeMs": 2000
   },
