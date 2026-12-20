@@ -85,7 +85,8 @@
   "ancestorDeck": "assets/images/common/bg_hangar_tall_anime_v1.png",
   "blueHull": "assets/images/common/bg_blue_hull_anime_v2.webp",
   "bar": "assets/images/common/bg_bar_anime_v1.png",
-  "stage": "assets/images/common/bg_stage_anime_v4.png"
+  "stage": "assets/images/common/bg_stage_anime_v4.png",
+  "commandRoom": "assets/images/common/bg_command_room_v1.png"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -687,9 +688,10 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ20",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "宇宙■司令室(1)フェイドチェンジ20",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "commandRoom",
    "fx": "fadechange",
    "fadeMs": 2000
   },
@@ -1332,9 +1334,10 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ15",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "宇宙■司令室(1)フェイドチェンジ15",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "commandRoom",
    "fx": "fadechange",
    "fadeMs": 1500
   },
