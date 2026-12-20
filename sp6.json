@@ -105,7 +105,8 @@
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
-  "hideout": "assets/images/common/bg_ecclesia_hideout_author_anime_v2.webp"
+  "hideout": "assets/images/common/bg_ecclesia_hideout_author_anime_v2.webp",
+  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1688,9 +1689,10 @@
   },
   {
    "t": "scene",
-   "tx": "夕日ビルフェイドチェンジ15",
+   "tx": "夕日ビル■マトリックスブリッジ(1)フェイドチェンジ15",
    "label": "夕日ビル",
    "bg": "sunsetCity",
+   "frame": "matrixBridge",
    "fx": "fadechange",
    "fadeMs": 1500
   },
