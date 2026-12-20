@@ -80,9 +80,10 @@
   "fencer": "assets/images/common/ms_fencer.webp",
   "crossbow": "assets/images/common/ms_crossbow_0.webp",
   "auricular": "assets/images/common/ms_auric_0.webp",
-  "sledge": "assets/images/common/b_burgundy.webp",
-  "behind": "assets/images/common/b_burgundy.webp",
-  "matrix": "assets/images/common/odysseia.webp"
+  "sledge": "assets/images/common/b_gs.webp",
+  "behind": "assets/images/common/b_gb02.webp",
+  "matrix": "assets/images/common/odysseia.webp",
+  "smallShip": "assets/images/common/ship_small_v5.webp"
  },
  "msReady": {
   "burgundy": "assets/images/common/ms_bourgogne_3.webp",
@@ -103,7 +104,8 @@
   "auricular": "アーリキュラー",
   "sledge": "スレッジ",
   "behind": "ビハインド",
-  "matrix": "マトリックス"
+  "matrix": "マトリックス",
+  "smallShip": "小型艦"
  },
  "figures": {
   "euniceFull": "assets/images/common/t_eunice03.webp",
@@ -491,6 +493,13 @@
    "anchorBR": true
   },
   {
+   "t": "ms",
+   "ms": "smallShip",
+   "tx": "小型艦",
+   "size": "ship",
+   "slot": "b"
+  },
+  {
    "t": "dir",
    "tx": "突っ込んでくる小型艦をライフルで直撃させるソードケイン。"
   },
@@ -518,6 +527,11 @@
    "big": true,
    "shake": true,
    "target": null
+  },
+  {
+   "t": "msclear",
+   "ms": "smallShip",
+   "tx": "小型艦消す"
   },
   {
    "t": "dir",
