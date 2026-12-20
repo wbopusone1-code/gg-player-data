@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v88 -->
+<!-- ヴェーレンヨルン v89 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -3397,17 +3397,31 @@ function facGamble(){
   },
   function(){ log("賭場では遊ばなかった。","sys"); facilityDone(); });
 }
-/* v88: 金貨ゼロの賭け。勝てば2G、負ければ身ぐるみを剥がされ全装備（魔法を除く）が「なし」になる */
+/* v89: 金貨ゼロの賭け。勝てば2G、負ければ装備＋アイテム、全部なしなら魔法、それもないなら食料、
+   剥がす物が何もないならHP半分で叩き出される */
 function gambleZero(){
  if(Math.random()<0.5){
    G.gold=2; SFX.coin();
    log("賭場：落ちていた金貨を賭けて勝った！ 金貨は 2G になった。","good");
  } else {
-   G.weapon={name:"なし",power:0,sp:null};
-   G.shield={name:"なし",power:0,sp:null};
-   if(G.armor&&G.armor.name!=="なし")G.heroDmg=1;
-   G.armor={name:"なし",power:0,sp:null};
-   log("賭場：落ちていた金貨を賭けたのがバレて、しかも負けた。身ぐるみを剥がされ、全装備を失った。","bad");
+   var hasEquip=(G.weapon&&G.weapon.name!=="なし")||(G.shield&&G.shield.name!=="なし")||(G.armor&&G.armor.name!=="なし");
+   if(hasEquip||G.item){
+     G.weapon={name:"なし",power:0,sp:null};
+     G.shield={name:"なし",power:0,sp:null};
+     if(G.armor&&G.armor.name!=="なし")G.heroDmg=1;
+     G.armor={name:"なし",power:0,sp:null};
+     G.item=null;
+     log("賭場：落ちていた金貨を賭けたのがバレて、しかも負けた。身ぐるみを剥がされ、全装備とアイテムを失った。","bad");
+   } else if(G.spell){
+     G.spell=null;
+     log("賭場：落ちていた金貨を賭けたのがバレて、しかも負けた。魔法を失った。","bad");
+   } else if(G.food>0){
+     G.food=0;
+     log("賭場：落ちていた金貨を賭けたのがバレて、しかも負けた。食料を失った。","bad");
+   } else {
+     G.hp=Math.max(1,Math.floor(G.hp/2));
+     log("賭場：落ちていた金貨を賭けたのがバレて、しかも負けた。叩き出された。HPが半分になった。","bad");
+   }
  }
  facilityDone();
 }
