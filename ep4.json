@@ -812,9 +812,8 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ15",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "ブリッジフェイドチェンジ15",
+   "label": "ブリッジ",
    "fx": "fadechange",
    "fadeMs": 1500
   },
