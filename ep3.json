@@ -71,7 +71,8 @@
   "forestNight": "assets/images/common/bg_forest_night.webp",
   "factoryNight": "assets/images/common/bg_factory_night.webp",
   "factoryCityNight": "assets/images/common/bg_factory_city_night.webp",
-  "forest3": "assets/images/common/bg_forest3_author_anime_v2.webp"
+  "forest3": "assets/images/common/bg_forest3_author_anime_v2.webp",
+  "demo": "assets/images/common/bg_demo_silhouette_v1.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -480,9 +481,10 @@
  "entries": [
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドイン15",
+   "tx": "セツルメント市街■デモ(1)フェイドイン15",
    "label": "セツルメント市街",
    "bg": "city",
+   "frame": "demo",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -987,9 +989,10 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドチェンジ15",
+   "tx": "セツルメント市街■デモ(1)フェイドチェンジ15",
    "label": "セツルメント市街",
    "bg": "city",
+   "frame": "demo",
    "fx": "fadechange",
    "fadeMs": 1500
   },
