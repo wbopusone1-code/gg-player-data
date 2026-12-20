@@ -66,7 +66,8 @@
   "cityOverlook": "assets/images/common/bg_city_overlook.webp",
   "medical": "assets/images/common/bg_medical.webp",
   "cafeteria": "assets/images/common/bg_cafeteria.webp",
-  "commandRoom": "assets/images/common/bg_command_room_v1.png"
+  "commandRoom": "assets/images/common/bg_command_room_v1.png",
+  "smallcraft": "assets/images/common/bg_smallcraft_v2.png"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1480,9 +1481,10 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドイン15",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■小型艇内(1)フェイドイン15",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "smallcraft",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -2062,9 +2064,10 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■小型艇内(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "smallcraft",
    "fx": "fadechange",
    "fadeMs": 1000
   },
