@@ -104,7 +104,9 @@
   "luoHouse": "assets/images/common/bg_luo_house_anime_v1.webp",
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
-  "shower": "assets/images/common/bg_shower_anime_v1.webp"
+  "shower": "assets/images/common/bg_shower_anime_v1.webp",
+  "burenjo": "assets/images/common/bg_burenjo_v5.webp",
+  "greatHall": "assets/images/common/bg_great_hall_v5.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1028,9 +1030,9 @@
   },
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドイン15",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "武連場フェイドイン15",
+   "label": "武連場",
+   "bg": "burenjo",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -1116,9 +1118,9 @@
   },
   {
    "t": "scene",
-   "tx": "執務室フェイドチェンジ15",
-   "label": "執務室",
-   "bg": "office",
+   "tx": "大広間フェイドチェンジ15",
+   "label": "大広間",
+   "bg": "greatHall",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1340,9 +1342,9 @@
   },
   {
    "t": "scene",
-   "tx": "執務室フェイドチェンジ10",
-   "label": "執務室",
-   "bg": "office",
+   "tx": "大広間フェイドチェンジ10",
+   "label": "大広間",
+   "bg": "greatHall",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1392,9 +1394,9 @@
   },
   {
    "t": "scene",
-   "tx": "執務室フェイドチェンジ10",
-   "label": "執務室",
-   "bg": "office",
+   "tx": "大広間フェイドチェンジ10",
+   "label": "大広間",
+   "bg": "greatHall",
    "fx": "fadechange",
    "fadeMs": 1000
   },
