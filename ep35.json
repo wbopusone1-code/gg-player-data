@@ -85,7 +85,8 @@
   "ancestorDeck": "assets/images/common/bg_hangar_tall_anime_v1.png",
   "blueHull": "assets/images/common/bg_blue_hull_anime_v2.webp",
   "bar": "assets/images/common/bg_bar_anime_v1.png",
-  "stage": "assets/images/common/bg_stage_anime_v4.png"
+  "stage": "assets/images/common/bg_stage_anime_v4.png",
+  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1445,9 +1446,10 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■マトリックスブリッジ(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "matrixBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
