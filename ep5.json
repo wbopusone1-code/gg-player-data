@@ -103,7 +103,8 @@
   "auricular": "assets/images/common/ms_auric_0.webp",
   "sledge": "assets/images/common/b_gs.webp",
   "behind": "assets/images/common/b_gb02.webp",
-  "matrix": "assets/images/common/odysseia.webp"
+  "matrix": "assets/images/common/odysseia.webp",
+  "smallShip": "assets/images/common/ship_small_v5.webp"
  },
  "msReady": {
   "burgundy": "assets/images/common/ms_bourgogne_3.webp",
@@ -124,7 +125,8 @@
   "auricular": "アーリキュラー",
   "sledge": "スレッジ",
   "behind": "ビハインド",
-  "matrix": "マトリックス"
+  "matrix": "マトリックス",
+  "smallShip": "小型艦"
  },
  "figures": {
   "euniceFull": "assets/images/common/t_eunice03.webp",
@@ -1688,6 +1690,12 @@
    "slot": 1
   },
   {
+   "t": "ms",
+   "ms": "smallShip",
+   "tx": "小型艦",
+   "size": "ship"
+  },
+  {
    "t": "say",
    "sp": "キャロライン",
    "tx": "各人、第二戦闘配備！　向こうの動きは！？",
@@ -1716,6 +1724,11 @@
    "sp": "キャロライン",
    "tx": "・・・わかったわ。ソードケインと、ヴォーテックスの発進準備",
    "slot": 2
+  },
+  {
+   "t": "msclear",
+   "ms": "smallShip",
+   "tx": "小型艦消す"
   },
   {
    "t": "scene",
