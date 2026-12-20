@@ -73,7 +73,9 @@
   "factoryCityNight": "assets/images/common/bg_factory_city_night.webp",
   "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp",
   "factoryInterior": "assets/images/common/bg_factory_interior_v3.webp",
-  "hideout": "assets/images/common/bg_ecclesia_hideout_author_anime_v2.webp"
+  "hideout": "assets/images/common/bg_ecclesia_hideout_author_anime_v2.webp",
+  "jeepInterior": "assets/images/common/bg_jeep_interior_v1.png",
+  "slumWatchtower": "assets/images/common/bg_slum_watchtower_v4.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1043,9 +1045,10 @@
   },
   {
    "t": "scene",
-   "tx": "工業都市フェイドチェンジ15",
+   "tx": "工業都市■車内(1)フェイドチェンジ15",
    "label": "工業都市",
    "bg": "factoryCityNight",
+   "frame": "jeepInterior",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -2172,9 +2175,10 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ15",
+   "tx": "市街■車内(1)フェイドチェンジ15",
    "label": "市街",
    "bg": "cityStreet",
+   "frame": "jeepInterior",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -2318,9 +2322,9 @@
   },
   {
    "t": "scene",
-   "tx": "工業地帯フェイドチェンジ10",
-   "label": "工業地帯",
-   "bg": "industrial",
+   "tx": "貧民街監視塔フェイドチェンジ10",
+   "label": "貧民街監視塔",
+   "bg": "slumWatchtower",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2393,9 +2397,10 @@
   },
   {
    "t": "scene",
-   "tx": "工業地帯フェイドチェンジ10",
+   "tx": "工業地帯■車内(1)フェイドチェンジ10",
    "label": "工業地帯",
    "bg": "industrial",
+   "frame": "jeepInterior",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2451,9 +2456,9 @@
   },
   {
    "t": "scene",
-   "tx": "工業地帯フェイドチェンジ10",
-   "label": "工業地帯",
-   "bg": "industrial",
+   "tx": "貧民街監視塔フェイドチェンジ10",
+   "label": "貧民街監視塔",
+   "bg": "slumWatchtower",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2630,9 +2635,10 @@
   },
   {
    "t": "scene",
-   "tx": "工業地帯フェイドチェンジ10",
+   "tx": "工業地帯■車内(1)フェイドチェンジ10",
    "label": "工業地帯",
    "bg": "industrial",
+   "frame": "jeepInterior",
    "fx": "fadechange",
    "fadeMs": 1000
   },
