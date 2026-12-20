@@ -85,7 +85,8 @@
   "ancestorDeck": "assets/images/common/bg_hangar_tall_anime_v1.png",
   "blueHull": "assets/images/common/bg_blue_hull_anime_v2.webp",
   "bar": "assets/images/common/bg_bar_anime_v1.png",
-  "stage": "assets/images/common/bg_stage_anime_v4.png"
+  "stage": "assets/images/common/bg_stage_anime_v4.png",
+  "virtualConference": "assets/images/common/bg_virtual_conference_anime_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -100,8 +101,8 @@
   "fencer": "assets/images/common/ms_fencer.webp",
   "crossbow": "assets/images/common/ms_crossbow_0.webp",
   "auricular": "assets/images/common/ms_auric_0.webp",
-  "sledge": "assets/images/common/b_burgundy.webp",
-  "behind": "assets/images/common/b_burgundy.webp",
+  "sledge": "assets/images/common/b_gs.webp",
+  "behind": "assets/images/common/b_gb02.webp",
   "matrix": "assets/images/common/odysseia.webp"
  },
  "msReady": {
@@ -367,18 +368,18 @@
   },
   "影Ａ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_mobcoat.webp",
-   "icon": "assets/images/common/i_mobcoat.webp"
+   "img": "assets/images/common/b_fixer1.webp",
+   "icon": "assets/images/common/i_fixer101.webp"
   },
   "影Ｂ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_specialforces.webp",
-   "icon": "assets/images/common/i_specialforces.webp"
+   "img": "assets/images/common/b_fixer2.webp",
+   "icon": "assets/images/common/i_fixer201.webp"
   },
   "影Ｃ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_officer.webp",
-   "icon": "assets/images/common/i_officer.webp"
+   "img": "assets/images/common/b_fixer3.webp",
+   "icon": "assets/images/common/i_fixer303.webp"
   },
   "ザカリア": {
    "shade": "#8a8a8a",
@@ -863,9 +864,9 @@
   },
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドチェンジ15",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "仮想会議室フェイドチェンジ15",
+   "label": "仮想会議室",
+   "bg": "virtualConference",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1452,9 +1453,9 @@
   },
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドチェンジ15",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "仮想会議室フェイドチェンジ15",
+   "label": "仮想会議室",
+   "bg": "virtualConference",
    "fx": "fadechange",
    "fadeMs": 1500
   },
