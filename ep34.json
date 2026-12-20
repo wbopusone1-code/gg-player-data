@@ -105,7 +105,8 @@
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
-  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp"
+  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp",
+  "cellDoor": "assets/images/common/bg_cell_door_v1.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1415,9 +1416,9 @@
   },
   {
    "t": "scene",
-   "tx": "艦内廊下フェイドチェンジ15",
-   "label": "艦内廊下",
-   "bg": "corridor",
+   "tx": "独房外フェイドチェンジ15",
+   "label": "独房外",
+   "bg": "cellDoor",
    "fx": "fadechange",
    "fadeMs": 1500
   },
