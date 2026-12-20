@@ -104,7 +104,8 @@
   "luoHouse": "assets/images/common/bg_luo_house_anime_v1.webp",
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
-  "shower": "assets/images/common/bg_shower_anime_v1.webp"
+  "shower": "assets/images/common/bg_shower_anime_v1.webp",
+  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -986,9 +987,10 @@
   },
   {
    "t": "scene",
-   "tx": "ブリッジフェイドイン15",
-   "label": "ブリッジ",
-   "bg": "bridge",
+   "tx": "洋上艦■マトリックスブリッジ(1)フェイドイン15",
+   "label": "洋上艦",
+   "bg": "shipsSea",
+   "frame": "matrixBridge",
    "fx": "fadein",
    "fadeMs": 1500
   },
