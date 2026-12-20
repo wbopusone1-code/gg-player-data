@@ -105,7 +105,8 @@
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
-  "officeInterior": "assets/images/common/bg_office_v2.webp"
+  "officeInterior": "assets/images/common/bg_office_v2.webp",
+  "cargo": "assets/images/common/bg_cargo_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -971,8 +972,9 @@
   },
   {
    "t": "scene",
-   "tx": "ドックフェイドイン15",
-   "label": "ドック",
+   "tx": "カーゴ内フェイドイン15",
+   "label": "カーゴ内",
+   "bg": "cargo",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -1579,8 +1581,9 @@
   },
   {
    "t": "scene",
-   "tx": "ドックフェイドチェンジ15",
-   "label": "ドック",
+   "tx": "カーゴ内フェイドチェンジ15",
+   "label": "カーゴ内",
+   "bg": "cargo",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1681,8 +1684,9 @@
   },
   {
    "t": "scene",
-   "tx": "ドックフェイドチェンジ10",
-   "label": "ドック",
+   "tx": "カーゴ内フェイドチェンジ10",
+   "label": "カーゴ内",
+   "bg": "cargo",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1754,8 +1758,9 @@
   },
   {
    "t": "scene",
-   "tx": "ドックフェイドチェンジ15",
-   "label": "ドック",
+   "tx": "カーゴ内フェイドチェンジ15",
+   "label": "カーゴ内",
+   "bg": "cargo",
    "fx": "fadechange",
    "fadeMs": 1500
   },
