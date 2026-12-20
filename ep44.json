@@ -105,7 +105,8 @@
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
-  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp"
+  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp",
+  "loghouse": "assets/images/common/bg_loghouse_v1.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1150,9 +1151,9 @@
   },
   {
    "t": "scene",
-   "tx": "自室フェイドチェンジ15",
-   "label": "アベルの自室",
-   "bg": "room",
+   "tx": "ログハウスフェイドチェンジ15",
+   "label": "ログハウス",
+   "bg": "loghouse",
    "fx": "fadechange",
    "fadeMs": 1500
   },
