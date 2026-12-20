@@ -104,7 +104,8 @@
   "luoHouse": "assets/images/common/bg_luo_house_anime_v1.webp",
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
-  "shower": "assets/images/common/bg_shower_anime_v1.webp"
+  "shower": "assets/images/common/bg_shower_anime_v1.webp",
+  "lab": "assets/images/common/bg_lab_v2.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -912,9 +913,9 @@
   },
   {
    "t": "scene",
-   "tx": "医務室フェイドチェンジ15",
-   "label": "医務室",
-   "bg": "medical",
+   "tx": "研究室フェイドチェンジ15",
+   "label": "研究室",
+   "bg": "lab",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1068,9 +1069,9 @@
   },
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドチェンジ15",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "研究室フェイドチェンジ15",
+   "label": "研究室",
+   "bg": "lab",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1661,9 +1662,9 @@
   },
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドチェンジ15",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "研究室フェイドチェンジ15",
+   "label": "研究室",
+   "bg": "lab",
    "fx": "fadechange",
    "fadeMs": 1500
   },
