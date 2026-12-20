@@ -80,8 +80,8 @@
   "fencer": "assets/images/common/ms_fencer.webp",
   "crossbow": "assets/images/common/ms_crossbow_0.webp",
   "auricular": "assets/images/common/ms_auric_0.webp",
-  "sledge": "assets/images/common/b_burgundy.webp",
-  "behind": "assets/images/common/b_burgundy.webp",
+  "sledge": "assets/images/common/b_gs.webp",
+  "behind": "assets/images/common/b_gb02.webp",
   "matrix": "assets/images/common/odysseia.webp",
   "caradbolg": "assets/images/common/b_caradob.webp",
   "caradcolg": "assets/images/common/b_caradoc.webp"
@@ -351,18 +351,18 @@
   },
   "影Ａ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_mobcoat.webp",
-   "icon": "assets/images/common/i_mobcoat.webp"
+   "img": "assets/images/common/b_fixer1.webp",
+   "icon": "assets/images/common/i_fixer101.webp"
   },
   "影Ｂ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_specialforces.webp",
-   "icon": "assets/images/common/i_specialforces.webp"
+   "img": "assets/images/common/b_fixer2.webp",
+   "icon": "assets/images/common/i_fixer201.webp"
   },
   "影Ｃ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_officer.webp",
-   "icon": "assets/images/common/i_officer.webp"
+   "img": "assets/images/common/b_fixer3.webp",
+   "icon": "assets/images/common/i_fixer303.webp"
   },
   "ザカリア": {
    "shade": "#8a8a8a",
