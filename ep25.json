@@ -70,7 +70,8 @@
   "forest2": "assets/images/common/bg_forest2_author_anime_v2.webp",
   "forestNight": "assets/images/common/bg_forest_night.webp",
   "factoryNight": "assets/images/common/bg_factory_night.webp",
-  "factoryCityNight": "assets/images/common/bg_factory_city_night.webp"
+  "factoryCityNight": "assets/images/common/bg_factory_city_night.webp",
+  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -2017,9 +2018,10 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ15",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■マトリックスブリッジ(1)フェイドチェンジ15",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "matrixBridge",
    "fx": "fadechange",
    "fadeMs": 1500
   },
