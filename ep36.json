@@ -2698,7 +2698,8 @@
    "t": "say",
    "sp": "影",
    "tx": "・・・",
-   "voice": true
+   "voice": true,
+   "art": "影Ｃ"
   },
   {
    "t": "fx",
