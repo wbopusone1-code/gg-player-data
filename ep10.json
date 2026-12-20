@@ -65,7 +65,8 @@
   "cityStreet": "assets/images/common/bg_city_street.webp",
   "cityOverlook": "assets/images/common/bg_city_overlook.webp",
   "medical": "assets/images/common/bg_medical.webp",
-  "cafeteria": "assets/images/common/bg_cafeteria.webp"
+  "cafeteria": "assets/images/common/bg_cafeteria.webp",
+  "demo": "assets/images/common/bg_demo_silhouette_v1.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -690,9 +691,10 @@
   },
   {
    "t": "scene",
-   "tx": "セツルメント市街フェイドイン15",
+   "tx": "セツルメント市街■デモ(1)フェイドイン15",
    "label": "セツルメント市街",
    "bg": "city",
+   "frame": "demo",
    "fx": "fadein",
    "fadeMs": 1500
   },
