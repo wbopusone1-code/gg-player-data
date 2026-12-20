@@ -1161,8 +1161,9 @@
   },
   {
    "t": "scene",
-   "tx": "ドックフェイドチェンジ15",
-   "label": "ドック",
+   "tx": "出撃前ハンガーフェイドチェンジ15",
+   "label": "出撃前ハンガー",
+   "bg": "launchHangar",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -2050,9 +2051,10 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■マトリックスブリッジ(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "matrixBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2168,9 +2170,10 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■マトリックスブリッジ(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "matrixBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
