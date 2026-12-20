@@ -70,7 +70,8 @@
   "forest2": "assets/images/common/bg_forest2_author_anime_v2.webp",
   "forestNight": "assets/images/common/bg_forest_night.webp",
   "factoryNight": "assets/images/common/bg_factory_night.webp",
-  "factoryCityNight": "assets/images/common/bg_factory_city_night.webp"
+  "factoryCityNight": "assets/images/common/bg_factory_city_night.webp",
+  "forest3": "assets/images/common/bg_forest3_author_anime_v2.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -85,8 +86,8 @@
   "fencer": "assets/images/common/ms_fencer.webp",
   "crossbow": "assets/images/common/ms_crossbow_0.webp",
   "auricular": "assets/images/common/ms_auric_0.webp",
-  "sledge": "assets/images/common/b_burgundy.webp",
-  "behind": "assets/images/common/b_burgundy.webp",
+  "sledge": "assets/images/common/b_gs.webp",
+  "behind": "assets/images/common/b_gb02.webp",
   "matrix": "assets/images/common/odysseia.webp"
  },
  "msReady": {
@@ -352,18 +353,18 @@
   },
   "影Ａ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_mobcoat.webp",
-   "icon": "assets/images/common/i_mobcoat.webp"
+   "img": "assets/images/common/b_fixer1.webp",
+   "icon": "assets/images/common/i_fixer101.webp"
   },
   "影Ｂ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_specialforces.webp",
-   "icon": "assets/images/common/i_specialforces.webp"
+   "img": "assets/images/common/b_fixer2.webp",
+   "icon": "assets/images/common/i_fixer201.webp"
   },
   "影Ｃ": {
    "shade": "#8a8a8a",
-   "img": "assets/images/common/b_officer.webp",
-   "icon": "assets/images/common/i_officer.webp"
+   "img": "assets/images/common/b_fixer3.webp",
+   "icon": "assets/images/common/i_fixer303.webp"
   },
   "ザカリア": {
    "shade": "#8a8a8a",
@@ -956,9 +957,9 @@
   },
   {
    "t": "scene",
-   "tx": "森林フェイドチェンジ15",
-   "label": "森林",
-   "bg": "forest1",
+   "tx": "森林3フェイドチェンジ15",
+   "label": "森林3",
+   "bg": "forest3",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1135,9 +1136,9 @@
   },
   {
    "t": "scene",
-   "tx": "森林2フェイドチェンジ15",
-   "label": "森林2",
-   "bg": "forest2",
+   "tx": "森林3フェイドチェンジ15",
+   "label": "森林3",
+   "bg": "forest3",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1511,9 +1512,9 @@
   },
   {
    "t": "scene",
-   "tx": "森林2フェイドチェンジ15",
-   "label": "森林2",
-   "bg": "forest2",
+   "tx": "森林3フェイドチェンジ15",
+   "label": "森林3",
+   "bg": "forest3",
    "fx": "fadechange",
    "fadeMs": 1500
   },
