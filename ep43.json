@@ -104,7 +104,9 @@
   "luoHouse": "assets/images/common/bg_luo_house_anime_v1.webp",
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
-  "shower": "assets/images/common/bg_shower_anime_v1.webp"
+  "shower": "assets/images/common/bg_shower_anime_v1.webp",
+  "mansionWindow": "assets/images/common/bg_mansion_window_v4.webp",
+  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1232,9 +1234,9 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■マトリックスブリッジ(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "frame": "matrixBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1526,9 +1528,9 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■マトリックスブリッジ(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "frame": "matrixBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1626,9 +1628,9 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ10",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "敵艦ブリッジフェイドチェンジ10",
+   "label": "敵艦ブリッジ",
+   "bg": "enemyBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1719,9 +1721,9 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■マトリックスブリッジ(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "frame": "matrixBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1919,9 +1921,9 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■マトリックスブリッジ(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "frame": "matrixBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2518,9 +2520,9 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "宇宙■マトリックスブリッジ(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "frame": "matrixBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2921,9 +2923,9 @@
   },
   {
    "t": "scene",
-   "tx": "自室フェイドチェンジ15",
-   "label": "アベルの自室",
-   "bg": "room",
+   "tx": "宇宙■豪邸の窓(1)フェイドチェンジ15",
+   "label": "宇宙",
+   "frame": "mansionWindow",
    "fx": "fadechange",
    "fadeMs": 1500
   },
