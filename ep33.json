@@ -66,7 +66,8 @@
   "cityOverlook": "assets/images/common/bg_city_overlook.webp",
   "medical": "assets/images/common/bg_medical.webp",
   "cafeteria": "assets/images/common/bg_cafeteria.webp",
-  "ancestorDeck": "assets/images/common/bg_hangar_tall_anime_v1.png"
+  "ancestorDeck": "assets/images/common/bg_hangar_tall_anime_v1.png",
+  "simulator": "assets/images/common/bg_simulator_v1.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1070,9 +1071,9 @@
   },
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドチェンジ15",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "シミュレーター内フェイドチェンジ15",
+   "label": "シミュレーター内",
+   "bg": "simulator",
    "fx": "fadechange",
    "fadeMs": 1500
   },
