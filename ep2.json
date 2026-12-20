@@ -322,6 +322,11 @@
    "shade": "#4c4c4c",
    "img": "assets/images/common/b_ecclesiamob.webp",
    "icon": "assets/images/common/i_ecclesiamob.webp"
+  },
+  "赤パイロット": {
+   "shade": "#4c4c4c",
+   "img": "assets/images/common/b_mobpilot.webp",
+   "icon": "assets/images/common/i_mobpilot.webp"
   }
  },
  "entries": [
@@ -889,7 +894,8 @@
    "t": "say",
    "sp": "兵士",
    "tx": "うっひょー、戦争でもおっぱじめんの？　たかだかバルバロイ相手にスザク１２機かよ",
-   "slot": 1
+   "slot": 1,
+   "art": "赤パイロット"
   },
   {
    "t": "say",
@@ -901,7 +907,8 @@
    "t": "say",
    "sp": "兵士",
    "tx": "ま、いいじゃん。俺たちこれで、のんびりＴＶでも観られるって事で・・・",
-   "slot": 1
+   "slot": 1,
+   "art": "赤パイロット"
   },
   {
    "t": "say",
@@ -913,7 +920,8 @@
    "t": "say",
    "sp": "兵士",
    "tx": "あ、あれ？　・・・映り悪いな",
-   "slot": 1
+   "slot": 1,
+   "art": "赤パイロット"
   },
   {
    "t": "say",
@@ -925,7 +933,8 @@
    "t": "say",
    "sp": "兵士",
    "tx": "違う・・・",
-   "slot": 1
+   "slot": 1,
+   "art": "赤パイロット"
   },
   {
    "t": "say",
@@ -937,7 +946,8 @@
    "t": "say",
    "sp": "兵士",
    "tx": "バルバロイの連中、ふざけてやがるぜ",
-   "slot": 1
+   "slot": 1,
+   "art": "赤パイロット"
   },
   {
    "t": "scene",
