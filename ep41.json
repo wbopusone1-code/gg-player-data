@@ -105,7 +105,8 @@
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
-  "burenjo": "assets/images/common/bg_burenjo_v5.webp"
+  "burenjo": "assets/images/common/bg_burenjo_v5.webp",
+  "controlTower": "assets/images/common/bg_control_tower_v1.png"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1517,9 +1518,10 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ10",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "宇宙■管制塔(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "controlTower",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1576,9 +1578,10 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ10",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "宇宙■管制塔(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "controlTower",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1649,9 +1652,10 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ10",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "宇宙■管制塔(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "controlTower",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1742,9 +1746,10 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ10",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "宇宙■管制塔(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "controlTower",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1958,9 +1963,10 @@
   },
   {
    "t": "scene",
-   "tx": "セグメント司令室フェイドチェンジ10",
-   "label": "セグメント司令室",
-   "bg": "command",
+   "tx": "宇宙■管制塔(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "controlTower",
    "fx": "fadechange",
    "fadeMs": 1000
   },
