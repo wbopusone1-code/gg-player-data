@@ -67,7 +67,8 @@
   "odysseia": "assets/images/common/odysseia.webp",
   "suzaku": "assets/images/ep2/b_suzaku02.webp",
   "zangai": "assets/images/common/ef_zangai_arm.webp",
-  "swordcane_ready": "assets/images/common/swordcane_ready.webp"
+  "swordcane_ready": "assets/images/common/swordcane_ready.webp",
+  "smallShip": "assets/images/common/ship_small_v5.webp"
  },
  "msReady": {
   "burgundy": "assets/images/common/ms_bourgogne_3.webp",
@@ -82,7 +83,8 @@
   "odysseia": "オデッセイア",
   "suzaku": "スザク",
   "zangai": "残骸",
-  "swordcane_ready": "ソードケイン(構え)"
+  "swordcane_ready": "ソードケイン(構え)",
+  "smallShip": "小型艦"
  },
  "figures": {
   "euniceFull": "assets/images/common/t_eunice03.webp",
@@ -1740,6 +1742,18 @@
    "sp": "キャロライン",
    "tx": "もう一度言うわ。８分で全機を撃破して艦へと戻って",
    "slot": 1
+  },
+  {
+   "t": "scene",
+   "tx": "宇宙",
+   "label": "宇宙",
+   "bg": "space"
+  },
+  {
+   "t": "ms",
+   "ms": "smallShip",
+   "tx": "小型艦",
+   "size": "ship"
   },
   {
    "t": "scene",
