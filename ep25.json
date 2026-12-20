@@ -72,7 +72,8 @@
   "factoryNight": "assets/images/common/bg_factory_night.webp",
   "factoryCityNight": "assets/images/common/bg_factory_city_night.webp",
   "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp",
-  "factoryInterior": "assets/images/common/bg_factory_interior_v3.webp"
+  "factoryInterior": "assets/images/common/bg_factory_interior_v3.webp",
+  "hideout": "assets/images/common/bg_ecclesia_hideout_author_anime_v2.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -2687,9 +2688,9 @@
   },
   {
    "t": "scene",
-   "tx": "自室フェイドチェンジ15",
-   "label": "アベルの自室",
-   "bg": "room",
+   "tx": "アジトフェイドチェンジ15",
+   "label": "アジト",
+   "bg": "hideout",
    "fx": "fadechange",
    "fadeMs": 1500
   },
