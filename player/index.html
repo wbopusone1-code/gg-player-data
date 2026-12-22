@@ -1344,7 +1344,7 @@
        1枚目(a)=左、2枚目(b)=右、3枚目(c)=中央。オフセットは要素自身の幅・高さに対する%。
        どれかが消えても残りは再配置しない（px/py と slot がそのまま定位置を決める） */
     var MS_SLOT_OFFSET = { a: [-52, 0], b: [52, 0], c: [0, 0] };
-    function msSlotOff(item) { return (item.slot && MS_SLOT_OFFSET[item.slot]) || [0, 0]; }
+    function msSlotOff(item) { if (!item.slot && item._pairLeft) return MS_SLOT_OFFSET.a; return (item.slot && MS_SLOT_OFFSET[item.slot]) || [0, 0]; }
     function msRestPos(item) {
       var x = item.px || 0, y = item.py || 0;
       if (item.zoom && item.move && !item.pass && item.enter !== 'fall') { var d = MOVE_DELTA[item.move.dir] || [0, 0]; x += d[0]; y += d[1]; }
@@ -1363,7 +1363,7 @@
     function activeMs(i) {
       var items = [];
       function addMs(e, at) {
-        var item = { ms: e.ms, size: e.size, enter: e.enter, bright: (typeof e.bright === 'number') ? e.bright : null, boomPose: e.boomPose, pose: e.pose, at: at, move: e.move || null, move2: e.move2 || null, anchorBR: !!e.anchorBR,
+        var item = { ms: e.ms, size: e.size, enter: e.enter || ((!e.move && !e.zoom && !e.pass && !e.scroll && !e.anchorBR) ? (e.slot === 'b' ? 'sideR' : e.slot === 'c' ? 'below' : 'side') : null), bright: (typeof e.bright === 'number') ? e.bright : null, boomPose: e.boomPose, pose: e.pose, at: at, move: e.move || null, move2: e.move2 || null, anchorBR: !!e.anchorBR,
           unit: e.unit || null, zoom: e.zoom || null, scale: (typeof e.scale === 'number') ? e.scale : (typeof e.grow === 'number' ? e.grow : null),
           growAnim: !!e.grow && !!e.fadeMs && !e.fadechange, fadechange: !!e.fadechange, fadeFrom: null, fadeMs: e.fadeMs || null, dur: e.dur || null, px: 0, py: 0, moveAnim: null, slot: e.slot || null };
         // 絵の規則（名前では決めない）: 明度指定のある絵（シルエット）は実体の絵と
@@ -1523,14 +1523,23 @@
           }
         });
       }
-      if (cur && cur.t === 'msclear') items = items.filter(function (m) { return m.ms !== cur.ms || (cur.unit && m.unit !== cur.unit) || (cur.slot && (m.slot || null) !== cur.slot); });
-      if (cur && (cur.t === 'picclear' || cur.t === 'msallclear' || cur.t === 'allclear')) items = [];
+      if (cur && cur.t === 'msclear') {
+        items.forEach(function (m) { if (!(m.ms !== cur.ms || (cur.unit && m.unit !== cur.unit) || (cur.slot && (m.slot || null) !== cur.slot))) transient.push({ ms: m.ms, size: m.size, enter: null, bright: m.bright, boomPose: false, pose: m.pose, at: i, move: null, anchorBR: m.anchorBR, fadeout: true, exitSlide: (m.slot === 'b' ? 1 : -1), unit: m.unit || null, slot: m.slot || null, _pairLeft: m._pairLeft, scale: m.scale || null, px: m.px || 0, py: m.py || 0 }); });
+        items = items.filter(function (m) { return m.ms !== cur.ms || (cur.unit && m.unit !== cur.unit) || (cur.slot && (m.slot || null) !== cur.slot); });
+      }
+      if (cur && (cur.t === 'picclear' || cur.t === 'msallclear' || cur.t === 'allclear')) {
+        items.forEach(function (m) { transient.push({ ms: m.ms, size: m.size, enter: null, bright: m.bright, boomPose: false, pose: m.pose, at: i, move: null, anchorBR: m.anchorBR, fadeout: true, exitSlide: (m.slot === 'b' ? 1 : -1), unit: m.unit || null, slot: m.slot || null, _pairLeft: m._pairLeft, scale: m.scale || null, px: m.px || 0, py: m.py || 0 }); });
+        items = [];
+      }
       if (cur && cur.t === 'boom') {
         destroying = destroyTarget(cur);
         if (!destroying && cur.shatter) destroying = { ms: cur.shatter, size: 'big', bright: null, boomPose: false, pose: null, at: i, px: 0, py: 0 };
         if (destroying) { destroyKind = 'shatter'; removeOne(destroying); }
       }
       if (cur && cur.t === 'scene') items = [];
+      // 2枚表示: □(slot無し)=1枚目左、□□(slot b)=2枚目右。単独の□は中央のまま
+      var hasB = items.some(function (m) { return m.slot === 'b'; });
+      items.forEach(function (m) { m._pairLeft = hasB && !m.slot && !m.anchorBR; });
       return { items: items, destroying: destroying, destroyKind: destroyKind, transient: transient };
     }
     /* 全身図も機体も同じ「絵」: 状態は activeMs が同一の経路で管理する（全身図は stageFigures） */
@@ -2267,6 +2276,8 @@
       }
       var frames = enter === 'side'
         ? [{ transform: 'translateX(-60vw)' }, { transform: 'translateX(0px)' }]
+        : enter === 'sideR'
+          ? [{ transform: 'translateX(60vw)' }, { transform: 'translateX(0px)' }]
         : enter === 'below'
           ? [{ transform: 'translateY(50vh)' }, { transform: 'translateY(0px)' }]
           : [{ transform: 'scale(0.2)' }, { transform: 'scale(1)' }];
@@ -3256,7 +3267,8 @@
             var bfF = brightCss(item.bright); if (bfF) fImg.style.filter = bfF;
             layer3El.appendChild(fImg);
             if (!reducedMotion() && typeof fImg.animate === 'function') {
-              fImg.animate([{ opacity: '1' }, { opacity: '0' }], { duration: 600, easing: 'ease-out', fill: 'forwards' });
+              if (item.exitSlide) fImg.animate([{ transform: fImg.style.transform }, { transform: fImg.style.transform + ' translateX(' + (item.exitSlide * 70) + 'vw)' }], { duration: 550, easing: 'ease-in', fill: 'forwards' });
+              else fImg.animate([{ opacity: '1' }, { opacity: '0' }], { duration: 600, easing: 'ease-out', fill: 'forwards' });
             }
             return;
           }
@@ -3277,6 +3289,7 @@
           layer3El.appendChild(pImg);
           if (item.ms === 'swordcane_ready') caneStageEl = pImg;
           animateMsMove(pImg, item);
+          if (item.at === idx && item.enter && !item.move) animateMsEnter(pImg, item.enter);
         });
         if (e && e.t === 'boom' && !msState.destroying) { var bWrap = makeExplosion(!!e.big, false); layer3El.appendChild(bWrap); animateFxMove(bWrap, e.move, ''); }
         // 効果としての機体爆発（●ボルドー(爆発)等）: 舞台の機体エントリとは別に、
