@@ -103,7 +103,8 @@
   "auricular": "assets/images/common/ms_auric_0.webp",
   "sledge": "assets/images/common/b_burgundy.webp",
   "behind": "assets/images/common/b_burgundy.webp",
-  "matrix": "assets/images/common/odysseia.webp"
+  "matrix": "assets/images/common/odysseia.webp",
+  "vortexFlight2": "assets/images/common/vortex_flight2_v1.png"
  },
  "msReady": {
   "burgundy": "assets/images/common/ms_bourgogne_3.webp",
@@ -124,7 +125,8 @@
   "auricular": "アーリキュラー",
   "sledge": "スレッジ",
   "behind": "ビハインド",
-  "matrix": "マトリックス"
+  "matrix": "マトリックス",
+  "vortexFlight2": "ヴォーテックス(飛行形態2)"
  },
  "figures": {
   "euniceFull": "assets/images/common/t_eunice03.webp",
@@ -1751,8 +1753,8 @@
   },
   {
    "t": "ms",
-   "ms": "vortex",
-   "tx": "ヴォーテックス"
+   "ms": "vortexFlight2",
+   "tx": "ヴォーテックス(飛行形態2)"
   },
   {
    "t": "ms",
