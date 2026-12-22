@@ -1062,9 +1062,9 @@
   },
   {
    "t": "title",
-   "tx": "幻影に踊る — dances in a illusion —",
+   "tx": "幻影に踊る — dances in an illusion —",
    "txJa": "幻影に踊る",
-   "txEn": "dances in a illusion"
+   "txEn": "dances in an illusion"
   },
   {
    "t": "scene",
@@ -1412,6 +1412,7 @@
    "t": "scene",
    "tx": "艦内廊下フェイドチェンジ10",
    "label": "艦内廊下",
+   "bg": "corridor",
    "fx": "fadechange",
    "fadeMs": 1000
   },
