@@ -116,7 +116,8 @@
   "saturos": "assets/images/common/ms_saturos_0.webp",
   "fa_sledge": "assets/images/common/ms_gsfa.webp",
   "workmachine": "assets/images/common/b_burgundy.webp",
-  "proto_g": "assets/images/common/b_burgundy.webp"
+  "proto_g": "assets/images/common/b_burgundy.webp",
+  "vortexFlightFront": "assets/images/common/vortex_flight_front_v1.png"
  },
  "msReady": {
   "burgundy": "assets/images/common/ms_bourgogne_3.webp",
@@ -150,7 +151,8 @@
   "saturos": "サテュロス",
   "fa_sledge": "ＦＡスレッジ",
   "workmachine": "作業用マシン",
-  "proto_g": "プロトＧ"
+  "proto_g": "プロトＧ",
+  "vortexFlightFront": "ヴォーテックス(飛行形態正面)"
  },
  "figures": {
   "euniceFull": "assets/images/common/t_eunice03.webp",
@@ -1859,8 +1861,8 @@
   },
   {
    "t": "ms",
-   "ms": "vortex",
-   "tx": "ヴォーテックス"
+   "ms": "vortexFlightFront",
+   "tx": "ヴォーテックス(飛行形態正面)"
   },
   {
    "t": "say",
