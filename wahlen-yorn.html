@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v90 -->
+<!-- ヴェーレンヨルン v91 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -41,9 +41,9 @@
   .gearbtn svg{width:21px;height:21px;fill:currentColor;}
   .gearbtn:active{transform:translateY(1px);}
   /* ===== エリア表示＋歯車（メイン画面内の右上、v51） ===== */
-  .scene .areabar{position:absolute;right:6px;top:6px;z-index:5;display:flex;align-items:center;gap:6px;
+  .scene .areabar{position:absolute;right:6px;top:6px;z-index:5;display:flex;align-items:center;gap:6px;max-width:calc(100% - 12px);
     background:rgba(10,14,18,.72);border:1px solid var(--line-soft);border-radius:8px;padding:3px 4px 3px 10px;}
-  .scene .areabar #hlText{font-size:13px;font-weight:700;color:#fff;
+  .scene .areabar #hlText{font-size:13px;font-weight:700;color:#fff;min-width:0;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .gearin{margin-left:auto;flex:0 0 auto;width:32px;height:32px;padding:0;
     display:flex;align-items:center;justify-content:center;background:var(--panel2);
@@ -2050,8 +2050,10 @@ function playJingle(name){
   setTimeout(function(){ if(bgmAudio)bgmAudio.volume=0.55; },j.dur);
  },wait);
 }
+function clampHp(){ if(G.maxhp>999)G.maxhp=999; if(G.hp>999)G.hp=999; if(G.hp>G.maxhp)G.hp=G.maxhp; } /* v91: 最大HP上限999 */
 function render(){
  if(!G)return;
+ clampHp(); /* v91: 旧セーブの四桁HPも999へ切り下げ */
  updateBGM(); /* v84 */
  autosaveTick();
  var _pf=G.area===0?(G.fromArea||1):G.area;
@@ -2062,7 +2064,7 @@ function render(){
  var mNow=manaNow();
  var spNow=G.spell?spellDef(G.spell):null;
  /* 1行ヘッダー：勇者型 レベル● 🪙〇〇 エリア名 ＋歯車（画面に常時表示） */
- if(hlEl)hlEl.textContent=(G.inDungeon?AREAS[G.area].dungeon:hereName());
+ if(hlEl)hlEl.textContent=(G.quest?questShort(G.quest)+"　":"")+(G.inDungeon?AREAS[G.area].dungeon:hereName()); /* v91: クエストはエリア表示の左 */
  statusEl.innerHTML=
   '<div class="typerow">'+TYPE_JP[G.type]+"　レベル"+G.lv+"</div>"+
   '<div class="hpblk"><span class="k" style="color:var(--red);font-size:15px;">♥</span>'+
@@ -2083,10 +2085,7 @@ function render(){
     "<span>🛡️ <b>"+equipDesc("shield",G.shield)+"</b></span>"+
     "<span>🥋 <b>"+equipDesc("armor",G.armor)+"</b></span>"+
     "<span>📦 <b>"+itemDispHtml()+"</b></span>"+
-    (spNow?("<span>🔮<b>"+spNow.name+"("+mNow+")</b></span>"):('<span class="dim">🔮 魔法なし</span>'))+"</div>"+
-  /* 受けているクエストは常時ここで確認できる（種類・対象・受けたエリア・報酬） */
-  (G.quest?('<div class="eqline"><span>📜 依頼：<b>'+escapeHtml(questLabel(G.quest))+"</b>"+
-    (G.quest.done?' <span class="cyan">達成！ 依頼所で報告</span>':' <span class="dim">報酬 '+G.quest.reward+"G</span>")+"</span></div>"):"");
+    (spNow?("<span>🔮<b>"+spNow.name+"("+mNow+")</b></span>"):('<span class="dim">🔮 魔法なし</span>'))+"</div>";
  drawScene();
 }
 
@@ -3559,6 +3558,13 @@ function questLabel(q){
  if(q.type==="spring")return "「"+SPRING_DEFS[q.target].name+"」の発見";
  if(q.type==="food")return AREAS[q.area].name+"の食料発見";
  return AREAS[q.area].dungeon+"の探索";
+}
+function questShort(q){ /* v91: エリア表示の左に出す短い形。達成で🏆️ */
+ var icon=q.done?"🏆️":"📜", b="B"+q.area;
+ if(q.type==="slay")return icon+b+q.target+"討伐";
+ if(q.type==="spring")return icon+b+SPRING_DEFS[q.target].name+"発見";
+ if(q.type==="food")return icon+b+"食料発見";
+ return icon+b+"探索";
 }
 function genQuest(){
  var area=(QCTX&&typeof QCTX.area==="number")?QCTX.area:(G.fromArea>=1?G.fromArea:1); /* 受けたエリア（出張案内人は出会った場所のエリア） */
@@ -5198,7 +5204,7 @@ function levelUp(){
  /* 自己啓発本：持っているとレベルアップ時に全能力の限界値が+1される。効果は表に出ないので告知もしない */
  if(hasItem("selfbook")){ STATS.forEach(function(s){ addCapBonus(s,1); }); }
  addCapBonus(pick(STATS),1); /* v76: レベルアップ時にランダムな能力1つの限界値+1（告知なし） */
- var hpg=Math.floor(eff("VIT")*0.3); G.maxhp+=hpg;
+ var hpg=Math.min(Math.floor(eff("VIT")*0.3),Math.max(0,999-G.maxhp)); G.maxhp+=hpg; clampHp(); /* v91: 最大HP999上限 */
  playJingle("levelup"); /* v86 */
  G._levelup=true; /* v56: レベルアップ画像を出す（次に歩くまで） */
  log("レベルアップ！ Lv"+G.lv+" になった。（最大HP+"+hpg+hidenNote+"）","good");
