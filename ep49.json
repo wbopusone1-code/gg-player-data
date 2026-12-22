@@ -166,7 +166,8 @@
   "saturos": "assets/images/common/ms_saturos_0.webp",
   "fa_sledge": "assets/images/common/ms_gsfa.webp",
   "workmachine": "assets/images/common/b_burgundy.webp",
-  "proto_g": "assets/images/common/b_burgundy.webp"
+  "proto_g": "assets/images/common/b_burgundy.webp",
+  "liegeCannon": "assets/images/common/liege_cannon_v2.png"
  },
  "msReady": {
   "burgundy": "assets/images/common/ms_bourgogne_3.webp",
@@ -200,7 +201,8 @@
   "saturos": "サテュロス",
   "fa_sledge": "ＦＡスレッジ",
   "workmachine": "作業用マシン",
-  "proto_g": "プロトＧ"
+  "proto_g": "プロトＧ",
+  "liegeCannon": "リアージュ砲"
  },
  "figures": {
   "euniceFull": "assets/images/common/t_eunice03.webp",
@@ -1125,7 +1127,7 @@
   {
    "t": "say",
    "sp": "ケネス",
-   "tx": "慌てんな。連中は慌てまくってる。本来なら防衛範疇になかったスポンサーを守らなきゃならねえからな",
+   "tx": "慌てんな。連中は慌てまくってる。本来なら防衛範囲になかったスポンサーを守らなきゃならねえからな",
    "slot": 1
   },
   {
@@ -1640,6 +1642,12 @@
    "tx": "アーバレスト"
   },
   {
+   "t": "ms",
+   "ms": "liegeCannon",
+   "tx": "リアージュ砲",
+   "slot": "b"
+  },
+  {
    "t": "say",
    "sp": "パーチ",
    "tx": "リアージュの操作はこっちでやる。基地の砲台はこの棟以外オートにしてくれ",
@@ -1813,6 +1821,12 @@
    "tx": "アーバレスト"
   },
   {
+   "t": "ms",
+   "ms": "liegeCannon",
+   "tx": "リアージュ砲",
+   "slot": "b"
+  },
+  {
    "t": "say",
    "sp": "パーチ",
    "tx": "ちぇっ、あとコンマ５秒早ければ勝ってたのにな",
@@ -1919,6 +1933,12 @@
    "tx": "アーバレスト"
   },
   {
+   "t": "ms",
+   "ms": "liegeCannon",
+   "tx": "リアージュ砲",
+   "slot": "b"
+  },
+  {
    "t": "say",
    "sp": "パーチ",
    "tx": "さすがに１対３は・・・。ッ！？",
@@ -1967,6 +1987,12 @@
    "t": "ms",
    "ms": "arbalest",
    "tx": "アーバレスト"
+  },
+  {
+   "t": "ms",
+   "ms": "liegeCannon",
+   "tx": "リアージュ砲",
+   "slot": "b"
   },
   {
    "t": "say",
@@ -2411,6 +2437,12 @@
    "t": "ms",
    "ms": "arbalest",
    "tx": "アーバレスト"
+  },
+  {
+   "t": "ms",
+   "ms": "liegeCannon",
+   "tx": "リアージュ砲",
+   "slot": "b"
   },
   {
    "t": "say",
