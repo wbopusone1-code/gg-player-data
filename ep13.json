@@ -658,6 +658,11 @@
    "shade": "#8a8a8a",
    "img": "assets/images/common/b_ricard02.webp",
    "icon": "assets/images/common/i_ricard02.webp"
+  },
+  "ギルバート影": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_gilbert_silhouette_v1.webp",
+   "icon": "assets/images/common/i_fixer101.webp"
   }
  },
  "entries": [
@@ -1198,7 +1203,8 @@
    "t": "say",
    "sp": "後ろの男",
    "tx": "・・・。",
-   "slot": 2
+   "slot": 2,
+   "art": "ギルバート影"
   },
   {
    "t": "say",
