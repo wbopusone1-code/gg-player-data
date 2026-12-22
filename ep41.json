@@ -954,6 +954,11 @@
    "shade": "#8a8a8a",
    "img": "assets/images/common/b_dwight.webp",
    "icon": "assets/images/common/i_dwight.webp"
+  },
+  "偽クブラカン": {
+   "shade": "#8a8a8a",
+   "img": "assets/images/common/b_fakekuburakan.webp",
+   "icon": "assets/images/common/i_fakekuburakan.webp"
   }
  },
  "entries": [
@@ -2185,7 +2190,8 @@
    "t": "say",
    "sp": "クブラカン",
    "tx": "・・・その情報が事実なら、この機会を逃す手はないな",
-   "slot": 1
+   "slot": 1,
+   "art": "偽クブラカン"
   },
   {
    "t": "say",
@@ -2197,7 +2203,8 @@
    "t": "say",
    "sp": "クブラカン",
    "tx": "賛同いただいたのは有り難いが、停戦はしない。セツルメント降下もだ",
-   "slot": 1
+   "slot": 1,
+   "art": "偽クブラカン"
   },
   {
    "t": "say",
@@ -2221,7 +2228,8 @@
    "t": "say",
    "sp": "クブラカン",
    "tx": "しかしっ！ 我々の敵はセグメントでも議会軍でもない！",
-   "slot": 1
+   "slot": 1,
+   "art": "偽クブラカン"
   },
   {
    "t": "say",
@@ -2233,7 +2241,8 @@
    "t": "say",
    "sp": "クブラカン",
    "tx": "ミアっ！",
-   "slot": 1
+   "slot": 1,
+   "art": "偽クブラカン"
   },
   {
    "t": "say",
@@ -2245,7 +2254,8 @@
    "t": "say",
    "sp": "クブラカン",
    "tx": "う・・・、セツルメント降下はあくまで切り札です。絶対に実行させません",
-   "slot": 1
+   "slot": 1,
+   "art": "偽クブラカン"
   },
   {
    "t": "say",
@@ -2257,7 +2267,8 @@
    "t": "say",
    "sp": "クブラカン",
    "tx": "そう、願いたい・・・",
-   "slot": 1
+   "slot": 1,
+   "art": "偽クブラカン"
   },
   {
    "t": "scene",
