@@ -974,9 +974,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ15",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "南海の島フェイドチェンジ15",
+   "label": "南海の島",
+   "bg": "island",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1403,9 +1403,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "洋上艦フェイドチェンジ10",
+   "label": "洋上艦",
+   "bg": "shipsSea",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1517,9 +1517,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "洋上艦フェイドチェンジ10",
+   "label": "洋上艦",
+   "bg": "shipsSea",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1783,9 +1783,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "洋上艦フェイドチェンジ10",
+   "label": "洋上艦",
+   "bg": "shipsSea",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1850,9 +1850,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "洋上艦フェイドチェンジ10",
+   "label": "洋上艦",
+   "bg": "shipsSea",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2015,9 +2015,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ15",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "南海の島フェイドチェンジ15",
+   "label": "南海の島",
+   "bg": "island",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -2059,9 +2059,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "洋上艦フェイドチェンジ10",
+   "label": "洋上艦",
+   "bg": "shipsSea",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2199,9 +2199,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ15",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "南海の島フェイドチェンジ15",
+   "label": "南海の島",
+   "bg": "island",
    "fx": "fadechange",
    "fadeMs": 1500
   },
