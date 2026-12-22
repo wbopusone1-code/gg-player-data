@@ -323,6 +323,12 @@
    "label": "第48話",
    "file": "ep48.json",
    "season": 4
+  },
+  {
+   "id": "ep49",
+   "label": "第49話",
+   "file": "ep49.json",
+   "season": 4
   }
  ]
 }
