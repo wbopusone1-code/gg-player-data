@@ -137,7 +137,8 @@
   "saturos": "assets/images/common/ms_saturos_0.webp",
   "fa_sledge": "assets/images/common/ms_gsfa.webp",
   "workmachine": "assets/images/common/b_burgundy.webp",
-  "proto_g": "assets/images/common/b_burgundy.webp"
+  "proto_g": "assets/images/common/b_burgundy.webp",
+  "uz": "assets/images/common/b_uz.webp"
  },
  "msReady": {
   "burgundy": "assets/images/common/ms_bourgogne_3.webp",
@@ -171,7 +172,8 @@
   "saturos": "サテュロス",
   "fa_sledge": "ＦＡスレッジ",
   "workmachine": "作業用マシン",
-  "proto_g": "プロトＧ"
+  "proto_g": "プロトＧ",
+  "uz": "ＵＺ"
  },
  "figures": {
   "euniceFull": "assets/images/common/t_eunice03.webp",
@@ -1380,8 +1382,8 @@
   },
   {
    "t": "ms",
-   "ms": "burgundy",
-   "tx": "バーガンディ"
+   "ms": "uz",
+   "tx": "ＵＺ"
   },
   {
    "t": "dir",
@@ -1752,8 +1754,8 @@
   },
   {
    "t": "ms",
-   "ms": "burgundy",
-   "tx": "バーガンディ"
+   "ms": "uz",
+   "tx": "ＵＺ"
   },
   {
    "t": "dir",
@@ -1876,8 +1878,8 @@
   },
   {
    "t": "ms",
-   "ms": "burgundy",
-   "tx": "バーガンディ",
+   "ms": "uz",
+   "tx": "ＵＺ",
    "slot": "b"
   },
   {
