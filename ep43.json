@@ -107,7 +107,9 @@
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
   "mansionWindow": "assets/images/common/bg_mansion_window_v4.webp",
   "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp",
-  "beach": "assets/images/common/bg_beach_v1.webp"
+  "beach": "assets/images/common/bg_beach_v1.webp",
+  "vagrantInterior": "assets/images/common/bg_vagrant_interior_v1.webp",
+  "vagrantBridge": "assets/images/common/bg_vagrant_bridge_v1.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1061,9 +1063,9 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドイン15",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "ヴァグラントブリッジフェイドイン15",
+   "label": "ヴァグラントブリッジ",
+   "bg": "vagrantBridge",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -1391,6 +1393,7 @@
    "t": "scene",
    "tx": "艦内廊下フェイドチェンジ10",
    "label": "艦内廊下",
+   "bg": "corridor",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1683,6 +1686,7 @@
    "t": "scene",
    "tx": "艦内廊下フェイドチェンジ10",
    "label": "艦内廊下",
+   "bg": "corridor",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1850,9 +1854,9 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "ヴァグラント艦内フェイドチェンジ10",
+   "label": "ヴァグラント艦内",
+   "bg": "vagrantInterior",
    "fx": "fadechange",
    "fadeMs": 1000
   },
