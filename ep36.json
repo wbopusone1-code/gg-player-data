@@ -86,7 +86,8 @@
   "blueHull": "assets/images/common/bg_blue_hull_anime_v2.webp",
   "bar": "assets/images/common/bg_bar_anime_v1.png",
   "stage": "assets/images/common/bg_stage_anime_v4.png",
-  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp"
+  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp",
+  "matrixDock": "assets/images/common/bg_matrix_dock_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -907,8 +908,9 @@
   },
   {
    "t": "scene",
-   "tx": "ドックフェイドイン15",
-   "label": "ドック",
+   "tx": "マトリックスドックフェイドイン15",
+   "label": "マトリックスドック",
+   "bg": "matrixDock",
    "fx": "fadein",
    "fadeMs": 1500
   },
