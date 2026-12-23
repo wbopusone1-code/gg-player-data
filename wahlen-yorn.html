@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v93 -->
+<!-- ヴェーレンヨルン v94 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -5359,7 +5359,7 @@ if(e.idx===2||(a.mon[2]&&a.mon[2][0]===e.name)){ var f=Math.max(1,Math.floor(e.l
 function levelUp(){
  G.lv++;
  var gr=GROWTH[G.type], mult=hasItem("kabu")?2:1;
- STATS.forEach(function(s){ G.stats[s]=G.stats[s]+gr[s]*0.5*mult; }); /* v93: 成長半分（カブで2倍＝従来分）。小数点以下は内部蓄積 */
+ STATS.forEach(function(s){ G.stats[s]=G.stats[s]+gr[s]*(2/3)*mult; }); /* v94: 成長2/3（カブで2倍＝従来の4/3）。小数点以下は内部蓄積 */
  var hidenNote="";
  if(hasItem("hiden")){ STATS.forEach(function(s){ G.stats[s]=G.stats[s]+1; }); hidenNote="、秘伝書で全能力+1"; }
  /* 自己啓発本：持っているとレベルアップ時に全能力の限界値が+1される。効果は表に出ないので告知もしない */
