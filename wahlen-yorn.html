@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v94 -->
+<!-- ヴェーレンヨルン v95 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -967,6 +967,34 @@ var RECOVERY_ART="使用中画像/その他/見覚えのある死体.webp"; /* v
 var SHADOW_ART="使用中画像/その他/人影.webp"; /* v80: 人型の黒い影 */
 var RABBIT_ART="使用中画像/その他/超高速うさぎ.webp"; /* v81: 超高速うさぎ */
 var ARENA_ART={"アイン":"使用中画像/その他/闘技場アイン.webp","ツヴァイ":"使用中画像/その他/闘技場ツヴァイ.webp","ドライ":"使用中画像/その他/闘技場ドライ.webp","フィーア":"使用中画像/その他/闘技場フィーア.webp","フュンフ":"使用中画像/その他/闘技場フュンフ.webp"}; /* v90: 闘技場 */
+var BG_ART={town:"使用中画像/背景/地上街.webp",b1:"使用中画像/背景/B1地下迷宮.webp",b1ura:"使用中画像/背景/B1地下迷宮裏.webp",b2:"使用中画像/背景/B2洞穴.webp",b2ura:"使用中画像/背景/B2洞穴裏.webp",b3:"使用中画像/背景/B3地下森林.webp",b3ura:"使用中画像/背景/B3地下森林裏.webp",b2town:"使用中画像/背景/B2居住区.webp",b3town:"使用中画像/背景/B3居住区.webp"}; /* v95: 背景画像（横三画面分） */
+var bgPanX=0,bgPanFrom=0,bgPanTo=0,bgPanTimer=null; /* v95: 背景パン位置（論理px） */
+function bgKeyOf(area){
+ if(area===0){ var fa=G.fromArea||1; return fa===1?"town":fa===2?"b2town":fa===3?"b3town":null; }
+ if(area>=1&&area<=3)return "b"+area+(G.inDungeon?"ura":"");
+ return null;
+}
+function drawBgImage(ctx,area){
+ var key=bgKeyOf(area); if(!key)return false;
+ var im=artImg("bg:"+key,BG_ART[key]); if(!im)return false;
+ var dw=224*im.naturalWidth/im.naturalHeight;
+ var off=((bgPanX%dw)+dw)%dw;
+ ctx.drawImage(im,-off,0,dw,224);
+ if(off>dw-320)ctx.drawImage(im,dw-off,0,dw,224); /* v95: 端は繰り返して繋ぐ */
+ return true;
+}
+function startBgPan(){
+ var from=bgPanX,to=bgPanX+320*(0.3+Math.random()*0.7); /* v95: 進むたび右へ0.3〜1画面 */
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){ bgPanX=to; return; }
+ if(bgPanTimer)clearInterval(bgPanTimer);
+ var t0=Date.now();
+ bgPanTimer=setInterval(function(){
+  var t=Math.min(1,(Date.now()-t0)/420);
+  bgPanX=from+(to-from)*(1-Math.pow(1-t,2));
+  if(G)drawScene();
+  if(t>=1){ clearInterval(bgPanTimer); bgPanTimer=null; bgPanX=to; if(G)drawScene(); }
+ },30);
+}
 var ZEGEN_ART={100:"使用中画像/その他/女衒100.webp",500:"使用中画像/その他/女衒500.webp",1000:"使用中画像/その他/女衒1000.webp",2000:"使用中画像/その他/女衒2000.webp",3000:"使用中画像/その他/女衒3000.webp"}; /* v76 */
 var WITCH_ART={west:"使用中画像/その他/西の魔女.webp",east:"使用中画像/その他/東の魔女.webp"}; /* v78 */
 var TENBIN_DIGIT=[]; for(var _td=0;_td<10;_td++)TENBIN_DIGIT.push("使用中画像/その他/天秤数字"+_td+".webp");
@@ -1006,6 +1034,7 @@ function pumpPreload(){
 function preloadArt(){
  /* 共通分：主人公・店・人・その他 */
  HERO_ARTS.forEach(function(src,i){ queuePreload("hero"+i,src,false); });
+ Object.keys(BG_ART).forEach(function(k){ queuePreload("bg:"+k,BG_ART[k],false); }); /* v95 */
  Object.keys(SHOP_ART).forEach(function(k){ queuePreload("shop:"+k,SHOP_ART[k],false); });
  Object.keys(PERSON_ART).forEach(function(k){ queuePreload("person:"+k,PERSON_ART[k],false); });
  queuePreload("clerk",CLERK_ART,false); queuePreload("mayoi",MAYOI_ART,false);
@@ -1671,6 +1700,7 @@ function drawFloorBand(ctx,area){
  ctx.fillStyle=gr; ctx.fillRect(0,y0-14,320,24);
 }
 function drawBackdrop(ctx,area){
+ if(drawBgImage(ctx,area))return; /* v95: 背景画像がある所は絵で描く（床・天井・裏の暗転も絵に含む） */
  var off, x, i;
  if(area===0){ /* 居住区／地上の街 */
   if((G.fromArea||1)===1){ /* 地上の街：空と家並み */
@@ -2299,6 +2329,7 @@ function doMove(forceEvent){
  G.turns++;
  tileStep++; /* 一歩進むたびに地面の装飾チップ配置を変える */
  startStepAnim(); /* 一歩ごとに一回、主人公に足踏みさせる */
+ startBgPan(); /* v95: 背景を右へパン */
  if(!consumeFood())return;
  /* 街道（街）にいる間は、一歩ごとにマナがINT実効値の1/10回復する。街道のマナ減耗
     （食料ペース・端数繰り越し）は consumeFood で従来どおり適用され、両方が掛かった
