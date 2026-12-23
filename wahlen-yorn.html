@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v97 -->
+<!-- ヴェーレンヨルン v98 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -956,7 +956,7 @@ var RABBIT_ART="使用中画像/その他/超高速うさぎ.webp"; /* v81: 超�
 var ARENA_ART={"アイン":"使用中画像/その他/闘技場アイン.webp","ツヴァイ":"使用中画像/その他/闘技場ツヴァイ.webp","ドライ":"使用中画像/その他/闘技場ドライ.webp","フィーア":"使用中画像/その他/闘技場フィーア.webp","フュンフ":"使用中画像/その他/闘技場フュンフ.webp"}; /* v90: 闘技場 */
 var BG_ART={town:"使用中画像/背景/地上街.webp",b1:"使用中画像/背景/B1地下迷宮.webp",b1ura:"使用中画像/背景/B1地下迷宮裏.webp",b2:"使用中画像/背景/B2洞穴.webp",b2ura:"使用中画像/背景/B2洞穴裏.webp",b3:"使用中画像/背景/B3地下森林.webp",b3ura:"使用中画像/背景/B3地下森林裏.webp",b2town:"使用中画像/背景/B2居住区.webp",b3town:"使用中画像/背景/B3居住区.webp"}; /* v95: 背景画像（横三画面分） */
 var bgPanX=0; /* v96: 背景位置（論理px）。瞬間移動のみ、アニメーションなし */
-var BG_FLOOR_Y={town:0.795,b1:0.795,b1ura:0.795,b2:0.795,b2ura:0.795,b3:0.795,b3ura:0.795,b2town:0.795,b3town:0.795}; /* v97: 床境目は全て足元178/224＝約0.795 */
+var BG_FLOOR_Y={town:0.742,b1:0.742,b1ura:0.742,b2:0.742,b2ura:0.742,b3:0.742,b3ura:0.742,b2town:0.742,b3town:0.742}; /* v98: 背景の地面は380/512＝約0.742（背景との距離分、足元178より上） */
 function bgKeyOf(area){
  if(area===0){ var fa=G.fromArea||1; return fa===1?"town":fa===2?"b2town":fa===3?"b3town":null; }
  if(area>=1&&area<=3)return "b"+area+(G.inDungeon?"ura":"");
@@ -967,7 +967,7 @@ function drawBgImage(ctx,area){
  var im=artImg("bg:"+key,BG_ART[key]); if(!im)return false;
  var dw=224*im.naturalWidth/im.naturalHeight;
  var off=Math.max(0,Math.min(dw-320,bgPanX)); /* v96: 端ギリギリで止め、継ぎ目は映さない */
- /* v97: 主人公は固定（足元178）。背景は床境目0.795で作り直し済みなので縦に歪ませない */
+ /* v98: 主人公は固定（足元178、下余白切り取り済み）。背景の地面は380/512＝約0.742で縦に歪ませない */
  ctx.drawImage(im,-off,0,dw,224);
  return true;
 }
