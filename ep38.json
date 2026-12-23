@@ -85,7 +85,8 @@
   "ancestorDeck": "assets/images/common/bg_hangar_tall_anime_v1.png",
   "blueHull": "assets/images/common/bg_blue_hull_anime_v2.webp",
   "bar": "assets/images/common/bg_bar_anime_v1.png",
-  "stage": "assets/images/common/bg_stage_anime_v4.png"
+  "stage": "assets/images/common/bg_stage_anime_v4.png",
+  "matrixCorridor": "assets/images/common/bg_matrix_corridor_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1142,8 +1143,9 @@
   },
   {
    "t": "scene",
-   "tx": "艦内廊下フェイドチェンジ10",
-   "label": "艦内廊下",
+   "tx": "マトリックス廊下フェイドチェンジ10",
+   "label": "マトリックス廊下",
+   "bg": "matrixCorridor",
    "fx": "fadechange",
    "fadeMs": 1000
   },
