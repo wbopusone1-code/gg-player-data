@@ -75,7 +75,8 @@
   "factoryInterior": "assets/images/common/bg_factory_interior_v3.webp",
   "hideout": "assets/images/common/bg_ecclesia_hideout_author_anime_v2.webp",
   "jeepInterior": "assets/images/common/bg_jeep_interior_v1.png",
-  "slumWatchtower": "assets/images/common/bg_slum_watchtower_v4.webp"
+  "slumWatchtower": "assets/images/common/bg_slum_watchtower_v4.webp",
+  "matrixDock": "assets/images/common/bg_matrix_dock_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1883,8 +1884,9 @@
   },
   {
    "t": "scene",
-   "tx": "ドックフェイドイン15",
-   "label": "ドック",
+   "tx": "マトリックスドックフェイドイン15",
+   "label": "マトリックスドック",
+   "bg": "matrixDock",
    "fx": "fadein",
    "fadeMs": 1500
   },
