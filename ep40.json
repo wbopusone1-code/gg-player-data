@@ -105,7 +105,12 @@
   "training": "assets/images/common/bg_training_anime_v1.webp",
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
-  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp"
+  "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp",
+  "ecclesiaInterior": "assets/images/common/bg_ecclesia_interior_v1.webp",
+  "vagrantBridge": "assets/images/common/bg_vagrant_bridge_v1.webp",
+  "vagrantInterior": "assets/images/common/bg_vagrant_interior_v1.webp",
+  "matrixDock": "assets/images/common/bg_matrix_dock_v3.webp",
+  "matrixOps": "assets/images/common/bg_matrix_ops_v6.png"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1125,9 +1130,9 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "ヴァグラント艦内フェイドチェンジ10",
+   "label": "ヴァグラント艦内",
+   "bg": "vagrantInterior",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1257,8 +1262,9 @@
   },
   {
    "t": "scene",
-   "tx": "ドックフェイドチェンジ10",
-   "label": "ドック",
+   "tx": "マトリックスドックフェイドチェンジ10",
+   "label": "マトリックスドック",
+   "bg": "matrixDock",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1363,9 +1369,10 @@
   },
   {
    "t": "scene",
-   "tx": "ブリーフィング室フェイドチェンジ10",
-   "label": "ブリーフィング室",
-   "bg": "briefing",
+   "tx": "宇宙■マトリックス作戦室(1)フェイドチェンジ10",
+   "label": "宇宙",
+   "bg": "space",
+   "frame": "matrixOps",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1723,9 +1730,9 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドイン15",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "ヴァグラントブリッジフェイドイン15",
+   "label": "ヴァグラントブリッジ",
+   "bg": "vagrantBridge",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -1948,9 +1955,9 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "ヴァグラントブリッジフェイドチェンジ10",
+   "label": "ヴァグラントブリッジ",
+   "bg": "vagrantBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2121,9 +2128,9 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "ヴァグラントブリッジフェイドチェンジ10",
+   "label": "ヴァグラントブリッジ",
+   "bg": "vagrantBridge",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2182,9 +2189,9 @@
   },
   {
    "t": "scene",
-   "tx": "敵艦ブリッジフェイドチェンジ10",
-   "label": "敵艦ブリッジ",
-   "bg": "enemyBridge",
+   "tx": "エクレシア艦内フェイドチェンジ10",
+   "label": "エクレシア艦内",
+   "bg": "ecclesiaInterior",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2562,8 +2569,9 @@
   },
   {
    "t": "scene",
-   "tx": "ドックフェイドチェンジ15",
-   "label": "ドック",
+   "tx": "マトリックスドックフェイドチェンジ15",
+   "label": "マトリックスドック",
+   "bg": "matrixDock",
    "fx": "fadechange",
    "fadeMs": 1500
   },
