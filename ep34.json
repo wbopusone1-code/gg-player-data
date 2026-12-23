@@ -106,7 +106,8 @@
   "cafe": "assets/images/common/bg_cafe_anime_v1.webp",
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
   "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp",
-  "cellDoor": "assets/images/common/bg_cell_door_v1.webp"
+  "cellDoor": "assets/images/common/bg_cell_door_v1.webp",
+  "matrixDock": "assets/images/common/bg_matrix_dock_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1302,8 +1303,9 @@
   },
   {
    "t": "scene",
-   "tx": "ドックフェイドチェンジ15",
-   "label": "ドック",
+   "tx": "マトリックスドックフェイドチェンジ15",
+   "label": "マトリックスドック",
+   "bg": "matrixDock",
    "fx": "fadechange",
    "fadeMs": 1500
   },
