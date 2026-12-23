@@ -136,7 +136,8 @@
   "fountainRuins": "assets/images/common/bg_fountain_ruins_v2.webp",
   "slumWatchtower": "assets/images/common/bg_slum_watchtower_v4.webp",
   "slumNight": "assets/images/common/bg_slum_night_v1.webp",
-  "cellDoor": "assets/images/common/bg_cell_door_v1.webp"
+  "cellDoor": "assets/images/common/bg_cell_door_v1.webp",
+  "travisBase": "assets/images/common/bg_travis_base_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1749,9 +1750,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ10",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1840,9 +1841,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ10",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -1946,9 +1947,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ10",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2016,9 +2017,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ10",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2047,9 +2048,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ10",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2089,9 +2090,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドイン15",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドイン15",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadein",
    "fadeMs": 1500
   },
@@ -2168,9 +2169,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ10",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2205,9 +2206,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ10",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2234,9 +2235,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ10",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2378,9 +2379,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ10",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2458,9 +2459,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ10",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2577,9 +2578,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ10",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2608,9 +2609,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ15",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ15",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -2678,9 +2679,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ10",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2717,9 +2718,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ10",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ10",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1000
   },
@@ -2807,9 +2808,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ15",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ15",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -2901,9 +2902,9 @@
   },
   {
    "t": "scene",
-   "tx": "市街フェイドチェンジ15",
-   "label": "市街",
-   "bg": "cityStreet",
+   "tx": "トラヴィス基地フェイドチェンジ15",
+   "label": "トラヴィス基地",
+   "bg": "travisBase",
    "fx": "fadechange",
    "fadeMs": 1500
   },
