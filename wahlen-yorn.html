@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v96 -->
+<!-- ヴェーレンヨルン v97 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -115,7 +115,6 @@
   .scene .hpbar{flex:1 1 100%;}
   .scene .meter{padding:4px 8px;}
   .scene .statrow{flex-direction:column;gap:1px;padding:4px 8px 6px;border-top:none;}
-  .scene .typerow{padding:4px 8px 2px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;}
   .scene .goldrow{padding:3px 8px;font-size:13px;font-weight:700;color:#fff;border-bottom:1px solid var(--line-soft);white-space:nowrap;}
   /* 装備は絵の画面内の下に重ねる（v43） */
   .scene #equip{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(10,14,18,.55);text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000,0 1px 2px #000;
@@ -957,7 +956,7 @@ var RABBIT_ART="使用中画像/その他/超高速うさぎ.webp"; /* v81: 超�
 var ARENA_ART={"アイン":"使用中画像/その他/闘技場アイン.webp","ツヴァイ":"使用中画像/その他/闘技場ツヴァイ.webp","ドライ":"使用中画像/その他/闘技場ドライ.webp","フィーア":"使用中画像/その他/闘技場フィーア.webp","フュンフ":"使用中画像/その他/闘技場フュンフ.webp"}; /* v90: 闘技場 */
 var BG_ART={town:"使用中画像/背景/地上街.webp",b1:"使用中画像/背景/B1地下迷宮.webp",b1ura:"使用中画像/背景/B1地下迷宮裏.webp",b2:"使用中画像/背景/B2洞穴.webp",b2ura:"使用中画像/背景/B2洞穴裏.webp",b3:"使用中画像/背景/B3地下森林.webp",b3ura:"使用中画像/背景/B3地下森林裏.webp",b2town:"使用中画像/背景/B2居住区.webp",b3town:"使用中画像/背景/B3居住区.webp"}; /* v95: 背景画像（横三画面分） */
 var bgPanX=0; /* v96: 背景位置（論理px）。瞬間移動のみ、アニメーションなし */
-var BG_FLOOR_Y={town:0.875,b1:0.78,b1ura:0.78,b2:0.82,b2ura:0.805,b3:0.82,b3ura:0.80,b2town:0.72,b3town:0.92}; /* v96: 各背景の床境目（高さ比） */
+var BG_FLOOR_Y={town:0.795,b1:0.795,b1ura:0.795,b2:0.795,b2ura:0.795,b3:0.795,b3ura:0.795,b2town:0.795,b3town:0.795}; /* v97: 床境目は全て足元178/224＝約0.795 */
 function bgKeyOf(area){
  if(area===0){ var fa=G.fromArea||1; return fa===1?"town":fa===2?"b2town":fa===3?"b3town":null; }
  if(area>=1&&area<=3)return "b"+area+(G.inDungeon?"ura":"");
@@ -968,10 +967,8 @@ function drawBgImage(ctx,area){
  var im=artImg("bg:"+key,BG_ART[key]); if(!im)return false;
  var dw=224*im.naturalWidth/im.naturalHeight;
  var off=Math.max(0,Math.min(dw-320,bgPanX)); /* v96: 端ギリギリで止め、継ぎ目は映さない */
- /* v96: 主人公は固定（足元178）。背景側の縦倍率で床の境目を足元へ合わせる */
- var fy=BG_FLOOR_Y[key]||0.795, dh=224*(178/(224*fy));
- ctx.drawImage(im,-off,0,dw,dh);
- if(dh<224)ctx.drawImage(im,0,im.naturalHeight-2,im.naturalWidth,2,-off,dh,dw,224-dh); /* 下端の色を伸ばして隙間を埋める */
+ /* v97: 主人公は固定（足元178）。背景は床境目0.795で作り直し済みなので縦に歪ませない */
+ ctx.drawImage(im,-off,0,dw,224);
  return true;
 }
 function startBgPan(){
@@ -2031,10 +2028,9 @@ function render(){
  var fc=foodCap(); var foodPct=fc>0?Math.min(100,Math.round(G.food/fc*100)):0;
  var mNow=manaNow();
  var spNow=G.spell?spellDef(G.spell):null;
- /* 1行ヘッダー：勇者型 レベル● 🪙〇〇 エリア名 ＋歯車（画面に常時表示） */
- if(hlEl)hlEl.textContent=(G.quest?questShort(G.quest)+"　":"")+(G.inDungeon?AREAS[G.area].dungeon:hereName()); /* v91: クエストはエリア表示の左 */
+ /* v97: 最上部はタイプ、レベル、（クエスト欄）、エリア、設定（歯車）の並び */
+ if(hlEl)hlEl.textContent=TYPE_JP[G.type]+"　レベル"+G.lv+"　"+(G.quest?questShort(G.quest)+"　":"")+(G.inDungeon?AREAS[G.area].dungeon:hereName());
  statusEl.innerHTML=
-  '<div class="typerow">'+TYPE_JP[G.type]+"　レベル"+G.lv+"</div>"+
   '<div class="hpblk"><span class="k" style="color:var(--red);font-size:15px;">♥</span>'+
     '<span class="v">'+Math.max(0,Math.ceil(G.hp))+" <small>/ "+G.maxhp+'</small></span>'+
     '<div class="hpbar'+hpCls+'"><div style="width:'+hpPct+'%"></div></div>'+
