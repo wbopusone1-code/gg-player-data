@@ -67,7 +67,8 @@
   "medical": "assets/images/common/bg_medical.webp",
   "cafeteria": "assets/images/common/bg_cafeteria.webp",
   "ancestorDeck": "assets/images/common/bg_hangar_tall_anime_v1.png",
-  "simulator": "assets/images/common/bg_simulator_v1.webp"
+  "simulator": "assets/images/common/bg_simulator_v1.webp",
+  "matrixCorridor": "assets/images/common/bg_matrix_corridor_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -973,9 +974,9 @@
   },
   {
    "t": "scene",
-   "tx": "艦内廊下フェイドイン15",
-   "label": "艦内廊下",
-   "bg": "corridor",
+   "tx": "マトリックス廊下フェイドイン15",
+   "label": "マトリックス廊下",
+   "bg": "matrixCorridor",
    "fx": "fadein",
    "fadeMs": 1500
   },
