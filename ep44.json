@@ -107,7 +107,8 @@
   "shower": "assets/images/common/bg_shower_anime_v1.webp",
   "matrixBridge": "assets/images/common/bg_matrix_bridge_v3.webp",
   "loghouse": "assets/images/common/bg_loghouse_v1.webp",
-  "beach": "assets/images/common/bg_beach_v1.webp"
+  "beach": "assets/images/common/bg_beach_v1.webp",
+  "matrixCorridor": "assets/images/common/bg_matrix_corridor_v3.webp"
  },
  "ms": {
   "vortex": "assets/images/common/t_vortex.webp",
@@ -1044,8 +1045,9 @@
   },
   {
    "t": "scene",
-   "tx": "艦内廊下フェイドチェンジ15",
-   "label": "艦内廊下",
+   "tx": "マトリックス廊下フェイドチェンジ15",
+   "label": "マトリックス廊下",
+   "bg": "matrixCorridor",
    "fx": "fadechange",
    "fadeMs": 1500
   },
@@ -1647,8 +1649,9 @@
   },
   {
    "t": "scene",
-   "tx": "艦内廊下フェイドイン15",
-   "label": "艦内廊下",
+   "tx": "マトリックス廊下フェイドイン15",
+   "label": "マトリックス廊下",
+   "bg": "matrixCorridor",
    "fx": "fadein",
    "fadeMs": 1500
   },
