@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v99 -->
+<!-- ヴェーレンヨルン v100 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -81,7 +81,7 @@
   .status b{color:var(--bright);font-weight:700;}
   .hpblk{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line-soft);}
   .hpblk .k{font-size:11px;letter-spacing:2px;color:var(--dim);white-space:nowrap;}
-  .hpblk .v{font-size:17px;font-weight:700;color:var(--bright);white-space:nowrap;}
+  .hpblk .v{letter-spacing:-.5px;font-size:17px; /* v100: 文字間隔を詰める */font-weight:700;color:var(--bright);white-space:nowrap;}
   .hpblk .v small{font-size:12px;font-weight:400;color:var(--dim);}
   .hpblk .pct{font-size:12px;color:var(--dim);white-space:nowrap;}
   .hpbar{flex:1;height:12px;background:#571414;border:1px solid var(--line);border-radius:4px;overflow:hidden;}
@@ -94,13 +94,13 @@
   .mbar>div{position:absolute;top:0;bottom:0;left:0;transition:width .25s;}
   .mbar.exp>div{background:var(--cyan);}
   .mbar.food>div{background:var(--amber);}
-  .mbar .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    font-size:12.5px;font-weight:700;color:#fff;letter-spacing:.5px;white-space:nowrap;
+  .mbar .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding-left:5px;
+    font-size:12.5px;font-weight:700;color:#fff;letter-spacing:0; /* v100 */white-space:nowrap;
     text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 5px rgba(0,0,0,.55);}
   .infoline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
     padding:6px 10px 7px;font-size:15px;color:var(--txt);}
   .infoline b{font-size:16px;}
-  .eqline{display:flex;flex-wrap:wrap;gap:2px 16px;padding:5px 10px 7px;
+  .eqline{display:flex;flex-wrap:wrap;gap:2px 8px; /* v100: 装備欄2行・空白を詰める */padding:5px 10px 7px;
     border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--txt);}
   .eqline b{color:var(--bright);font-weight:700;}
   .dim{color:var(--dim);} .amber{color:var(--amber);} .red{color:var(--red);} .cyan{color:var(--cyan);}
@@ -111,8 +111,9 @@
   /* ステータスは絵の左に縦で重ねる（v42） */
   .scene .status{position:absolute;left:6px;top:6px;width:118px;background:rgba(10,14,18,.55);text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000,0 1px 2px #000;
     border:1px solid var(--line-soft);border-radius:8px;padding:2px 0;pointer-events:none;}
-  .scene .hpblk{flex-wrap:wrap;gap:2px 6px;padding:4px 8px;}
-  .scene .hpbar{flex:1 1 100%;}
+  .scene .hpblk{flex-wrap:wrap;gap:2px;padding:4px 8px;} /* v100 */
+  .scene .hpbar{flex:none;width:96px;} /* v100: ゲージは「♥800/800」文字幅より少し短く、圧迫率を下げる */
+  .scene .mbar{flex:none;width:96px;} /* v100 */
   .scene .meter{padding:4px 8px;}
   .scene .statrow{flex-direction:column;gap:1px;padding:4px 8px 6px;border-top:none;}
   .scene .goldrow{padding:3px 8px;font-size:13px;font-weight:700;color:#fff;border-bottom:1px solid var(--line-soft);white-space:nowrap;}
@@ -333,7 +334,7 @@ var AREAS=[
   ["サキュバス",200],["マスターキュートー",215],["ヴァンパイア",230],["デーモン",245],["ラルヴァ",260],
   ["死の騎士",280],["悪の女大幹部",295],["魔王",400]]}
 ];
-var WEAPONS=[["木の棒",3],["ナイフ",5],["ショートソード",10],["鉄の剣",15],["ブロードソード",20],["ロングソード",25],["ジャマダハル",30],["ダイヤソード",30],["鋼の剣",35],["バスターソード",40],["蛇腹剣",50],["騎士の大剣",55],["ミスリルソード",60],["名刀・村雨",66],["氷の剣",76],["炎の剣",86],["ドラゴンスレイヤー",100],["英雄の剣",110],["覇王の剣",125]];
+var WEAPONS=[["木の棒",3],["ナイフ",5],["ショートソード",10],["鉄の剣",15],["ブロードソード",20],["ロングソード",25],["ジャマダハル",30],["ダイヤソード",30],["鋼の剣",35],["バスターソード",40],["蛇腹剣",50],["騎士の大剣",55],["ミスリルソード",60],["名刀・村雨",66],["氷の剣",76],["炎の剣",86],["竜殺しの剣",100] /* v100: 改名 */,["英雄の剣",110],["覇王の剣",125]];
 var WEAPON_SP=[["パワーソード","STR"],["はやぶさの剣","AGI"],["盗賊の剣","DEX"],["ギャンブルソード","GAMBLE"]];
 var SHIELDS=[["草の盾",5],["皮の盾",10],["銅の盾",15],["鉄の盾",20],["鋼の盾",30],["ダイヤシールド",30],["騎士の盾",35],["精霊の盾",35],["ミスリルシールド",40],["ドラゴンシールド",45],["聖騎士の盾",50],["ツインソード",10]];
 var SHIELD_SP=[["疾風の盾","AGI"],["幸運の盾","LUK"],["スパイクシールド","STR"],["シールドブレード","STR"],["ギャンブルシールド","GAMBLE"],["魔力の盾","INT"]];
@@ -479,7 +480,7 @@ var G=null;
 function newGame(){
  return {
   lv:1, hp:175, maxhp:175,
-  stats:(function(){var t=trophyCount(),o={};STATS.forEach(function(k){o[k]=10+t;});return o;})(), /* v99: トロフィー分を初期能力へ（読み） */
+  stats:(function(){var o={};STATS.forEach(function(k){o[k]=10;});return o;})(), /* v100: 初期能力へのトロフィー上乗せは廃止（読み） */
   type:"hero", gold:300, food:87, /* 初期食料は上限（最大HPの1/2）いっぱい */
   weapon:{name:"ショートソード",power:10,sp:null},
   shield:{name:"皮の盾",power:10,sp:null},
@@ -565,6 +566,7 @@ var SPELLS=[
  {id:"vision",name:"ビジョン",stat:null,icon:"🔮"},
  {id:"emblem",name:"エンブレム",stat:null,icon:"🔮"}, /* v93: 第五ゲートの紋章魔法 */
  {id:"revive",name:"リヴァイヴ",stat:null,icon:"🔮"}, /* v93: 宝玉と同じ効果、使用後消滅 */
+ {id:"sneak",name:"スニーク",stat:null,icon:"🔮"}, /* v100 */
  {id:"instinct",name:"インスティンクト",stat:null,icon:"🔮"}
 ];
 function spellDef(id){for(var i=0;i<SPELLS.length;i++)if(SPELLS[i].id===id)return SPELLS[i];return null;}
@@ -593,6 +595,7 @@ function spellEffectText(sp){
   case "vision": return "宝箱の罠の種類が事前に分かる"+(mage?"（魔術型は鍵の有無も分かる）":"")+tail;
   case "emblem": return "第五ゲートを開ける紋章の魔法。全能力が +"+(mage?5:3)+"% 上がる"+tail; /* v93: 効果は読み */
   case "revive": return "死んだ時に地上の街へ戻り、回復して蘇る。発動すると魔法は消える"; /* v93 */
+  case "sneak": return "敵に気付かれない確率が23%上がる"+tail; /* v100 */
   case "instinct": return "敵の危険度が分かる"+tail;
  }
  return "";
@@ -633,35 +636,81 @@ function loadVault(){
  var v=null;
  try{var t=localStorage.getItem(VAULT_KEY); if(t)v=JSON.parse(t);}catch(e){}
  if(!v||typeof v!=="object")v={};
- return {gold:v.gold||0,spell:v.spell||null,armor:v.armor||null,shield:v.shield||null,weapon:v.weapon||null,item:v.item||null,monolith:v.monolith||null,death:v.death||null,gallery:v.gallery||{},trophies:v.trophies||{}}; /* v99: トロフィーも別保存（読み） */ /* v78: ギャラリー開放記録も別保存 */ /* v72: モノリス記録と死の記録も同じ別保存 */
+ return {gold:v.gold||0,spell:v.spell||null,armor:v.armor||null,shield:v.shield||null,weapon:v.weapon||null,item:v.item||null,monolith:v.monolith||null,death:v.death||null,gallery:v.gallery||{},trophies:v.trophies||{},wantedPending:v.wantedPending||[],wantedFirst:!!v.wantedFirst,trophyV100:!!v.trophyV100}; /* v100: 一般クエストも別保存 */ /* v78: ギャラリー開放記録も別保存 */ /* v72: モノリス記録と死の記録も同じ別保存 */
 }
 function saveVault(v){ try{localStorage.setItem(VAULT_KEY,JSON.stringify(v));}catch(e){} }
 /* v78: ギャラリー。見た絵から開放（通常絵=遭遇、やられ絵=討伐で見た時）。別キー保存で死亡・新規・キャッシュ消しでも残る */
 function galleryUnlock(name,kind){ if(!name)return; var v=loadVault(); if(!v.gallery)v.gallery={}; var g=v.gallery[name]||{}; if(g[kind])return; g[kind]=1; v.gallery[name]=g; saveVault(v); }
 function galleryState(){ return loadVault().gallery||{}; }
-/* v99: トロフィー（階層到達8＋初めての〜9＝17種、各全能力+1・一回だけ）。
-   読み：別保存（vault）で死・新規開始・強くてニューゲームでも保持し、+1は蓄積値への加算。
-   新規開始時は初期能力に取得数分を上乗せする。取得時はメッセージで告知し、一覧は設定で確認できる */
+/* v100: トロフィーを一般クエスト化。階層到達はB2〜B8の7つ＋「初めての〜」9つ＝16種。
+   達成しても即時報酬ではなく、ギルド・依頼所・出張案内人で報告して報酬を受け取る（読み：報告先は3つとも可）。
+   報酬は初のクエスト達成のみ全能力+1、他は金50。状態は別保存（vault）で 1=達成・未報告、2=報告済み。
+   既存セーブの扱い（読み）：v99で取得済み（+1受領済み）の分は報告済みとして移行し、+1の戻しはしない。
+   初期能力へのトロフィー上乗せは廃止。おたずね者討伐も一般クエスト（初回「初の賞金首」100G、2度目以降「賞金首」50G、報告で報酬） */
 var TROPHY_DEFS=[
- ["floor1","B1到達"],["floor2","B2到達"],["floor3","B3到達"],["floor4","B4到達"],
+ ["floor2","B2到達"],["floor3","B3到達"],["floor4","B4到達"],
  ["floor5","B5到達"],["floor6","B6到達"],["floor7","B7到達"],["floor8","B8到達"],
  ["win","初めての戦闘勝利"],["key","初めての鍵開け"],["trap","初めての罠解除"],
  ["buy","初めての買い物"],["dungeon","初めての裏探索"],["quest","初のクエスト達成"],
  ["flee","初めての逃走"],["spring","初めての泉"],["goddess","初めての女神"]];
-function trophyState(){ return loadVault().trophies||{}; }
+function trophyMigrate(v){
+ if(v.trophyV100)return;
+ if(!v.trophies)v.trophies={};
+ Object.keys(v.trophies).forEach(function(k){ if(v.trophies[k]===1)v.trophies[k]=2; });
+ delete v.trophies.floor1;
+ v.trophyV100=1; saveVault(v);
+}
+function trophyState(){ var v=loadVault(); trophyMigrate(v); return v.trophies||{}; }
 function trophyCount(){ var t=trophyState(),n=0; TROPHY_DEFS.forEach(function(d){ if(t[d[0]])n++; }); return n; }
 function trophyGain(id){
- var v=loadVault(); if(!v.trophies)v.trophies={};
+ var v=loadVault(); trophyMigrate(v); if(!v.trophies)v.trophies={};
  if(v.trophies[id])return;
  v.trophies[id]=1; saveVault(v);
  var name=id; TROPHY_DEFS.forEach(function(d){ if(d[0]===id)name=d[1]; });
- if(G&&G.stats)STATS.forEach(function(k){ G.stats[k]=(G.stats[k]||0)+1; });
- log("🏆 トロフィー「"+name+"」！ 全能力が1上がった。","good");
+ log("📜 一般クエスト達成「"+name+"」！ ギルドか出張案内人で報告すれば報酬がもらえる。","good");
+}
+function wantedGain(){
+ var v=loadVault(); trophyMigrate(v); if(!v.wantedPending)v.wantedPending=[];
+ var first=!v.wantedFirst; v.wantedFirst=1;
+ v.wantedPending.push(first?{name:"初の賞金首",gold:100}:{name:"賞金首",gold:50});
+ saveVault(v);
+ log("📜 一般クエスト達成「"+(first?"初の賞金首":"賞金首")+"」！ ギルドか出張案内人で報告すれば報酬がもらえる。","good");
+}
+function generalQuestPending(){
+ var v=loadVault(); trophyMigrate(v);
+ var list=[];
+ TROPHY_DEFS.forEach(function(d){ if(v.trophies&&v.trophies[d[0]]===1)list.push({id:d[0],name:d[1],gold:d[0]==="quest"?0:50,stat:d[0]==="quest"}); });
+ (v.wantedPending||[]).forEach(function(w){ list.push({id:null,name:w.name,gold:w.gold,stat:false}); });
+ return list;
+}
+/* 一般クエストの報告。未報告があれば問いを出して true、なければ false */
+function reportGeneralQuests(label,done){
+ var list=generalQuestPending();
+ if(!list.length)return false;
+ var gold=0,stat=false;
+ list.forEach(function(q){ gold+=q.gold; if(q.stat)stat=true; });
+ var names=list.map(function(q){return "「"+q.name+"」";}).join("、");
+ var reward=(gold>0?("金貨"+gold+"枚"):"")+(stat?((gold>0?"と":"")+"全能力+1"):"");
+ askPair(label+"一般クエスト"+names+"が達成済みだ。報酬は"+reward+"。報告しますか？",
+         label+"一般クエスト"+names+"が達成済みだ。報酬は"+reward+"。報告をやめますか？",
+  function(){
+    var v=loadVault(); trophyMigrate(v);
+    list.forEach(function(q){ if(q.id&&v.trophies)v.trophies[q.id]=2; });
+    v.wantedPending=[]; saveVault(v);
+    if(gold>0)G.gold+=gold;
+    if(stat&&G.stats)STATS.forEach(function(k){ G.stats[k]=(G.stats[k]||0)+1; });
+    SFX.coin();
+    log("一般クエストを報告した。報酬（"+reward+"）を受け取った。","good");
+    done();
+  },
+  function(){ log("報告はしなかった。一般クエストは達成済みのまま残っている。","sys"); done(); },
+  "報告はギルド・依頼所・出張案内人のどれでもできる");
+ return true;
 }
 function trophyCheckPlace(){
  if(!G||G.over)return;
  var f=G.area>=1?G.area:((G.fromArea||1)>1?(G.fromArea||1):0);
- if(f>=1&&f<=8)trophyGain("floor"+f);
+ if(f>=2&&f<=8)trophyGain("floor"+f); /* v100: 階層到達はB2から */
  if(G.inDungeon)trophyGain("dungeon");
 }
 
@@ -786,9 +835,12 @@ function equipValue(kind,obj){
  if(obj.sp)return Math.round(evalArmorSp(obj.sp))+(obj.bonus||0);
  return (obj.power||0)+(obj.bonus||0);
 }
-function equipDesc(kind,obj){
+/* v100: 長いカタカナ名は半角カタカナ表示（装備欄） */
+var HALF_KANA={"ア":"ｱ","イ":"ｲ","ウ":"ｳ","エ":"ｴ","オ":"ｵ","カ":"ｶ","キ":"ｷ","ク":"ｸ","ケ":"ｹ","コ":"ｺ","サ":"ｻ","シ":"ｼ","ス":"ｽ","セ":"ｾ","ソ":"ｿ","タ":"ﾀ","チ":"ﾁ","ツ":"ﾂ","テ":"ﾃ","ト":"ﾄ","ナ":"ﾅ","ニ":"ﾆ","ヌ":"ﾇ","ネ":"ﾈ","ノ":"ﾉ","ハ":"ﾊ","ヒ":"ﾋ","フ":"ﾌ","ヘ":"ﾍ","ホ":"ﾎ","マ":"ﾏ","ミ":"ﾐ","ム":"ﾑ","メ":"ﾒ","モ":"ﾓ","ヤ":"ﾔ","ユ":"ﾕ","ヨ":"ﾖ","ラ":"ﾗ","リ":"ﾘ","ル":"ﾙ","レ":"ﾚ","ロ":"ﾛ","ワ":"ﾜ","ヲ":"ｦ","ン":"ﾝ","ァ":"ｧ","ィ":"ｨ","ゥ":"ｩ","ェ":"ｪ","ォ":"ｫ","ャ":"ｬ","ュ":"ｭ","ョ":"ｮ","ッ":"ｯ","ー":"ｰ","・":"･","ガ":"ｶﾞ","ギ":"ｷﾞ","グ":"ｸﾞ","ゲ":"ｹﾞ","ゴ":"ｺﾞ","ザ":"ｻﾞ","ジ":"ｼﾞ","ズ":"ｽﾞ","ゼ":"ｾﾞ","ゾ":"ｿﾞ","ダ":"ﾀﾞ","ヂ":"ﾁﾞ","ヅ":"ﾂﾞ","デ":"ﾃﾞ","ド":"ﾄﾞ","バ":"ﾊﾞ","ビ":"ﾋﾞ","ブ":"ﾌﾞ","ベ":"ﾍﾞ","ボ":"ﾎﾞ","パ":"ﾊﾟ","ピ":"ﾋﾟ","プ":"ﾌﾟ","ペ":"ﾍﾟ","ポ":"ﾎﾟ","ヴ":"ｳﾞ"};
+function halfKanaLong(name){ if(!name||name.length<7)return name; return name.split("").map(function(c){return HALF_KANA[c]||c;}).join(""); }
+function equipDesc(kind,obj,compact){
  if(!obj)return "なし";
- return obj.name+"（"+equipValue(kind,obj)+"）";
+ return (compact?halfKanaLong(obj.name):obj.name)+"("+equipValue(kind,obj)+")"; /* v100: 括弧は半角 */
 }
 function itemDisp(){
  if(!G.item)return "なし";
@@ -1760,7 +1812,7 @@ function chestTinted(im,rarity,open){
 function drawChestArt(ctx,rarity,open){
  var im=artImg(open?"chestOpen":"chest",open?CHEST_OPEN_ART:CHEST_ART);
  if(!im)return;
- var cv=chestTinted(im,rarity,open), sc=Math.min(210/cv.width,180/cv.height);
+ var cv=chestTinted(im,rarity,open), sc=Math.min(140/cv.width,120/cv.height) /* v100: 宝箱を小さく（読み：最大140×120） */;
  drawOutlined(ctx,cv,160-cv.width*sc/2,192-cv.height*sc,cv.width*sc,cv.height*sc);
 }
 function drawScene(){
@@ -1790,12 +1842,12 @@ function drawScene(){
   drawShadow(ctx,224,182,34);
   if(pa)drawArtFit(ctx,pa,224,184,168,168,true); } /* v75: 人の旧グラフィック予備表示なし */
  else if(G.scene==="enemy"){ var art=(G._monName==="超高速うさぎ")?artImg("rabbit",RABBIT_ART):(["偽勇者","シャドウマン","ドッペルゲンガー","シェイプシフター","ミラージュモンスター","鏡面人間","闇の勇者","心の闇"].indexOf(G._monName)>=0)?heroArtImg():(monArtImg(G._monName.replace(/^真・/,""))||artImg("person:"+G._monName,PERSON_ART[G._monName])) /* v92: 真ボスは元の絵 */;
-  if(art){ var aw=art.naturalWidth, ah=art.naturalHeight, sc=Math.min(238/aw,196/ah)*(G._monSmall?0.8:1); /* v83: 気付かれていない敵は一回り小さく */
+  if(art){ var aw=art.naturalWidth, ah=art.naturalHeight, sc=Math.min(238/aw,188/ah) /* v100: 上限で合わせ頭切れ防止（下端190・上端2以上） */*(G._monSmall?0.8:1); /* v83: 気付かれていない敵は一回り小さく */
    var dw=aw*sc, dh=ah*sc, dx=196-dw/2, dy=190-dh;
    if(!ART_ALPHA[G._monName]){ ctx.fillStyle="rgba(255,255,255,0.92)"; ctx.fillRect(dx-4,dy-4,dw+8,dh+8); ctx.drawImage(art,dx,dy,dw,dh); }
    else drawOutlined(ctx,art,dx,dy,dw,dh); } /* v96: 背景は最背面、モンスターは前面＋黒縁 */
   else if(G._monName==="ミミック"||G._monName==="シンビオート"){ var ma2=artImg(G._monName==="ミミック"?"mimic":"symbiote",G._monName==="ミミック"?MIMIC_ART:SYMBIOTE_ART);
-   drawShadow(ctx,196,186,58); if(ma2)drawArtFit(ctx,ma2,196,190,238,196,false); } } /* v99: 旧グラフィック予備表示は削除 */
+   drawShadow(ctx,196,186,58); if(ma2)drawArtFit(ctx,ma2,196,190,238,188,false) /* v100 */; } } /* v99: 旧グラフィック予備表示は削除 */
  else if(G.scene==="chest"){ drawShadow(ctx,160,186,58); drawChestArt(ctx,G._chestRarity||1,!!G._chestOpen); } /* v99 */
  else if(G.scene==="spring"){ drawSpring(ctx,G._springKind); if(G._goddess){ drawShadow(ctx,214,156,26); var ga=artImg("goddess",GODDESS_ART); if(ga)drawArtFit(ctx,ga,214,166,168,168,true); else drawSprite(ctx,SPR_GODDESS,PAL_GODDESS,182,92,4); } }
  else if(G.scene==="food"){ var fa2=artImg("food:"+G.area,FOOD_ART[G.area]); drawShadow(ctx,160,182,52); if(fa2)drawArtFit(ctx,fa2,160,190,190,170,false); } /* v99 */
@@ -1943,24 +1995,25 @@ function render(){
  if(hlEl)hlEl.textContent=TYPE_JP[G.type]+"　レベル"+G.lv+"　"+(G.quest?questShort(G.quest)+"　":"")+(G.inDungeon?AREAS[G.area].dungeon:hereName());
  statusEl.innerHTML=
   '<div class="hpblk"><span class="k" style="color:var(--red);font-size:15px;">♥</span>'+
-    '<span class="v">'+Math.max(0,Math.ceil(G.hp))+" <small>/ "+G.maxhp+'</small></span>'+
+    '<span class="v">'+Math.max(0,Math.ceil(G.hp))+"<small>/"+G.maxhp+'</small></span>'+ /* v100 */
     '<div class="hpbar'+hpCls+'"><div style="width:'+hpPct+'%"></div></div>'+
     "</div>"+
   '<div class="meter">'+
     '<div class="mbar food"><div style="width:'+foodPct+'%"></div>'+
-    '<span class="num">🍞 '+G.food+" "+fc+"</span></div></div>"+
+    '<span class="num">🍞'+G.food+"/"+fc+"</span> /* v100: 斜線入り */</div></div>"+
   '<div class="goldrow">🪙 '+G.gold+"</div>"+
   '<div class="statrow">'+STAT_ORDER.map(function(s){
     return statDisp(s);
   }).join("")+"</div>";
  var equipEl=document.getElementById("equip");
  if(equipEl)equipEl.innerHTML=
+  '<div class="eqline">'+ /* v100: 装備欄2行、アイコンと名前は空白なし */
+    "<span>⚔️<b>"+equipDesc("weapon",G.weapon,true)+"</b></span>"+
+    "<span>🛡️<b>"+equipDesc("shield",G.shield,true)+"</b></span>"+
+    "<span>🥋<b>"+equipDesc("armor",G.armor,true)+"</b></span></div>"+
   '<div class="eqline">'+
-    "<span>⚔️ <b>"+equipDesc("weapon",G.weapon)+"</b></span>"+
-    "<span>🛡️ <b>"+equipDesc("shield",G.shield)+"</b></span>"+
-    "<span>🥋 <b>"+equipDesc("armor",G.armor)+"</b></span>"+
-    "<span>📦 <b>"+itemDispHtml()+"</b></span>"+
-    (spNow?("<span>🔮<b>"+spNow.name+"("+mNow+")</b></span>"):('<span class="dim">🔮 魔法なし</span>'))+"</div>";
+    "<span>📦<b>"+halfKanaLong(itemDispHtml())+"</b></span>"+
+    (spNow?("<span>🔮<b>"+halfKanaLong(spNow.name)+"("+mNow+")</b></span>"):('<span class="dim">🔮魔法なし</span>'))+"</div>";
  drawScene();
 }
 
@@ -3097,8 +3150,9 @@ function yoroyaSale(){
   function(){ log("鎧屋では何も買わなかった。","sys"); facilityDone(); },
   "価格 "+price+"G"+(trade>0?"（下取り -"+trade+"G）":"")+(hasItem("pass")?"（パスで半額）":""));
 }
-function facGuild(){
+function facGuild(skipGeneral){
  G.scene="shop"; G._shopKind="guild";
+ if(!skipGeneral&&reportGeneralQuests("ギルドがある。",function(){ facGuild(true); }))return; /* v100: 一般クエスト報告 */
  /* ギルドは型ごとの施設：4種（勇者／戦士／盗賊／魔術）から均等に1つを抽選する。
     自分の型のギルドも出る（付け替えはしない）。勇者ギルドがあるので勇者型にも戻れる */
  var t=pickNoRepeat(GUILD_TYPES,function(x){return "goods:guild:"+x;}); G._guildType=t;
@@ -3487,8 +3541,9 @@ function guideQuestOffice(){
  QCTX={done:function(){personDone();},area:(G.area===0?(G.fromArea||1):G.area),label:"出張案内人が受け付けている。",person:true};
  questOfficeMain();
 }
-function questOfficeMain(){
+function questOfficeMain(skipGeneral){
  if(!QCTX.person){ G.scene="shop"; G._shopKind="quest"; }
+ if(!skipGeneral&&reportGeneralQuests(QCTX.label,function(){ questOfficeMain(true); }))return; /* v100 */
  var q=G.quest;
  if(q&&q.done){
    askPair(QCTX.label+"依頼「"+questLabel(q)+"」は達成済みだ。報酬 "+q.reward+" 枚。報告しますか？",
@@ -4236,7 +4291,7 @@ var RARITY_SPELL={
  armor:3,sword:3,shield:3,heal:3,brave:3,enchant:3,wall:3,accident:3,encounter:3,
  force:4,berserk:4,guardian:4,invisible:4,
  judge:5,critical:5,revive:5,emblem:3, /* v93 */
- vision:3
+ vision:3,sneak:3 /* v100: 宝箱レア度3（読み）。魔法屋にも並ぶ */
 };
 /* 特殊装備のレア度（通常装備は性能値の梯子で決める） */
 var RARITY_WEAPON_SP={"パワーソード":4,"はやぶさの剣":4,"盗賊の剣":4,"ギャンブルソード":3};
@@ -4970,7 +5025,7 @@ var alien=(e.floor&&e.floor!==G.area); /* v78: 非在来種 */
 G._monCap=e.name+(e.special?"（特殊）":"")+(alien?"【非在来種】":""); /* v79 */
 galleryUnlock(e.name,"seen"); /* v78 */
 /* v81: 寝ているモンスター。敵遭遇の1/(30+階層×5)。特殊敵・ボスは対象外 */
-if(!e.special&&!e.boss&&!e.noSleep&&Math.random()<1/(30+(e.floor||G.area)*5))e.sleeping=true;
+if(!e.special&&!e.boss&&!e.noSleep&&Math.random()<1/(30+(e.floor||G.area)*5)+(spellActive("sneak")?0.23:0))e.sleeping=true; /* v100: スニークは通常判定に23%上乗せ、特殊敵・ボスには効かない */
 G._monSmall=!!e.sleeping; /* v83 */
 log(e.name+" が現れた！"+(alien?"【非在来種】":"")+(e.sleeping?" まだこちらに気付いていない。":""),"warn"); /* v79/v81 */
 var sub=e.cho?"危険度 ★★★★★":(e.levi?"危険度 ★★★★":(enemyKnown(e)?("危険度 "+((e.special||e.fixedPct!=null)?"★★★":dangerBand(enemyDiff(e)).stars)):"危険度 ？？")); /* v92: 最大値で星 */
@@ -5169,6 +5224,7 @@ function winBattle(e,isMaou){
  var gold=e.goldBonus!=null?e.goldBonus:Math.max(1,Math.floor(e.lv*Math.random()));
  G.gold+=gold; SFX.coin();
  log(e.name+"を倒した！ 金貨"+gold+"。","good");
+ if(e.name==="おたずね者")wantedGain(); /* v100: 賞金首の一般クエスト */
  var _yn=e.name.replace(/^真・/,""); G._yarare=MON_YARARE[_yn]?_yn:null; if(G._yarare)galleryUnlock(_yn,"yarare"); /* v92 */ /* v78: やられ絵を見たら開放 */
  /* 依頼所の討伐クエスト：対象の種を倒せば達成（報告は依頼所で） */
  questHit("slay",!!(G.quest&&G.quest.target===e.name));
@@ -5347,6 +5403,9 @@ function startNew(){
  movePrompt(); render();
 }
 function migrateRenames(){
+ /* v100: ドラゴンスレイヤー→竜殺しの剣（装備中・預かり分の引き継ぎ） */
+ ["weapon","shield","armor"].forEach(function(k){ if(G[k]&&G[k].name==="ドラゴンスレイヤー")G[k].name="竜殺しの剣"; });
+ var _v=loadVault(); if(_v.weapon&&_v.weapon.name==="ドラゴンスレイヤー"){_v.weapon.name="竜殺しの剣"; saveVault(_v);}
  var map={"山ネズミ":"ミノタウロス","ゴブリン":"グレムリン","トロール":"エキドナ","サボテン男":"ナイトクロウラー","修験者":"機械兵","超兵士":"実験体No.37"}; /* v93: 改名の引き継ぎ */
  if(G.kills){ for(var k in map){ if(G.kills[k]!=null&&G.kills[map[k]]==null)G.kills[map[k]]=G.kills[k]; } }
  if(G.quest&&map[G.quest.target])G.quest.target=map[G.quest.target];
@@ -5472,7 +5531,7 @@ document.addEventListener("DOMContentLoaded",function(){
    syncSoundLabel();
    var cs=document.getElementById("cfgStatus");
    if(G){ cs.textContent=TYPE_JP[G.type]+"　レベル"+G.lv+"　🪙"+G.gold+"　"+(G.inDungeon?AREAS[G.area].dungeon:hereName()); cs.classList.remove("hidden"); }
-   var ct=document.getElementById("cfgTrophy"); if(ct){ var ts=trophyState(); ct.textContent="🏆 トロフィー "+trophyCount()+"/"+TROPHY_DEFS.length+"："+TROPHY_DEFS.map(function(d){return (ts[d[0]]?"🏆":"・")+d[1];}).join("／"); } /* v99 */
+   var ct=document.getElementById("cfgTrophy"); if(ct){ var ts=trophyState(); ct.textContent="🏆 一般クエスト "+trophyCount()+"/"+TROPHY_DEFS.length+"（📜は未報告）："+TROPHY_DEFS.map(function(d){return (ts[d[0]]===2?"🏆":(ts[d[0]]===1?"📜":"・"))+d[1];}).join("／"); } /* v100 */
    else cs.classList.add("hidden");
    cfgPanel.classList.remove("hidden");
  }
