@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v100 -->
+<!-- ヴェーレンヨルン v101 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -90,7 +90,7 @@
   .hpbar.low{background:#000;} .hpbar.low>div{background:var(--red);}
   .meter{display:flex;align-items:center;gap:10px;padding:5px 10px;border-bottom:1px solid var(--line-soft);}
   .meter .k{font-size:11px;letter-spacing:2px;color:var(--dim);white-space:nowrap;}
-  .mbar{flex:1;height:17px;position:relative;background:var(--track);border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+  .mbar{flex:none;width:96px; /* v101: 食料ゲージも短く圧迫率を下げる */height:17px;position:relative;background:var(--track);border:1px solid var(--line);border-radius:4px;overflow:hidden;}
   .mbar>div{position:absolute;top:0;bottom:0;left:0;transition:width .25s;}
   .mbar.exp>div{background:var(--cyan);}
   .mbar.food>div{background:var(--amber);}
@@ -334,11 +334,11 @@ var AREAS=[
   ["サキュバス",200],["マスターキュートー",215],["ヴァンパイア",230],["デーモン",245],["ラルヴァ",260],
   ["死の騎士",280],["悪の女大幹部",295],["魔王",400]]}
 ];
-var WEAPONS=[["木の棒",3],["ナイフ",5],["ショートソード",10],["鉄の剣",15],["ブロードソード",20],["ロングソード",25],["ジャマダハル",30],["ダイヤソード",30],["鋼の剣",35],["バスターソード",40],["蛇腹剣",50],["騎士の大剣",55],["ミスリルソード",60],["名刀・村雨",66],["氷の剣",76],["炎の剣",86],["竜殺しの剣",100] /* v100: 改名 */,["英雄の剣",110],["覇王の剣",125]];
+var WEAPONS=[["木の棒",3],["ナイフ",5],["ショートソード",10],["鉄の剣",15],["ブロードソード",20],["ロングソード",25],["ジャマダハル",30],["ダイヤの剣",30] /* v101: 改名 */,["鋼の剣",35],["バスターソード",40],["蛇腹剣",50],["騎士の大剣",55],["ミスリルソード",60],["名刀・村雨",66],["氷の剣",76],["炎の剣",86],["竜殺しの剣",100] /* v100: 改名 */,["英雄の剣",110],["覇王の剣",125]];
 var WEAPON_SP=[["パワーソード","STR"],["はやぶさの剣","AGI"],["盗賊の剣","DEX"],["ギャンブルソード","GAMBLE"]];
-var SHIELDS=[["草の盾",5],["皮の盾",10],["銅の盾",15],["鉄の盾",20],["鋼の盾",30],["ダイヤシールド",30],["騎士の盾",35],["精霊の盾",35],["ミスリルシールド",40],["ドラゴンシールド",45],["聖騎士の盾",50],["ツインソード",10]];
+var SHIELDS=[["草の盾",5],["皮の盾",10],["銅の盾",15],["鉄の盾",20],["鋼の盾",30],["ダイヤの盾",30] /* v101: 改名 */,["騎士の盾",35],["精霊の盾",35],["ミスリルシールド",40],["ドラゴンシールド",45],["聖騎士の盾",50],["ツインソード",10]];
 var SHIELD_SP=[["疾風の盾","AGI"],["幸運の盾","LUK"],["スパイクシールド","STR"],["シールドブレード","STR"],["ギャンブルシールド","GAMBLE"],["魔力の盾","INT"]];
-var ARMORS=[["布の服",1],["旅人の服",3],["皮の鎧",5],["銅の鎧",10],["鉄の鎧",15],["聖者の衣",20],["鋼の鎧",20],["騎士の鎧",25],["ミスリルアーマー",30],["ダイヤアーマー",30],["マジカルアーマー",30],["ドラゴンメイル",35],["精霊の鎧",40],["生命の鎧",50],["黄金の鎧",60]];
+var ARMORS=[["布の服",1],["旅人の服",3],["皮の鎧",5],["銅の鎧",10],["鉄の鎧",15],["聖者の衣",20],["鋼の鎧",20],["騎士の鎧",25],["ミスリルアーマー",30],["ダイヤの鎧",30] /* v101: 改名 */,["マジカルアーマー",30],["ドラゴンメイル",35],["精霊の鎧",40],["生命の鎧",50],["黄金の鎧",60]];
 var ARMOR_SP=[["聖騎士の鎧","VIT+AGI"],["大地の鎧","VIT*0.8"],["幸運の鎧","LUK*0.8"],["ギャンブルアーマー","GAMBLE"],["暴食の鎧","BOUSHOKU"]];
 var ITEM_DEFS=[
  {id:"seal",name:"勇者の印",desc:"特別な品。鍛冶屋・鎧屋・盾屋・道具屋・教会で別の物と交換できる。商人ギルドでは500枚で売れる。"},
@@ -779,7 +779,7 @@ function armorVal(){ var a=G.armor; if(!a)return 0; if(a.sp==="GAMBLE")return (a
 /* ギャンブル装備の出目の範囲：ソード威力1〜100／シールド軽減率1〜50%／アーマー軽減値1〜100 */
 function gambleRange(kind){ return kind==="shield"?50:100; }
 /* 壊れない装備（v38）：ダイヤ系は破損判定を受けない（戦闘・罠・復活の全経路で共通） */
-var UNBREAKABLE={"ダイヤソード":1,"ダイヤアーマー":1,"ダイヤシールド":1};
+var UNBREAKABLE={"ダイヤの剣":1,"ダイヤの鎧":1,"ダイヤの盾":1,"ダイヤソード":1,"ダイヤアーマー":1,"ダイヤシールド":1}; /* v101: 改名後も破損判定なし（旧名も念のため） */
 function isUnbreakable(obj){ return !!(obj&&UNBREAKABLE[obj.name]); }
 function mkEquip(kind,name,power,sp){
  var o={name:name,power:power,sp:sp};
@@ -2000,7 +2000,7 @@ function render(){
     "</div>"+
   '<div class="meter">'+
     '<div class="mbar food"><div style="width:'+foodPct+'%"></div>'+
-    '<span class="num">🍞'+G.food+"/"+fc+"</span> /* v100: 斜線入り */</div></div>"+
+    '<span class="num">🍞'+G.food+"/"+fc+"</span></div></div>"+ /* v101: 斜線入り。コメントは文字列外 */
   '<div class="goldrow">🪙 '+G.gold+"</div>"+
   '<div class="statrow">'+STAT_ORDER.map(function(s){
     return statDisp(s);
@@ -5404,8 +5404,9 @@ function startNew(){
 }
 function migrateRenames(){
  /* v100: ドラゴンスレイヤー→竜殺しの剣（装備中・預かり分の引き継ぎ） */
- ["weapon","shield","armor"].forEach(function(k){ if(G[k]&&G[k].name==="ドラゴンスレイヤー")G[k].name="竜殺しの剣"; });
- var _v=loadVault(); if(_v.weapon&&_v.weapon.name==="ドラゴンスレイヤー"){_v.weapon.name="竜殺しの剣"; saveVault(_v);}
+ var _ren={"ドラゴンスレイヤー":"竜殺しの剣","ダイヤソード":"ダイヤの剣","ダイヤシールド":"ダイヤの盾","ダイヤアーマー":"ダイヤの鎧"}; /* v101: ダイヤ装備改名の引き継ぎ */
+ ["weapon","shield","armor"].forEach(function(k){ if(G[k]&&_ren[G[k].name])G[k].name=_ren[G[k].name]; });
+ var _v=loadVault(),_vc=false; ["weapon","shield","armor"].forEach(function(k){ if(_v[k]&&_ren[_v[k].name]){_v[k].name=_ren[_v[k].name];_vc=true;} }); if(_vc)saveVault(_v);
  var map={"山ネズミ":"ミノタウロス","ゴブリン":"グレムリン","トロール":"エキドナ","サボテン男":"ナイトクロウラー","修験者":"機械兵","超兵士":"実験体No.37"}; /* v93: 改名の引き継ぎ */
  if(G.kills){ for(var k in map){ if(G.kills[k]!=null&&G.kills[map[k]]==null)G.kills[map[k]]=G.kills[k]; } }
  if(G.quest&&map[G.quest.target])G.quest.target=map[G.quest.target];
@@ -5467,11 +5468,11 @@ function startContinue(saved){
 /* v78: ギャラリー表示。モンスター全員にやられ絵がある想定で120枠、見た絵から開放 */
 function renderGallery(){
  var box=document.getElementById("galleryBox"); if(!box)return;
- var gal=galleryState(), html="<h2>ギャラリー</h2>";
+ var gal=galleryState(), html="<h2>ギャラリー</h2>"; /* v101: デバッグモードはギャラリー全開放（保存記録は書き換えない読み） */
  for(var f=1;f<=8;f++){
   html+="<h2>B"+f+" "+escapeHtml(AREAS[f].name)+"</h2><div class=\"galgrid\">";
   AREAS[f].mon.forEach(function(m){
-   var name=m[0], g=gal[name]||{};
+   var name=m[0], g=debugMode?{seen:1,yarare:1}:(gal[name]||{}); /* v101 */
    html+="<div class=\"galcell\">";
    if(g.seen&&MON_ART[name])html+="<img class=\"galimg\" data-cap=\""+escapeHtml(name)+"\" src=\""+MON_ART[name]+"\" alt=\""+escapeHtml(name)+"\">";
    else html+="<div class=\"locked\">？</div>";
