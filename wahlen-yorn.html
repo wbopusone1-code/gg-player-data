@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v101 -->
+<!-- ヴェーレンヨルン v102 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -529,7 +529,7 @@ var POTENTIAL_MSG="潜在能力が引き出された気がする";
 function capOf(stat){
  var base=(CAP_BASE[G.type]||CAP_BASE.hero)[stat]||0;
  var bonus=(G.capBonus&&typeof G.capBonus[stat]==="number")?G.capBonus[stat]:0;
- return base+bonus; /* v90: 職業による限界値の上限（絶対天井）は廃止。限界値自体は残る */
+ return Math.min(255,base+bonus); /* v102: 限界値の天井は255 */
 }
 function addCapBonus(stat,n){
  if(!G.capBonus)G.capBonus={STR:0,VIT:0,AGI:0,DEX:0,INT:0,LUK:0};
@@ -798,10 +798,10 @@ function evalArmorSp(sp){
  var m=/^([A-Z]+)\*0\.8$/.exec(sp); if(m)return Math.floor(eff(m[1])*0.8);
  return eff(sp)*0.5;
 }
-/* 装備の式価格（武器・防具とも性能×10。v36で変更、+10の定数項は廃止）。特殊装備は価格を持たない */
+/* 装備の式価格（v102: 性能の二乗×0.5）。特殊装備は価格を持たない */
 function formulaPrice(kind,obj){
  if(!obj||obj.sp||obj.name==="なし")return 0;
- return (obj.power||0)*10;
+ var pw=obj.power||0; return Math.floor(pw*pw*0.5);
 }
 /* 下取り：今の同種装備の式価格の半額 */
 function tradeIn(kind){
@@ -1524,46 +1524,86 @@ function drawShop(ctx,kind){
  /* 主人公は店先に立つ */
  drawHero(ctx,20,98);
 }
-function drawSpring(ctx,kind){
- /* 水場の土台（岩と水面）。水の色と付属物は泉の種類で変える */
- ctx.fillStyle="#7d838a";
- [[84,156,10],[238,154,12],[110,168,8],[212,168,8]].forEach(function(rk){
-  ctx.beginPath(); ctx.arc(rk[0],rk[1],rk[2],0,Math.PI*2); ctx.fill(); });
- var water=kind==="INT"?"#3f8fd0":(kind==="DEX"?"#c07a2e":(kind==="LUK"?"#5a4ad0":(kind==="mana"?"#2fbfae":"#2f6fd0")));
- ctx.fillStyle=water; ctx.beginPath(); ctx.ellipse(160,158,84,24,0,0,Math.PI*2); ctx.fill();
- ctx.fillStyle="rgba(255,255,255,0.35)"; ctx.beginPath(); ctx.ellipse(160,156,56,14,0,0,Math.PI*2); ctx.fill();
- ctx.fillStyle="rgba(255,255,255,0.9)";
- ctx.fillRect(128,150,8,2); ctx.fillRect(178,160,10,2); ctx.fillRect(150,164,6,2);
- if(kind==="STR"){ /* 力の湧き水：岩の割れ目から水が湧く */
-  ctx.fillStyle="#6d7278"; ctx.fillRect(146,96,28,26);
-  ctx.fillStyle="#9fd8ff"; ctx.fillRect(156,110,8,34);
-  ctx.fillStyle="#cfeaff"; ctx.fillRect(158,110,3,34);
- } else if(kind==="VIT"){ /* 体力の温泉：湯気と桶 */
-  ctx.strokeStyle="rgba(255,255,255,0.75)"; ctx.lineWidth=3;
-  [136,160,184].forEach(function(x,i){ ctx.beginPath(); ctx.moveTo(x,138);
-   ctx.bezierCurveTo(x-8,120,x+8,112,x,94-i*4); ctx.stroke(); });
-  ctx.fillStyle="#8a5a2a"; ctx.fillRect(96,166,20,12); ctx.fillRect(204,166,20,12);
- } else if(kind==="INT"){ /* 知力の冷泉：氷の結晶 */
-  ctx.fillStyle="#bfe6ff";
-  [[110,128],[206,124],[160,108]].forEach(function(pt){ ctx.beginPath();
-   ctx.moveTo(pt[0],pt[1]-14); ctx.lineTo(pt[0]+7,pt[1]+10); ctx.lineTo(pt[0]-7,pt[1]+10); ctx.closePath(); ctx.fill(); });
- } else if(kind==="DEX"){ /* 技巧の鉱泉：鉱石の結晶 */
-  ctx.fillStyle="#e8a33d";
-  [[104,140],[214,136]].forEach(function(pt){ ctx.beginPath();
-   ctx.moveTo(pt[0],pt[1]-16); ctx.lineTo(pt[0]+8,pt[1]+8); ctx.lineTo(pt[0]-8,pt[1]+8); ctx.closePath(); ctx.fill(); });
-  ctx.fillStyle="#ffd94a"; ctx.fillRect(120,146,5,5); ctx.fillRect(196,150,5,5);
- } else if(kind==="AGI"){ /* 敏捷の間欠泉：吹き上がる水柱 */
-  ctx.fillStyle="rgba(159,216,255,0.85)"; ctx.fillRect(152,44,16,104);
-  ctx.fillStyle="rgba(255,255,255,0.9)"; ctx.fillRect(157,44,6,104);
-  ctx.beginPath(); ctx.ellipse(160,44,20,7,0,0,Math.PI*2); ctx.fill();
- } else if(kind==="LUK"){ /* 運命の霊泉：光の粒 */
-  ctx.fillStyle="#fff6bf";
-  [[120,110],[196,100],[160,84],[104,140],[220,138],[144,124]].forEach(function(pt){
-   ctx.fillRect(pt[0]-1,pt[1]-5,2,12); ctx.fillRect(pt[0]-5,pt[1]-1,12,2); });
- } else if(kind==="mana"){ /* マナの湧き水：青緑の光の粒 */
-  ctx.fillStyle="#bffbff";
-  [[124,116],[192,106],[160,92],[108,142],[216,140],[146,126]].forEach(function(pt){
-   ctx.fillRect(pt[0]-1,pt[1]-5,2,12); ctx.fillRect(pt[0]-5,pt[1]-1,12,2); });
+/* v102: 泉の絵（izumi_v16確定版）。種類で水面の色を替え、エフェクトはプログラム描画。
+   配置は640×512検品合成の左上(345,372)・295×140を320×224論理座標へ換算 */
+var SPRING_ART="使用中画像/その他/泉.webp";
+var SPRING_TINT={heal:null,
+ STR:{sat:0.28,val:1.05,milky:0.42,tint:[242,236,220]},
+ VIT:{hue:145,sat:0.38}, INT:{hue:195,sat:0.45,val:1.08},
+ DEX:{hue:32,sat:0.38,val:0.95}, AGI:{hue:335,sat:0.38},
+ LUK:{hue:52,sat:0.42}, mana:{hue:262,sat:0.5}};
+var _springCache={};
+function springTinted(im,kind){
+ if(_springCache[kind])return _springCache[kind];
+ var cv=document.createElement("canvas"); cv.width=im.naturalWidth; cv.height=im.naturalHeight;
+ var cx=cv.getContext("2d"); cx.drawImage(im,0,0);
+ var t=SPRING_TINT[kind];
+ if(t){
+  var d=cx.getImageData(0,0,cv.width,cv.height), px=d.data;
+  for(var i=0;i<px.length;i+=4){
+   if(px[i+3]<128)continue;
+   var r=px[i],g=px[i+1],b=px[i+2];
+   if(!(b>90&&b>r+25))continue; /* 水面だけ */
+   var mx=Math.max(r,g,b), mn=Math.min(r,g,b), df=mx-mn;
+   var h=0; if(df>0){ if(mx===r)h=((g-b)/df)%6; else if(mx===g)h=(b-r)/df+2; else h=(r-g)/df+4; h*=60; if(h<0)h+=360; }
+   var sat=mx?df/mx:0, val=mx/255;
+   if(t.hue!=null)h=(h+(t.hue-205)+360)%360;
+   sat=Math.min(1,sat*(t.sat!=null?t.sat:1)); val=Math.min(1,val*(t.val||1));
+   var c=val*sat, x=c*(1-Math.abs((h/60)%2-1)), m=val-c, rr,gg,bb;
+   if(h<60){rr=c;gg=x;bb=0;}else if(h<120){rr=x;gg=c;bb=0;}else if(h<180){rr=0;gg=c;bb=x;}
+   else if(h<240){rr=0;gg=x;bb=c;}else if(h<300){rr=x;gg=0;bb=c;}else{rr=c;gg=0;bb=x;}
+   rr=(rr+m)*255; gg=(gg+m)*255; bb=(bb+m)*255;
+   if(t.milky){ rr=rr*(1-t.milky)+t.tint[0]*t.milky; gg=gg*(1-t.milky)+t.tint[1]*t.milky; bb=bb*(1-t.milky)+t.tint[2]*t.milky; }
+   px[i]=rr; px[i+1]=gg; px[i+2]=bb;
+  }
+  cx.putImageData(d,0,0);
+ }
+ _springCache[kind]=cv; return cv;
+}
+var _springAnim=null;
+function drawSpringEffect(ctx,kind,t){
+ var i,x,y;
+ if(kind==="VIT"){ /* 湯気 */
+  ctx.strokeStyle="rgba(255,255,255,0.55)"; ctx.lineWidth=3; ctx.lineCap="round";
+  for(i=0;i<4;i++){ x=215+i*26; var ph=(t/900+i*0.37)%1;
+   ctx.globalAlpha=0.55*(1-ph); ctx.beginPath();
+   ctx.moveTo(x,196-ph*46);
+   ctx.bezierCurveTo(x-7,182-ph*46,x+7,168-ph*46,x,154-ph*46); ctx.stroke(); }
+  ctx.globalAlpha=1;
+ } else if(kind==="DEX"){ /* 炭酸の泡 */
+  ctx.strokeStyle="rgba(255,255,255,0.8)"; ctx.lineWidth=1.2;
+  for(i=0;i<16;i++){ var sd=thash(i,7,31); x=190+sd*120; var ph2=(t/1400+sd)%1; y=214-ph2*34;
+   ctx.globalAlpha=0.85*(1-ph2); ctx.beginPath(); ctx.arc(x,y,1.6+sd*2.6,0,Math.PI*2); ctx.stroke(); }
+  ctx.globalAlpha=1;
+ } else if(kind==="AGI"){ /* 画面自体に飛沫 */
+  ctx.fillStyle="rgba(210,235,255,0.75)";
+  for(i=0;i<46;i++){ var s1=thash(i,3,77), s2=thash(i,9,78);
+   x=s1*320; y=((s2*224+t/14*(0.6+s1))%224);
+   ctx.beginPath(); ctx.ellipse(x,y,1.4+s1*2.2,2.2+s2*3,0.25,0,Math.PI*2); ctx.fill(); }
+ } else if(kind==="LUK"){ /* 水面キラキラ */
+  for(i=0;i<14;i++){ var s3=thash(i,5,91); x=186+s3*126; y=176+thash(i,6,92)*40;
+   var tw=0.35+0.65*Math.abs(Math.sin(t/420+i*1.7));
+   ctx.strokeStyle="rgba(255,246,180,"+tw+")"; ctx.lineWidth=1.6;
+   ctx.beginPath(); ctx.moveTo(x-5,y); ctx.lineTo(x+5,y); ctx.moveTo(x,y-5); ctx.lineTo(x,y+5); ctx.stroke(); }
+ } else if(kind==="mana"){ /* オーラ */
+  var pu=0.75+0.25*Math.sin(t/650);
+  var gr=ctx.createRadialGradient(248,196,6,248,196,86*pu);
+  gr.addColorStop(0,"rgba(170,140,255,0.5)"); gr.addColorStop(0.6,"rgba(120,90,240,0.22)"); gr.addColorStop(1,"rgba(120,90,240,0)");
+  ctx.fillStyle=gr; ctx.beginPath(); ctx.ellipse(248,196,86*pu,52*pu,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="rgba(220,205,255,0.9)";
+  for(i=0;i<12;i++){ var s4=thash(i,11,55); x=196+s4*112; var ph3=(t/1800+s4)%1; y=212-ph3*64;
+   ctx.globalAlpha=1-ph3; ctx.fillRect(x,y,2.4,2.4); }
+  ctx.globalAlpha=1;
+ }
+}
+function drawSpring(ctx){
+ var colorKind=G._springColorKind||G._springKind||"heal";
+ var effectKind=G._springEffectKind||G._springKind||"heal";
+ var im=artImg("spring",SPRING_ART);
+ if(im)ctx.drawImage(springTinted(im,colorKind),172,163,148,61);
+ drawSpringEffect(ctx,effectKind,Date.now());
+ if(!_springAnim&&G.scene==="spring"&&["VIT","DEX","AGI","LUK","mana"].indexOf(effectKind)>=0){
+  _springAnim=setInterval(function(){ if(!G||G.scene!=="spring"){ clearInterval(_springAnim); _springAnim=null; return; } drawScene(); },130);
  }
 }
 function drawNest(ctx){ /* v81: 鳥の巣みたいな棲家（自前描画） */
@@ -1699,12 +1739,7 @@ function drawPreviewNextTile(ctx,tx,ty,next){
 function drawBackdrop(ctx,area){
  /* v99: 全階層・居住区に背景絵。旧プログラム背景描画は削除。未読込時は単色 */
  if(!drawBgImage(ctx,area)){ ctx.fillStyle="#20242a"; ctx.fillRect(0,0,320,224); }
- if(G.inDungeon){ /* 裏ダンジョンは暗く沈める */
-  ctx.fillStyle="rgba(6,4,14,0.42)"; ctx.fillRect(0,0,320,224);
-  var vg=ctx.createRadialGradient(160,110,60,160,110,210);
-  vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,0.55)");
-  ctx.fillStyle=vg; ctx.fillRect(0,0,320,224);
- }
+ /* v102: 裏用の背景絵があるため暗い膜と周辺減光は外した */
 }
 /* 縦穴（v56）：天井にドーンと穴が開き、光が差し込む */
 function drawShaftHole(ctx){
@@ -1849,7 +1884,7 @@ function drawScene(){
   else if(G._monName==="ミミック"||G._monName==="シンビオート"){ var ma2=artImg(G._monName==="ミミック"?"mimic":"symbiote",G._monName==="ミミック"?MIMIC_ART:SYMBIOTE_ART);
    drawShadow(ctx,196,186,58); if(ma2)drawArtFit(ctx,ma2,196,190,238,188,false) /* v100 */; } } /* v99: 旧グラフィック予備表示は削除 */
  else if(G.scene==="chest"){ drawShadow(ctx,160,186,58); drawChestArt(ctx,G._chestRarity||1,!!G._chestOpen); } /* v99 */
- else if(G.scene==="spring"){ drawSpring(ctx,G._springKind); if(G._goddess){ drawShadow(ctx,214,156,26); var ga=artImg("goddess",GODDESS_ART); if(ga)drawArtFit(ctx,ga,214,166,168,168,true); else drawSprite(ctx,SPR_GODDESS,PAL_GODDESS,182,92,4); } }
+ else if(G.scene==="spring"){ drawSpring(ctx); drawHero(ctx,118,110); /* v102: 主人公は泉より上・左へ20px（論理10px） */ if(G._goddess){ drawShadow(ctx,214,156,26); var ga=artImg("goddess",GODDESS_ART); if(ga)drawArtFit(ctx,ga,214,166,168,168,true); else drawSprite(ctx,SPR_GODDESS,PAL_GODDESS,182,92,4); } }
  else if(G.scene==="food"){ var fa2=artImg("food:"+G.area,FOOD_ART[G.area]); drawShadow(ctx,160,182,52); if(fa2)drawArtFit(ctx,fa2,160,190,190,170,false); } /* v99 */
  else if(G.scene==="safe")drawSafe(ctx);
  else if(G.scene==="tenbin"){ drawTenbin(ctx); }
@@ -3058,7 +3093,7 @@ function smithTrade(){
  var it=G.item, def=it?itemDef(it.id):null;
  if(it&&def&&def.ore){
    /* 料金は石の段によらず、強化する武器の現在威力（素の値＋ボーナス累積）×10（v36で変更） */
-   var plus=def.ore, cost=((G.weapon?G.weapon.power||0:0)+(G.weapon?G.weapon.bonus||0:0))*10;
+   var _pw=(G.weapon?G.weapon.power||0:0)+(G.weapon?G.weapon.bonus||0:0); var plus=def.ore, cost=Math.floor(_pw*_pw*0.5); /* v102: 金額は性能の二乗×0.5 */
    if(G.weapon&&G.weapon.sp){
      log("鍛冶屋：その武器は能力依存だ。鉱石じゃ強化できん。","sys"); smithSale(); return;
    }
@@ -3078,8 +3113,8 @@ function smithTrade(){
    価格は強化前の性能（今の装備の値）×10、応じたら+5 */
 function shopDupStrengthen(kind,obj,shopName){
  var cur=kind==="weapon"?G.weapon:(kind==="shield"?G.shield:G.armor);
- var price=equipValue(kind,cur)*10;
- askPair(shopName+"がある。今の『"+cur.name+"』と被っている。強化しようか？（"+price+"Gで+5）",
+ var _ev=equipValue(kind,cur); var price=Math.floor(_ev*_ev*0.5); /* v102 */
+ askPair(shopName+"がある。今日は魔鉱石があるから、『"+cur.name+"』を強化できるぞ（"+price+"Gで+5）",
          shopName+"がある。今の『"+cur.name+"』と被っている。強化はしないんですね？",
   function(){
     if(G.gold<price){ log("金貨が足りない（"+price+"枚必要）。","warn"); facilityDone(); }
@@ -3087,13 +3122,13 @@ function shopDupStrengthen(kind,obj,shopName){
       log("『"+cur.name+"』を強化した！ +5のボーナスが付いた（ボーナス合計+"+cur.bonus+"、-"+price+"G）。","good"); facilityDone(); }
   },
   function(){ log("鍛冶屋での強化はしなかった。","sys"); facilityDone(); },
-  "価格 "+price+"G（強化前の性能 "+equipValue(kind,cur)+"×10）／ 今の装備："+equipDesc(kind,cur));
+  "価格 "+price+"G（強化前の性能 "+equipValue(kind,cur)+"の二乗×0.5）／ 今の装備："+equipDesc(kind,cur));
 }
 function smithSale(){
  var w=pickNoRepeat(WEAPONS,function(x){return "goods:"+x[0];}); var obj={name:w[0],power:w[1],sp:null};
  if(isDupEquip("weapon",obj)){ shopDupStrengthen("weapon",obj,"鍛冶屋"); return; }
  var trade=tradeIn("weapon");
- var price=finalPrice(Math.max(0,w[1]*10-trade));
+ var price=finalPrice(Math.max(0,formulaPrice("weapon",obj)-trade)); /* v102 */
  askPair("鍛冶屋がある。⚔️"+w[0]+"（"+w[1]+"）――価格 "+price+"G。買いますか？","鍛冶屋がある。⚔️"+w[0]+"（"+w[1]+"）――価格 "+price+"G。立ち去りますか？",
   function(){
     if(G.gold<price){ log("金貨が足りない（"+price+"枚必要）。","warn"); facilityDone(); }
@@ -3101,6 +3136,23 @@ function smithSale(){
   },
   function(){ log("鍛冶屋では何も買わなかった。","sys"); facilityDone(); },
   "価格 "+price+"G"+(trade>0?"（下取り -"+trade+"G）":"")+(hasItem("pass")?"（パスで半額）":"")+" ／ 今の武器："+equipDesc("weapon",G.weapon));
+}
+/* v102: 魔鉱石を持って盾屋・鎧屋へ行っても強化できる。金額は武器と同じ（性能の二乗×0.5） */
+function oreTrade(kind,shopName,saleFn){
+ var it=G.item, def=it?itemDef(it.id):null;
+ if(!it||!def||!def.ore){ saleFn(); return; }
+ var cur=kind==="shield"?G.shield:G.armor;
+ if(cur&&cur.sp){ log(shopName+"：その装備は能力依存だ。鉱石じゃ強化できん。","sys"); saleFn(); return; }
+ var plus=def.ore, _pw=(cur?cur.power||0:0)+(cur?cur.bonus||0:0), cost=Math.floor(_pw*_pw*0.5);
+ var nm=kind==="shield"?"盾":"鎧";
+ askPair(shopName+"がある。"+def.name+"で"+nm+"強化（性能+"+plus+"・料金 "+cost+"G）。強化しますか？",shopName+"がある。"+def.name+"で"+nm+"強化（性能+"+plus+"・料金 "+cost+"G）。立ち去りますか？",
+  function(){
+   if(G.gold<cost){ log("金貨が足りない（"+cost+"枚必要）。","warn"); }
+   else if(cur){ G.gold-=cost; cur.power=(cur.power||0)+plus; G.item=null; SFX.chest(); log(nm+"を強化した！ "+cur.name+" 性能→"+cur.power+"（- "+cost+"G）","good"); }
+   facilityDone();
+  },
+  function(){ log("魔鉱石での強化はしなかった。","sys"); facilityDone(); },
+  def.name+"：性能+"+plus+" ／ 料金 "+cost+"G（鉱石は消費する）");
 }
 function facTateya(){
  G.scene="shop"; G._shopKind="tateya";
@@ -3111,10 +3163,10 @@ function facTateya(){
     "鍛冶屋なら鋼の剣、鎧屋なら騎士の鎧、道具屋なら復活の宝玉、教会なら秘めたる力にも換わる品だ");
    return;
  }
- tateyaSale();
+ oreTrade("shield","盾屋",tateyaSale); /* v102 */
 }
 function tateyaSale(){
- var s2=pickNoRepeat(SHIELDS,function(x){return "goods:"+x[0];}); var obj={name:s2[0],power:s2[1],sp:null}; var base=s2[1]*10; var label="🛡️ "+s2[0]+"（"+s2[1]+(s2[0]==="ツインソード"?"・力+20":"")+"）";
+ var s2=pickNoRepeat(SHIELDS,function(x){return "goods:"+x[0];}); var obj={name:s2[0],power:s2[1],sp:null}; var base=formulaPrice("shield",obj); /* v102 */ var label="🛡️ "+s2[0]+"（"+s2[1]+(s2[0]==="ツインソード"?"・力+20":"")+"）";
  if(isDupEquip("shield",obj)){ shopDupStrengthen("shield",obj,"盾屋"); return; }
  var trade=tradeIn("shield");
  var price=finalPrice(Math.max(0,base-trade));
@@ -3135,10 +3187,10 @@ function facYoroya(){
     "鍛冶屋なら鋼の剣、盾屋ならツインソード、道具屋なら復活の宝玉、教会なら秘めたる力にも換わる品だ");
    return;
  }
- yoroyaSale();
+ oreTrade("armor","鎧屋",yoroyaSale); /* v102 */
 }
 function yoroyaSale(){
- var a2=pickNoRepeat(ARMORS,function(x){return "goods:"+x[0];}); var obj={name:a2[0],power:a2[1],sp:null}; var base=a2[1]*10; var label="🥋 "+a2[0]+"（"+a2[1]+"）";
+ var a2=pickNoRepeat(ARMORS,function(x){return "goods:"+x[0];}); var obj={name:a2[0],power:a2[1],sp:null}; var base=formulaPrice("armor",obj); /* v102 */ var label="🥋 "+a2[0]+"（"+a2[1]+"）";
  if(isDupEquip("armor",obj)){ shopDupStrengthen("armor",obj,"鎧屋"); return; }
  var trade=tradeIn("armor");
  var price=finalPrice(Math.max(0,base-trade));
@@ -3295,7 +3347,7 @@ function facMerchantGuild(){
  });
  if(!cands.length){ log("商人ギルド：買い取れる品は持っていないようだな。","sys"); facilityDone(); return; }
  var pr=pick(cands), kind=pr[0], obj=pr[1];
- var buyPrice=Math.floor(equipValue(kind,obj)*10/2);
+ var _bv=equipValue(kind,obj); var buyPrice=Math.floor(_bv*_bv*0.5/2); /* v102 */
  askPair("商人ギルドがある。その『"+obj.name+"』を "+buyPrice+"枚で買い取ろう。売りますか？",
          "商人ギルドがある。その『"+obj.name+"』を "+buyPrice+"枚で買い取ろう。立ち去りますか？",
   function(){
@@ -3304,7 +3356,7 @@ function facMerchantGuild(){
     log("『"+obj.name+"』を "+buyPrice+" 枚で売った。","good"); facilityDone();
   },
   function(){ log("商人ギルドでは売らなかった。","sys"); facilityDone(); },
-  "買取価格 "+buyPrice+"G（売価 "+(equipValue(kind,obj)*10)+"Gの半分）／ 今の装備："+equipDesc(kind,obj));
+  "買取価格 "+buyPrice+"G（売価 "+Math.floor(_bv*_bv*0.5)+"Gの半分）／ 今の装備："+equipDesc(kind,obj));
 }
 function facItemShop(){
  G.scene="shop"; G._shopKind="item";
@@ -3660,6 +3712,8 @@ function offerSpell(spId,done){
   spellEffectText(sp)+" ／ 今の魔法："+(cur?cur.name:"なし")+"（入れ替えると消える）");
 }
 function offerItem(it,done){
+ /* v102: アイテムの被りは魔法と同様に瓶詰め妖精（全能力の限界値+1） */
+ if(G.item&&it.id!=="acc"&&G.item.id===it.id){ fairyCapBonus(); done(); render(); return; }
  var def=it.id==="acc"?null:itemDef(it.id);
  var name=it.id==="acc"?it.name:(def?def.name:it.name);
  var desc=(it.id==="acc"?it.desc:(def?def.desc:""));
@@ -3732,16 +3786,15 @@ var SPRING_DEFS={
 };
 /* 泉の出現は8種均等（既存7種＋マナの湧き水） */
 var SPRING_KINDS=["heal","STR","VIT","AGI","DEX","INT","LUK","mana"];
-/* ハズレの泉は、当たりの名前に使う字のそっくり字に化ける（対応のある字だけ） */
-var SPRING_ALIKE={"力":"カ","体":"休","技":"伎","知":"智","運":"連"};
-/* 泉の名前は「」で括って出す。ハズレは開き括弧だけ半角の「｢」になる。
+/* v102: 毒で名前の字は変えない。「」の半角だけ残す（開きだけ・閉じだけ・両方が各33.33%）。
    目のいい人だけが事前に見分けられる、隠れた手がかり */
 function springLabel(k,bad){
  var n=SPRING_DEFS[k].name;
  if(!bad)return "「"+n+"」";
- var out="";
- for(var i=0;i<n.length;i++)out+=SPRING_ALIKE[n[i]]||n[i];
- return "｢"+out+"」";
+ var r=Math.random();
+ if(r<1/3)return "｢"+n+"」";
+ if(r<2/3)return "「"+n+"｣";
+ return "｢"+n+"｣";
 }
 function springEvent(){ springEventImpl(false); }
 /* 謎の泉（v33・フィールド別枠2%）：中身は既存8種のどれかで当たり・ハズレ両方ありうるが、
@@ -3755,7 +3808,18 @@ function springEventImpl(mystery){
  /* ハズレ率：通常の泉は2/5（当たり60%）。謎の泉は当たり35%・毒65%（変更・決定2026-12-03）。
     当たり／ハズレは泉が出現した時点で先に決めておく（入る時に抽選しない） */
  var bad=Math.random()<(mystery?0.65:0.4);
- G._springKind=mystery?"mystery":k; /* 謎の泉は描画でも正体を出さない */
+ G._springKind=mystery?"mystery":k;
+ /* v102: 謎の泉は色かエフェクトが正しく表示される（色だけ・エフェクトだけ・両方が各33.33%）。
+    間違っている方は別の種類の色・エフェクト */
+ if(mystery){
+  var effKinds=["VIT","DEX","AGI","LUK","mana"];
+  var wrongColor=pick(SPRING_KINDS.filter(function(x){return x!==k;}));
+  var wrongEffect=pick(effKinds.filter(function(x){return x!==k;}));
+  var mr=Math.random();
+  if(mr<1/3){ G._springColorKind=k; G._springEffectKind=wrongEffect; }
+  else if(mr<2/3){ G._springColorKind=wrongColor; G._springEffectKind=k; }
+  else { G._springColorKind=k; G._springEffectKind=k; }
+ } else { G._springColorKind=k; G._springEffectKind=k; }
  /* 依頼所の泉発見クエスト：対象の泉が出現した（発見した）時点で達成（謎の泉も中身の泉として数える） */
  questHit("spring",!!(G.quest&&G.quest.target===k));
  var label=mystery?"「謎の泉」":springLabel(k,bad);
@@ -3799,7 +3863,7 @@ function goddessTargets(k){
 /* 限界値を絶対天井まで引き上げる（告知は共通文だけ） */
 function raiseCapsToCeil(stats){
  stats.forEach(function(s){
-  var ceil=(CAP_CEIL[G.type]||CAP_CEIL.hero)[s]||90;
+  var ceil=255; /* v102 */
   var base=(CAP_BASE[G.type]||CAP_BASE.hero)[s]||0;
   if(!G.capBonus)G.capBonus={STR:0,VIT:0,AGI:0,DEX:0,INT:0,LUK:0};
   var need=ceil-base-(G.capBonus[s]||0);
@@ -3824,7 +3888,7 @@ function goddessBlessing(targets){
  }
 }
 function goddessDirectEvent(){
-G.scene="spring"; G._goddess=true; trophyGain("goddess"); /* v99 */
+G.scene="spring"; G._goddess=true; G._springColorKind="heal"; G._springEffectKind="heal"; trophyGain("goddess"); /* v102 */ /* v99 */
 /* v78: 出張女神の抽選を増やす（お布施/地上転送/体力回復/食料満タン） */
 var opts=["offer","warp"];
 if(G.hp<G.maxhp)opts.push("heal");
@@ -3960,9 +4024,9 @@ function merchantEvent(){
     function(){ log("行商人からは買わなかった。","sys"); movePrompt(); },"流れの行商人");
  } else {
    var obj,price4,label,trade=tradeIn(kind);
-   if(kind==="weapon"){ var w=pickNoRepeat(WEAPONS,function(x){return "goods:"+x[0];}); obj={name:w[0],power:w[1],sp:null}; price4=Math.round((w[1]*10)*factor); label="⚔️ "+w[0]+"（"+w[1]+"）"; }
-   if(kind==="shield"){ var s=pickNoRepeat(SHIELDS,function(x){return "goods:"+x[0];}); obj={name:s[0],power:s[1],sp:null}; price4=Math.round((s[1]*10)*factor); label="🛡️ "+s[0]+"（"+s[1]+"）"; }
-   if(kind==="armor"){ var ar=pickNoRepeat(ARMORS,function(x){return "goods:"+x[0];}); obj={name:ar[0],power:ar[1],sp:null}; price4=Math.round((ar[1]*10)*factor); label="🥋 "+ar[0]+"（"+ar[1]+"）"; }
+   if(kind==="weapon"){ var w=pickNoRepeat(WEAPONS,function(x){return "goods:"+x[0];}); obj={name:w[0],power:w[1],sp:null}; price4=Math.round(formulaPrice("weapon",obj)*factor) /* v102 */; label="⚔️ "+w[0]+"（"+w[1]+"）"; }
+   if(kind==="shield"){ var s=pickNoRepeat(SHIELDS,function(x){return "goods:"+x[0];}); obj={name:s[0],power:s[1],sp:null}; price4=Math.round(formulaPrice("shield",obj)*factor) /* v102 */; label="🛡️ "+s[0]+"（"+s[1]+"）"; }
+   if(kind==="armor"){ var ar=pickNoRepeat(ARMORS,function(x){return "goods:"+x[0];}); obj={name:ar[0],power:ar[1],sp:null}; price4=Math.round(formulaPrice("armor",obj)*factor) /* v102 */; label="🥋 "+ar[0]+"（"+ar[1]+"）"; }
    if(isDupEquip(kind,obj)){
      /* v70: 行商人は被った場合のみ瓶詰め妖精50Gを売る。剣/鎧/盾で色分け */
      var cur2=kind==="weapon"?G.weapon:(kind==="shield"?G.shield:G.armor);
@@ -4095,7 +4159,7 @@ function monFightEvent(){
      winner.sleeping=true; G._monSmall=true; /* v83: 気付かれていない間は一回り小さく表示 */
      log("まだこちらに気付いていない。","info");
      var sub=enemyKnown(winner)?("危険度 "+dangerBand(enemyDiff(winner)).stars):"危険度 ？？";
-     if(G.type==="mage"&&spellActive("instinct")&&(G.kills[winner.name]||0)>0)sub+=" ✓";
+     if(G.type==="mage"&&(spellActive("instinct")||mageSeesDanger(winner))&&(G.kills[winner.name]||0)>0)sub+=" ✓"; /* v102 */
      G._pending={kind:"enemy",e:winner,sub:sub};
      askPair("戦いますか？","立ち去りますか？",
       function(){ fight(winner,false); },
@@ -4819,8 +4883,10 @@ if(r<bossP){ var b=a.mon[14]; return {name:b[0],lv:b[1],cat:"boss",boss:true,arc
 if(Math.random()<0.10)return trackerEnemy(fl); /* v90: 追跡者は特殊敵の10%（人影からは出ない） */
 return {name:a.special,lv:G.lv+10+a.corr,cat:"special",special:true,arch:"shadow",floor:fl}; /* v80: 表特殊は残り1%、裏は5% */
 }
+function mageSeesDanger(e){ return G.type==="mage"&&eff("INT")>=((e&&e.floor)||curFloor())*12; } /* v102: 魔術型は知力≧階層×12で危険度と済が見える */
 function enemyKnown(e){
  /* 危険度が見えるのは、インスティンクト装備中・モンスター図鑑所持中・倒した事のある敵 */
+ if(mageSeesDanger(e))return true;
  if(spellActive("instinct"))return true;
  if(hasItem("zukan"))return true;
  if((G.kills[e.name]||0)>0)return true;
@@ -5029,7 +5095,7 @@ if(!e.special&&!e.boss&&!e.noSleep&&Math.random()<1/(30+(e.floor||G.area)*5)+(sp
 G._monSmall=!!e.sleeping; /* v83 */
 log(e.name+" が現れた！"+(alien?"【非在来種】":"")+(e.sleeping?" まだこちらに気付いていない。":""),"warn"); /* v79/v81 */
 var sub=e.cho?"危険度 ★★★★★":(e.levi?"危険度 ★★★★":(enemyKnown(e)?("危険度 "+((e.special||e.fixedPct!=null)?"★★★":dangerBand(enemyDiff(e)).stars)):"危険度 ？？")); /* v92: 最大値で星 */
-if(G.type==="mage"&&spellActive("instinct")&&(G.kills[e.name]||0)>0)sub+=" ✓"; /* v78: 魔術師型+インスティンクトで討伐済み✓ */
+if(G.type==="mage"&&(spellActive("instinct")||mageSeesDanger(e))&&(G.kills[e.name]||0)>0)sub+=" ✓"; /* v102 */
  G._pending={kind:"enemy",e:e,sub:sub};
  askPair("戦いますか？","逃げますか？",
   function(){ fight(e,false); },
@@ -5277,7 +5343,7 @@ if(e.idx===2||(a.mon[2]&&a.mon[2][0]===e.name)){ var f=Math.max(1,Math.floor(e.l
  render();
 }
 /* レベルアップ処理：型ごとの成長配分（6能力で合計+12。せいちょうカブで2倍）。
-   最大HPはVITの30%上がるが、現在HPは増やさない（レベルアップでは回復しない）。
+   最大HPはVITの15%上がる（v102）が、現在HPは増やさない（レベルアップでは回復しない）。
    食料上限は最大HPの1/2に連動するため、最大HPが伸びれば自動で増える。秘伝書を持っていれば全能力+1が追加で付く */
 function levelUp(){
  G.lv++;
@@ -5288,7 +5354,7 @@ function levelUp(){
  /* 自己啓発本：持っているとレベルアップ時に全能力の限界値が+1される。効果は表に出ないので告知もしない */
  if(hasItem("selfbook")){ STATS.forEach(function(s){ addCapBonus(s,1); }); }
  addCapBonus(pick(STATS),1); /* v76: レベルアップ時にランダムな能力1つの限界値+1（告知なし） */
- var hpg=Math.min(Math.floor(eff("VIT")*0.3),Math.max(0,999-G.maxhp)); G.maxhp+=hpg; clampHp(); /* v91: 最大HP999上限 */
+ var hpg=Math.min(Math.floor(eff("VIT")*0.15),Math.max(0,999-G.maxhp)); G.maxhp+=hpg; clampHp(); /* v91: 最大HP999上限 */
  playJingle("levelup"); /* v86 */
  G._levelup=true; /* v56: レベルアップ画像を出す（次に歩くまで） */
  log("レベルアップ！ Lv"+G.lv+" になった。（最大HP+"+hpg+hidenNote+"）","good");
