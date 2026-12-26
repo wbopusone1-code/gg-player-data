@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v102 -->
+<!-- ヴェーレンヨルン v103 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -1888,6 +1888,7 @@ function drawScene(){
  else if(G.scene==="food"){ var fa2=artImg("food:"+G.area,FOOD_ART[G.area]); drawShadow(ctx,160,182,52); if(fa2)drawArtFit(ctx,fa2,160,190,190,170,false); } /* v99 */
  else if(G.scene==="safe")drawSafe(ctx);
  else if(G.scene==="tenbin"){ drawTenbin(ctx); }
+ else if(G.scene==="minigame"){ drawMinigame(ctx); } /* v103 */
  else if(G.scene==="witch"){ drawHero(ctx,36,110); var wa=artImg("witch:"+G._witch,WITCH_ART[G._witch]); if(wa)drawArtFit(ctx,wa,205,196,230,196,true); }
  else if(G.scene==="arena"){ drawHero(ctx,52,110); var aa=G._arenaName?artImg("arena:"+G._arenaName,ARENA_ART[G._arenaName]):null; if(aa)drawArtFit(ctx,aa,214,190,190,190,false); } /* v90: 闘技場 */
  else if(G.scene==="nest"){ drawHero(ctx,52,110); drawNest(ctx); } /* v81: 棲家 */
@@ -2327,6 +2328,10 @@ else if(!forceEvent&&r<dBand+0.01+(deathRecoveryHere()?0.01:0)){ runEv("tenbin",
 else if(!forceEvent&&r<dBand+0.02+(deathRecoveryHere()?0.01:0)){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else runEv("monfight",function(){monFightEvent();},accUsed); render(); return;} /* v82: モンスター同士の争い、裏も何も起きないから1% */
 else if(!forceEvent&&r<dBand+0.05+(deathRecoveryHere()?0.01:0)&&!trueBossDone(G.area)){ runEv("gate",function(){gateEvent();},accUsed); render(); return;} /* v92: 裏はゲート3% */
 else if(!forceEvent&&r<dBand+0.06+(deathRecoveryHere()?0.01:0)&&!G.choDead){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else runEv("choheishi",function(){choheishiEvent();},accUsed); render(); return;} /* v92: 超兵士は裏も何もないから1% */
+else if(!forceEvent&&r<dBand+0.07+(deathRecoveryHere()?0.01:0)){ runEv("amida",function(){amidaEvent();},accUsed); render(); return;} /* v103: あみだくじは裏のみ、何もないから1% */
+else if(!forceEvent&&r<dBand+0.08+(deathRecoveryHere()?0.01:0)){ runEv("rock",function(){rockEvent();},accUsed); render(); return;} /* v103: 岩転がりは裏のみ1% */
+else if(!forceEvent&&r<dBand+0.09+(deathRecoveryHere()?0.01:0)){ runEv("quiz",function(){quizEvent();},accUsed); render(); return;} /* v103: y/nクイズは裏のみ1% */
+else if(!forceEvent&&r<dBand+0.10+(deathRecoveryHere()?0.01:0)){ runEv("seq",function(){seqEvent();},accUsed); render(); return;} /* v103: Y/N並び押しは裏のみ1% */
 else { nothingOutcome(forceEvent,accUsed); render(); return;}
    if(er<dEnc){ if(encounterBlocked())nothingOutcome(forceEvent,accUsed); else encounter(); }
    else if(er<dEnc+0.03){ runEv("chest",function(){chestEvent(false);},accUsed); }
@@ -4718,6 +4723,676 @@ else if(loot.t==="spell"){ offerSpell(loot.obj,done);}
 else done();
 render();
 }
+/* ================= v103: 裏ミニゲーム4種（あみだくじ／岩転がり／y/nクイズ／Y/N並び押し） =================
+   全て裏（ダンジョン内）の「何もない」から各1%。Y/Nは反転・パニック・ミラーの影響を受けない直接入力（読み）。 */
+var MG=null, mgIv=null;
+function mgClearTimer(){ if(mgIv){ clearInterval(mgIv); mgIv=null; } }
+function mgStop(){ mgClearTimer(); MG=null; }
+function mgInput(text,sub,fnY,fnN){
+ if(qEl)qEl.textContent=text; if(qSubEl)qSubEl.textContent=sub||"";
+ curQ={onYes:fnY,onNo:fnN};
+ var by=document.getElementById("btnY"),bn=document.getElementById("btnN");
+ if(by)by.disabled=false; if(bn)bn.disabled=false;
+}
+function mgNoInput(text,sub){
+ if(qEl)qEl.textContent=text; if(qSubEl)qSubEl.textContent=sub||"";
+ curQ=null;
+ var by=document.getElementById("btnY"),bn=document.getElementById("btnN");
+ if(by)by.disabled=true; if(bn)bn.disabled=true;
+}
+function mgLoop(){
+ mgClearTimer();
+ mgIv=setInterval(function(){
+  if(!MG||!G||G.over){ mgClearTimer(); return; }
+  if(MG.tick)MG.tick();
+  if(MG)drawScene();
+ },50);
+}
+function mgFinish(msg){
+ mgStop();
+ if(msg)log(msg,"sys");
+ G.scene="dungeonIn"; dungeonPrompt(); render();
+}
+function mgDamage(pct,cause){
+ var d=Math.max(1,Math.ceil(G.maxhp*pct)); G.hp-=d; SFX.hurt();
+ log("HPが "+d+" 減った。","bad");
+ if(G.hp<=0){ mgStop(); onDeath({name:cause,cause:cause+"で命を落とした。"}); return false; }
+ if(ariadneCheck()){ mgStop(); return false; }
+ render(); return true;
+}
+function mgChest(){
+ mgStop(); G.scene="chest"; G._chestRarity=rollChestRarity(); G._chestOpen=true; render();
+ SFX.chest(); log("宝箱を開けた！（罠も鍵もない）","good");
+ giveLoot(drawChestLoot(G._chestRarity),function(){ G.scene="dungeonIn"; dungeonPrompt(); });
+}
+function mgAbilityUp(){
+ var s=pick(STATS); G.stats[s]=(G.stats[s]||0)+1;
+ log(STAT_1[s]+"が1上がった！","good"); SFX.levelup();
+}
+function mgGoldPlate(ctx,x,y,w,h){
+ var gr=ctx.createLinearGradient(x,y,x,y+h);
+ gr.addColorStop(0,"#f6d365"); gr.addColorStop(0.5,"#e8b93c"); gr.addColorStop(1,"#c9931d");
+ ctx.fillStyle=gr; ctx.fillRect(x,y,w,h);
+ ctx.strokeStyle="#8a6d00"; ctx.lineWidth=3; ctx.strokeRect(x+1.5,y+1.5,w-3,h-3);
+ ctx.fillStyle="#8a6d00";
+ [[x+9,y+9],[x+w-9,y+9],[x+9,y+h-9],[x+w-9,y+h-9]].forEach(function(p){
+  ctx.beginPath(); ctx.arc(p[0],p[1],3.5,0,Math.PI*2); ctx.fill();
+ });
+}
+function mgGauge(ctx,x,y,w,h,frac){
+ ctx.fillStyle="#222"; ctx.fillRect(x,y,w,h);
+ ctx.fillStyle="#e65100"; ctx.fillRect(x,y,w*Math.max(0,Math.min(1,frac)),h);
+ ctx.strokeStyle="#000"; ctx.lineWidth=1.5; ctx.strokeRect(x,y,w,h);
+}
+function drawMinigame(ctx){
+ if(!MG)return;
+ if(MG.kind==="amida")drawAmida(ctx);
+ else if(MG.kind==="rock")drawRock(ctx);
+ else if(MG.kind==="quiz")drawQuiz(ctx);
+ else if(MG.kind==="seq")drawSeq(ctx);
+}
+
+/* ---------- 1. あみだくじ ---------- */
+var AMIDA_ICON={heal:"♥",food:"🍞",mana:"🔮",coin:"🪙",chest:"💰",ability:"⭐",bomb:"💣",pit:"🕳",ret:"👼",foodDown:"👄",teleport:"🪽",goldLose:"💸",mimic:"💰"};
+function amidaPick(pool){
+ var tot=0,i; for(i=0;i<pool.length;i++)tot+=pool[i][1];
+ var x=Math.random()*tot;
+ for(i=0;i<pool.length;i++){ x-=pool[i][1]; if(x<0)return pool[i][0]; }
+ return pool[pool.length-1][0];
+}
+function amidaEvent(){
+ var f=curFloor();
+ var rungs=f<=3?2:(f<=6?3:4);
+ var midN=f===1?1:(f<=3?2:(f<=6?3:4));
+ var rewardSide=Math.random()<0.5?0:1; /* 0=左ゴールが報酬 */
+ var rewardGoal=amidaPick([["chest",30],["heal",20],["coin",20],["food",10],["mana",10],["ability",5]]);
+ var penaltyGoal=amidaPick([["bomb",25],["foodDown",20],["goldLose",20],["mimic",15],["pit",8],["teleport",7],["ret",5]]);
+ var goals=[]; goals[rewardSide]=rewardGoal; goals[1-rewardSide]=penaltyGoal;
+ /* 横線：上から下へ。y位置は等間隔＋ばらつき、斜めの向きはランダム */
+ var top=34,bottom=188, rungYs=[];
+ for(var i=0;i<rungs;i++)rungYs.push(top+(bottom-top)*(i+1)/(rungs+1)+rnd(-6,6));
+ rungYs.sort(function(a,b){return a-b;});
+ var slopes=rungYs.map(function(){ return Math.random()<0.5?-14:14; });
+ /* 途中アイコン：横線の間の帯に置く。移動系（穴・テレポーター・帰還）は報酬側の道には出さない */
+ var bands=[]; var edges=[top].concat(rungYs).concat([bottom]);
+ for(i=0;i<edges.length-1;i++)bands.push((edges[i]+edges[i+1])/2);
+ var mids=[];
+ for(i=0;i<midN;i++){
+  var band=bands[i%bands.length]+rnd(-4,4);
+  var side=Math.random()<0.5?0:1;
+  /* このアイコンを通るスタート側：下にある横線の数で決まる */
+  var below=rungYs.filter(function(y){return y>band;}).length;
+  var startSide=(side+below)%2;
+  var goalSide=(startSide+rungs)%2;
+  var onReward=(goalSide===rewardSide);
+  var kind=amidaPick([["heal",16],["coin",18],["food",12],["mana",12],["bomb",14],["foodDown",10],["goldLose",10],["pit",4],["teleport",3],["ret",2]]);
+  if(onReward&&(kind==="pit"||kind==="teleport"||kind==="ret"))kind="coin";
+  mids.push({y:band,side:side,kind:kind,done:false});
+ }
+ MG={kind:"amida",floor:f,goals:goals,rungYs:rungYs,slopes:slopes,mids:mids,
+     phase:"choose",deadline:Date.now()+10000,startSide:0,prog:0,side:0,seg:0,
+     tick:function(){
+      if(this.phase==="choose"&&Date.now()>this.deadline){ amidaTimeout(); return; }
+      if(this.phase==="walk"){
+       this.prog+=0.05/3.2;
+       amidaWalkCheck();
+      }
+     }};
+ G.scene="minigame"; G._pending={kind:"minigame"};
+ log("金のプレートのあみだくじがある。ゴールのどちらかはペナルティだ。","info");
+ mgInput("Y=左、N=右。どちらから進みますか？","制限時間10秒。時間切れは床が崩れて落とし穴",
+  function(){ amidaChoose(0); },function(){ amidaChoose(1); });
+ mgLoop(); render();
+}
+function amidaChoose(side){
+ if(!MG||MG.phase!=="choose")return;
+ MG.phase="walk"; MG.startSide=side; MG.side=side; MG.prog=0;
+ log((side===0?"左":"右")+"から進む。クリック（Y/N）で次の印まで進む。","sys");
+ mgInput("進んでいる…","Y/Nで次の印まで進む",
+  function(){ amidaAdvance(); },function(){ amidaAdvance(); });
+ drawScene();
+}
+function amidaPathPoints(){
+ /* 下（スタート）から上（ゴール）への経路点列。prog 0..1 で補間する */
+ var lx=110,rx=210,bottom=188,top=34;
+ var pts=[{x:MG.startSide===0?lx:rx,y:bottom}];
+ var side=MG.startSide;
+ for(var i=MG.rungYs.length-1;i>=0;i--){
+  var y=MG.rungYs[i],sl=MG.slopes[i];
+  var yFrom=side===0?y-sl:y+sl, yTo=side===0?y+sl:y-sl;
+  pts.push({x:side===0?lx:rx,y:yFrom});
+  side=1-side;
+  pts.push({x:side===0?lx:rx,y:yTo});
+ }
+ pts.push({x:side===0?lx:rx,y:top});
+ return pts;
+}
+function amidaPos(prog){
+ var pts=amidaPathPoints(),lens=[],tot=0,i;
+ for(i=1;i<pts.length;i++){ var d=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y); lens.push(d); tot+=d; }
+ var target=prog*tot;
+ for(i=0;i<lens.length;i++){
+  if(target<=lens[i]){ var t=lens[i]?target/lens[i]:0;
+   return {x:pts[i].x+(pts[i+1].x-pts[i].x)*t,y:pts[i].y+(pts[i+1].y-pts[i].y)*t}; }
+  target-=lens[i];
+ }
+ return pts[pts.length-1];
+}
+function amidaAdvance(){
+ if(!MG||MG.phase!=="walk")return;
+ /* 次の未通過アイコン（経路上で次に踏むもの）かゴールまで一気に進む */
+ var next=1;
+ MG.mids.forEach(function(m){ if(!m.done&&m.progAt!=null&&m.progAt>MG.prog+0.001)next=Math.min(next,m.progAt); });
+ MG.prog=Math.min(1,next);
+ amidaWalkCheck(); if(MG)drawScene();
+}
+function amidaWalkCheck(){
+ if(!MG||MG.phase!=="walk")return;
+ /* アイコンの経路上の位置を初回に計算 */
+ if(MG.mids[0]&&MG.mids[0].progAt==null){
+  MG.mids.forEach(function(m){
+   /* アイコンを通るか：スタート側から辿って、その高さで同じ側にいるか */
+   var side=MG.startSide;
+   for(var i=MG.rungYs.length-1;i>=0;i--){ if(MG.rungYs[i]>m.y)side=1-side; }
+   m.onPath=(side===m.side);
+   m.progAt=m.onPath?(188-m.y)/(188-34):2;
+  });
+ }
+ var pos=amidaPos(Math.min(1,MG.prog));
+ for(var i=0;i<MG.mids.length;i++){
+  var m=MG.mids[i];
+  if(m.onPath&&!m.done&&MG.prog>=m.progAt){
+   m.done=true;
+   if(!amidaApply(m.kind,false))return;
+   if(!MG)return;
+  }
+ }
+ if(MG.prog>=1){
+  var goalSide=(MG.startSide+MG.rungYs.length)%2;
+  var kind=MG.goals[goalSide];
+  log("ゴールに着いた！","info");
+  amidaApply(kind,true);
+ }
+}
+function amidaApply(kind,isGoal){
+ var f=MG.floor;
+ if(kind==="heal"){ G.hp=G.maxhp; SFX.heal(); log("♥ 回復した！ HPが全回復した。","good"); }
+ else if(kind==="food"){ var fa=Math.ceil(foodCap()*0.25); G.food=Math.min(foodCap(),G.food+fa); log("🍞 食料を "+fa+" 得た。","good"); }
+ else if(kind==="mana"){ G.mana=manaMax(); log("🔮 マナが全回復した！","good"); }
+ else if(kind==="coin"){ var g=f*50; G.gold+=g; SFX.coin(); log("🪙 金貨 "+g+" 枚を得た！","good"); }
+ else if(kind==="ability"){ log("⭐ 能力アップ！","good"); mgAbilityUp(); }
+ else if(kind==="chest"){ mgChest(); return false; }
+ else if(kind==="mimic"){ mgStop(); mimicBattle("ミミック"); return false; }
+ else if(kind==="bomb"){ log("💣 爆弾だ！ HPが25%減る。","bad"); if(!mgDamage(0.25,"あみだくじの爆弾"))return false; }
+ else if(kind==="foodDown"){ var fd=Math.floor(G.food*0.25); G.food-=fd; log("👄 食料を "+fd+" 食われた！","bad"); }
+ else if(kind==="goldLose"){ var gl=Math.floor(G.gold*0.25); G.gold-=gl; log("💸 金貨 "+gl+" 枚を没収された！","bad"); }
+ else if(kind==="pit"){ log("🕳 落とし穴だ！ 一階層下へ落ちた。","bad"); mgStop(); amidaDescend(f); return false; }
+ else if(kind==="ret"){ log("👼 地上へ帰還した。","warn"); mgStop();
+   G.fromArea=f; G.area=0; G.inDungeon=false; G._foodFrac=0; G.scene="field"; movePrompt(); render(); return false; }
+ else if(kind==="teleport"){ mgStop(); G.area=irnd(0,AREAS.length-1); G.inDungeon=false; G._foodFrac=0;
+   if(G.area===0)G.fromArea=1; log("🪽 テレポーター！ "+hereName()+"へ飛ばされた。","warn");
+   G.scene="field"; movePrompt(); render(); return false; }
+ render();
+ if(isGoal){ mgFinish("あみだくじを抜けた。"); return false; }
+ return true;
+}
+function amidaDescend(f){
+ SFX.fall();
+ if(f>=8){ enterMaoujou(8); }
+ else moveToFloor(f+1,false,hereNameAfter(f+1)+"に落ちた。");
+ render();
+}
+function amidaTimeout(){
+ var f=MG.floor; mgStop();
+ log("時間切れ！ 床が崩れて落とし穴に落ちた！","bad");
+ amidaDescend(f);
+}
+function drawAmida(ctx){
+ var lx=110,rx=210,top=34,bottom=188;
+ mgGoldPlate(ctx,52,6,232,212);
+ /* 左側：天秤の読みにくい数字 9→0 */
+ for(var d=0;d<10;d++){
+  var im=artImg(TENBIN_DIGIT[9-d],TENBIN_DIGIT[9-d]);
+  if(im)ctx.drawImage(im,58,14+d*20,16,16);
+ }
+ ctx.strokeStyle="#111"; ctx.lineWidth=3; ctx.lineCap="round";
+ [lx,rx].forEach(function(x){ ctx.beginPath(); ctx.moveTo(x,top); ctx.lineTo(x,bottom); ctx.stroke(); });
+ MG.rungYs.forEach(function(y,i){
+  var sl=MG.slopes[i];
+  ctx.beginPath(); ctx.moveTo(lx,y-sl); ctx.lineTo(rx,y+sl); ctx.stroke();
+  ctx.fillStyle="#111";
+  [[lx,y-sl],[rx,y+sl]].forEach(function(p){ ctx.beginPath(); ctx.arc(p[0],p[1],3.5,0,Math.PI*2); ctx.fill(); });
+ });
+ ctx.fillStyle="#111";
+ [lx,rx].forEach(function(x){
+  [top,bottom].forEach(function(y){ ctx.beginPath(); ctx.arc(x,y,3.5,0,Math.PI*2); ctx.fill(); });
+ });
+ ctx.font="20px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+ ctx.fillText(AMIDA_ICON[MG.goals[0]],lx,20);
+ ctx.fillText(AMIDA_ICON[MG.goals[1]],rx,20);
+ MG.mids.forEach(function(m){
+  ctx.fillText(AMIDA_ICON[m.kind],m.side===0?lx-24:rx+24,m.y);
+ });
+ ctx.fillStyle="#111"; ctx.font="bold 18px monospace";
+ ctx.fillText("Y",lx,206); ctx.fillText("N",rx,206);
+ /* 右ゲージ（縦・濃いオレンジ、始点黒・現在赤・終点オレンジ） */
+ var gx=266,gy=14,gh=180;
+ var frac=MG.phase==="choose"?Math.max(0,(MG.deadline-Date.now())/10000):0;
+ ctx.fillStyle="#111"; ctx.fillRect(gx,gy,8,gh);
+ ctx.fillStyle="#e65100"; ctx.fillRect(gx,gy+gh*(1-frac),8,gh*frac);
+ ctx.fillStyle="#111"; ctx.beginPath(); ctx.arc(gx+4,gy,4,0,Math.PI*2); ctx.fill();
+ ctx.fillStyle="#e65100"; ctx.beginPath(); ctx.arc(gx+4,gy+gh,4,0,Math.PI*2); ctx.fill();
+ ctx.fillStyle="#d32f2f"; ctx.beginPath(); ctx.arc(gx+4,gy+gh*(1-frac),4.5,0,Math.PI*2); ctx.fill();
+ if(MG.phase==="walk"){
+  var p=amidaPos(Math.min(1,MG.prog));
+  drawHeroScaled(ctx,p.x,p.y+16,44);
+ }
+ ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+}
+
+/* ---------- 2. 岩転がり ---------- */
+function rockEvent(){
+ var f=curFloor();
+ var arrival=1.9-0.1*f; /* B1=1.8秒 → B8=1.1秒 */
+ var duration=19+f;
+ var interval=Math.max(0.80,1.12-f*0.04);
+ var items=[]; /* {lane,arrive,kind:'rock'|'heart'|'coin',factor,done} */
+ var safe=2;
+ var waves=Math.floor((duration-1)/interval);
+ for(var w=0;w<waves;w++){
+  var t=0.6+w*interval;
+  safe=Math.max(0,Math.min(4,safe+irnd(-1,1)));
+  var holes=f<=2?3:(f<=4?(Math.random()<0.5?2:3):(f<=6?2:(Math.random()<0.5?1:2)));
+  var holeLanes=[safe];
+  var others=[0,1,2,3,4].filter(function(l){return l!==safe;});
+  others.sort(function(){return Math.random()-0.5;});
+  for(var h=1;h<holes;h++)holeLanes.push(others[h-1]);
+  var fullRow=(f>=4&&Math.random()<0.08);
+  for(var lane=0;lane<5;lane++){
+   if(!fullRow&&holeLanes.indexOf(lane)>=0)continue;
+   var factor=1, r=Math.random();
+   if(f>=2&&r<0.25)factor=1.18; else if(f>=5&&r>0.85)factor=0.82;
+   items.push({lane:lane,arrive:t,kind:"rock",factor:factor,done:false});
+  }
+  if(fullRow)items.push({lane:safe,arrive:t-0.55,kind:"heart",factor:1,done:false});
+  /* 見せかけの穴：正解でない穴を速い岩で塞ぐ／正解の道をタイミング岩が横切る */
+  if(f>=3&&Math.random()<0.35){
+   var decoy=holeLanes.filter(function(l){return l!==safe;});
+   if(decoy.length)items.push({lane:pick(decoy),arrive:t,kind:"rock",factor:1.25,done:false});
+  }
+  if(f>=5&&Math.random()<0.25){
+   items.push({lane:safe,arrive:t+(Math.random()<0.5?-0.45:0.45),kind:"rock",factor:1,done:false});
+  }
+  /* 段々の岩（波の間） */
+  var between=f<=2?1:2;
+  for(var b=0;b<between;b++){
+   var bl=irnd(0,4);
+   if(bl===safe)continue;
+   items.push({lane:bl,arrive:t+interval*(0.35+0.3*Math.random()),kind:"rock",
+     factor:(f>=2&&Math.random()<0.2)?1.18:1,done:false});
+  }
+  /* ♥と🪙（岩の5%程度、速度ばらつき、並んで来る事もある） */
+  if(Math.random()<0.30){
+   var ik=Math.random()<0.5?"heart":"coin";
+   var il=irnd(0,4);
+   var ifac=pick([0.85,1,1,1.18]);
+   items.push({lane:il,arrive:t+interval*0.5,kind:ik,factor:ifac,done:false});
+   if(Math.random()<0.35){
+    var il2=il+(Math.random()<0.5?-2:2);
+    if(il2>=0&&il2<=4)items.push({lane:il2,arrive:t+interval*0.5,kind:ik==="heart"?"coin":"heart",factor:ifac,done:false});
+   }
+  }
+ }
+ MG={kind:"rock",floor:f,arrival:arrival,duration:duration,items:items,
+     lane:2,x:2,fromX:2,slideT:0,inv:0,t0:Date.now()+3000,phase:"ready",
+     tick:function(){
+      var now=Date.now();
+      if(this.phase==="ready"){ if(now>=this.t0){ this.phase="play"; log("岩が転がってくる！ Y=左、N=右で避けろ！","warn"); } return; }
+      if(this.phase!=="play")return;
+      var t=(now-this.t0)/1000;
+      if(this.inv>0)this.inv-=0.05;
+      /* 滑り移動0.1秒 */
+      if(this.slideT<1){ this.slideT=Math.min(1,this.slideT+0.5);
+       this.x=this.fromX+(this.lane-this.fromX)*this.slideT; }
+      for(var i=0;i<this.items.length;i++){
+       var it=this.items[i];
+       if(it.done)continue;
+       if(t>=it.arrive-0.03&&t<=it.arrive+0.12){
+        var dist=Math.abs(this.x-it.lane);
+        if(it.kind==="rock"&&dist<0.45&&this.inv<=0){
+         it.done=true; this.inv=2;
+         log("岩に当たった！ HPが25%減る。","bad");
+         if(!mgDamage(0.25,"転がる岩"))return;
+        } else if(it.kind==="heart"&&dist<0.65){
+         it.done=true; var heal=Math.ceil(G.maxhp*0.25);
+         G.hp=Math.min(G.maxhp,G.hp+heal); SFX.heal();
+         log("♥ 回復した！ HPが "+heal+" 回復した。","good"); render();
+        } else if(it.kind==="coin"&&dist<0.65){
+         it.done=true; var g=this.floor*10; G.gold+=g; SFX.coin();
+         log("🪙 金貨 "+g+" 枚を拾った！","good"); render();
+        }
+       }
+       if(t>it.arrive+0.3)it.done=true;
+      }
+      if(t>=this.duration){
+       log("岩を避け切った！ 宝がある。","good");
+       mgChest();
+      }
+     }};
+ G.scene="minigame"; G._pending={kind:"minigame"};
+ log("岩が転がってくる坂だ。5列、Yで左・Nで右へ避ける。避け切れば宝だ。","info");
+ var move=function(dir){
+  if(!MG||MG.kind!=="rock")return;
+  MG.fromX=MG.x; MG.lane=Math.max(0,Math.min(4,MG.lane+dir)); MG.slideT=0;
+  drawScene();
+ };
+ mgInput("Y=左、N=右で避けろ！","当たるとHP25%ダウン。♥は25%回復",
+  function(){ move(-1); mgInput("Y=左、N=右で避けろ！","当たるとHP25%ダウン。♥は25%回復",arguments.callee,moveN); },
+  function(){});
+ var moveN=function(){ move(1); };
+ /* 入力を張り直す（連打対応） */
+ var bind=function(){
+  mgInput("Y=左、N=右で避けろ！","当たるとHP25%ダウン。♥は25%回復",
+   function(){ move(-1); bind(); },function(){ move(1); bind(); });
+ };
+ bind();
+ mgLoop(); render();
+}
+function drawRock(ctx){
+ var laneW=56,x0=160-laneW*2.5,top=8,playerY=186;
+ ctx.fillStyle="#1a1a22"; ctx.fillRect(0,0,320,224);
+ for(var l=0;l<5;l++){
+  ctx.fillStyle=l%2?"#23232e":"#1e1e28";
+  ctx.fillRect(x0+l*laneW,top,laneW,playerY-top+26);
+  ctx.strokeStyle="#3a3a48"; ctx.lineWidth=1;
+  ctx.strokeRect(x0+l*laneW,top,laneW,playerY-top+26);
+ }
+ var now=Date.now();
+ var t=MG.phase==="ready"?-1:(now-MG.t0)/1000;
+ ctx.font="22px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+ MG.items.forEach(function(it){
+  if(it.done)return;
+  var remain=it.arrive-t; /* 到達までの秒 */
+  var span=MG.arrival/it.factor;
+  if(remain>span||remain<-0.25)return;
+  var p=1-remain/span; /* 0=奥、1=手前 */
+  var y=top+(playerY-top)*p;
+  var x=x0+it.lane*laneW+laneW/2;
+  var sc=0.45+0.55*p;
+  if(it.kind==="rock"){
+   if(it.factor>1.05){ ctx.strokeStyle="rgba(255,255,255,0.5)"; ctx.lineWidth=2;
+    [-10,0,10].forEach(function(o){ ctx.beginPath(); ctx.moveTo(x+o*sc,y-26*sc); ctx.lineTo(x+o*sc,y-14*sc); ctx.stroke(); }); }
+   var r=22*sc;
+   ctx.fillStyle=it.factor<0.95?"#4a4a52":"#6b6b76";
+   ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+   ctx.fillStyle="rgba(255,255,255,0.25)";
+   ctx.beginPath(); ctx.arc(x-r*0.35,y-r*0.35,r*0.4,0,Math.PI*2); ctx.fill();
+   ctx.strokeStyle="#2c2c34"; ctx.lineWidth=2;
+   ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.stroke();
+  } else if(it.kind==="heart"){
+   ctx.fillStyle="#e53935"; ctx.font=Math.round(30*sc)+"px sans-serif";
+   ctx.fillText("♥",x,y);
+  } else {
+   ctx.font=Math.round(26*sc)+"px sans-serif";
+   ctx.fillText("🪙",x,y);
+  }
+ });
+ var px=x0+MG.x*laneW+laneW/2;
+ if(!(MG.inv>0&&Math.floor(now/120)%2===0))drawHeroScaled(ctx,px,playerY+24,64);
+ if(MG.phase==="ready"){
+  var left=Math.ceil((MG.t0-now)/1000);
+  ctx.fillStyle="#fff"; ctx.font="bold 44px monospace";
+  ctx.fillText(String(Math.max(1,left)),160,110);
+ } else {
+  var frac=Math.max(0,1-t/MG.duration);
+  mgGauge(ctx,60,214,200,7,frac);
+ }
+ ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+}
+
+/* ---------- 3. y/nクイズ ---------- */
+var QUIZ_Y=[["yesterday","昨日"],["cypher","暗号"],["type","型"],["myth","神話"],["yeti","雪男"],["gym","体育館"],["spy","スパイ"],["fly","飛ぶ"],["dry","乾いた"],["shy","恥ずかしがり"],["sky","空"],["cry","泣く"],["try","試す"],["rhythm","リズム"],["mystery","謎"],["symmetry","対称"],["pyramid","ピラミッド"],["lyric","叙情詩"],["zephyr","西風"],["cryptic","謎めいた"],["physics","物理学"],["abyss","深淵"],["embryo","胚"],["catalyst","触媒"],["syllable","音節"],["gyroscope","ジャイロ"],["cyclic","周期的な"],["typical","典型的な"],["hypothesis","仮説"],["psychology","心理学"],["mythology","神話学"],["bureaucracy","官僚制"],["style","様式"],["happy","幸せ"],["puppy","子犬"],["yellow","黄色"],["valley","谷"],["hockey","ホッケー"],["jockey","騎手"],["gypsy","ジプシー"],["byte","バイト"],["dye","染料"],["eye","目"],["kayak","カヤック"],["mayor","市長"],["royal","王室の"],["loyal","忠実な"],["voyage","航海"],["lawyer","弁護士"],["bayou","入り江"]];
+var QUIZ_N=[["hanger","ハンガー"],["banjo","バンジョー"],["window","窓"],["non","非"],["nine","9"],["ten","10"],["sun","太陽"],["moon","月"],["king","王"],["ring","指輪"],["song","歌"],["long","長い"],["hand","手"],["land","土地"],["wind","風"],["cannon","大砲"],["banana","バナナ"],["dinner","夕食"],["winter","冬"],["thunder","雷"],["wonder","驚き"],["danger","危険"],["finger","指"],["hunger","飢え"],["anger","怒り"],["anchor","錨"],["island","島"],["ocean","大海"],["mountain","山"],["fountain","噴水"],["captain","船長"],["certain","確かな"],["curtain","カーテン"],["garden","庭"],["modern","現代の"],["pattern","模様"],["lantern","提灯"],["phenomenon","現象"],["mnemonic","記憶術"],["pneumonia","肺炎"],["conscience","良心"],["renaissance","ルネサンス"],["surveillance","監視"],["questionnaire","質問紙"],["entrepreneur","起業家"],["circumference","円周"],["independence","独立"],["intelligence","知性"],["consequence","結果"],["magnificent","壮大な"]];
+function quizEvent(){
+ var f=curFloor();
+ var pool=[];
+ QUIZ_Y.forEach(function(w){ pool.push({word:w[0],mean:w[1],ans:"y"}); });
+ QUIZ_N.forEach(function(w){ pool.push({word:w[0],mean:w[1],ans:"n"}); });
+ pool.sort(function(){return Math.random()-0.5;});
+ var qs=[],yCount=0;
+ for(var i=0;i<pool.length&&qs.length<5;i++){
+  if(qs.length===4&&yCount===0&&pool[i].ans!=="y")continue;
+  if(qs.length===4&&yCount===4&&pool[i].ans!=="n")continue;
+  qs.push(pool[i]); if(pool[i].ans==="y")yCount++;
+ }
+ MG={kind:"quiz",floor:f,qs:qs,idx:0,answers:[],phase:"question",
+     display:6-(f-1)*(4.5/7),qStart:Date.now(),step:0,stepT:0,flash:0,
+     tick:function(){
+      var now=Date.now();
+      if(this.phase==="question"&&now-this.qStart>=7000){ quizAnswer(null); return; }
+      if(this.phase==="stones"&&now>=this.stepT){ quizStep(); }
+     }};
+ G.scene="minigame"; G._pending={kind:"minigame"};
+ log("英単語の欠けた文字が y か n かを当てるクイズだ。5問、1問7秒。","info");
+ quizAsk(); mgLoop(); render();
+}
+function quizMask(q){
+ return q.word.split("").map(function(c){ return c===q.ans?"_":c; }).join("");
+}
+function quizAsk(){
+ MG.qStart=Date.now();
+ var q=MG.qs[MG.idx];
+ mgInput("欠けた文字は y か n か？（"+(MG.idx+1)+"/5）","Y=y、N=n。単語は消えていく",
+  function(){ quizAnswer("y"); },function(){ quizAnswer("n"); });
+ drawScene();
+}
+function quizAnswer(a){
+ if(!MG||MG.phase!=="question")return;
+ MG.answers.push(a); /* null=時間切れ（間違いの石に乗る） */
+ MG.idx++;
+ if(MG.idx<5){ quizAsk(); return; }
+ MG.phase="stones"; MG.step=0; MG.stepT=Date.now()+700;
+ mgNoInput("飛び石を渡る…","間違えた石では雷が落ちる");
+ log("5問答えた。奈落の飛び石を渡る。","info");
+ drawScene();
+}
+function quizStep(){
+ if(!MG||MG.phase!=="stones")return;
+ if(MG.step>=5){
+  log("向こう岸に着いた！ 宝箱がある。","good");
+  mgChest(); return;
+ }
+ var q=MG.qs[MG.step],a=MG.answers[MG.step];
+ var correct=(a===q.ans);
+ MG.flash=correct?0:Date.now();
+ log(q.word+"（"+q.mean+"）"+(a===null?"時間切れ。":correct?"正解！":"間違い！"),correct?"good":"bad");
+ MG.step++;
+ if(!correct){
+  if(!mgDamage(0.20,"雷"))return;
+ } else if(Math.random()<0.5){
+  var r=Math.random();
+  if(r<0.10){ G.hp=G.maxhp; SFX.heal(); log("報酬：HPが全回復した！","good"); }
+  else if(r<0.15){ log("報酬：能力アップ！","good"); mgAbilityUp(); }
+  else { var g=MG.floor*50; G.gold+=g; SFX.coin(); log("報酬：金貨 "+g+" 枚！","good"); }
+  render();
+ }
+ MG.stepT=Date.now()+1100;
+ drawScene();
+}
+function drawQuiz(ctx){
+ if(MG.phase==="question"){
+  mgGoldPlate(ctx,30,20,260,150);
+  var q=MG.qs[MG.idx];
+  var elapsed=(Date.now()-MG.qStart)/1000;
+  var alpha=1;
+  if(elapsed>MG.display-1)alpha=Math.max(0,1-(elapsed-(MG.display-1)));
+  var text=quizMask(q);
+  var size=44;
+  ctx.font="bold "+size+"px monospace";
+  while(ctx.measureText(text).width>240&&size>14){ size-=2; ctx.font="bold "+size+"px monospace"; }
+  ctx.globalAlpha=alpha;
+  ctx.fillStyle="#1a1a1a"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText(text,160,92);
+  ctx.globalAlpha=1;
+  mgGauge(ctx,50,186,220,9,Math.max(0,1-elapsed/7));
+  ctx.fillStyle="#fff"; ctx.font="bold 15px monospace";
+  ctx.fillText((MG.idx+1)+" / 5",160,208);
+ } else {
+  /* 飛び石：左岸→右岸、奈落の暗闇、浮遊岩5×2（上=Y、下=N、手前が右） */
+  ctx.fillStyle="#05050c"; ctx.fillRect(0,0,320,224);
+  ctx.fillStyle="rgba(255,255,255,0.7)";
+  for(var s=0;s<26;s++){ var sx=thash(s,7,3)*320,sy=thash(s,11,5)*150;
+   ctx.fillRect(sx,sy,1.6,1.6); }
+  function cliff(x,w){
+   ctx.fillStyle="#4a4038"; ctx.fillRect(x,120,w,104);
+   ctx.fillStyle="#5d5148"; ctx.fillRect(x,120,w,10);
+   ctx.strokeStyle="#2e2822"; ctx.lineWidth=2;
+   for(var i=1;i<4;i++){ ctx.beginPath(); ctx.moveTo(x,120+i*26); ctx.lineTo(x+w,120+i*26); ctx.stroke(); }
+  }
+  cliff(0,42); cliff(278,42);
+  var cols=[];
+  for(var c=0;c<5;c++){
+   var cx=66+c*47;
+   cols.push([{x:cx,y:86},{x:cx+10,y:146}]);
+   cols[c].forEach(function(p){
+    ctx.fillStyle="#6b6259";
+    ctx.beginPath();
+    ctx.moveTo(p.x-19,p.y); ctx.lineTo(p.x+19,p.y); ctx.lineTo(p.x+7,p.y+20);
+    ctx.lineTo(p.x,p.y+27); ctx.lineTo(p.x-9,p.y+19); ctx.closePath(); ctx.fill();
+    ctx.fillStyle="#857a6e";
+    ctx.beginPath(); ctx.ellipse(p.x,p.y,19,6,0,0,Math.PI*2); ctx.fill();
+   });
+  }
+  /* 宝箱（右岸） */
+  ctx.font="24px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText("💰",299,104);
+  /* ヨルンの位置：step問目まで渡った所 */
+  var hx=21,hy=120;
+  if(MG.step>0&&MG.step<=5){
+   var a=MG.answers[MG.step-1];
+   var lane=(a==="n")?1:0; /* 時間切れ・yは上の石、nは下の石 */
+   if(a===null)lane=(MG.qs[MG.step-1].ans==="y")?1:0; /* 時間切れは間違いの方 */
+   var p=cols[MG.step-1][lane];
+   var bob=Math.sin(Date.now()/180)*2;
+   hx=p.x; hy=p.y-2+bob;
+  }
+  if(MG.step>=5){ hx=299; hy=120; }
+  drawHeroScaled(ctx,hx,hy,58);
+  /* 雷 */
+  if(MG.flash&&Date.now()-MG.flash<650){
+   ctx.fillStyle="rgba(255,255,220,"+(0.55*(1-(Date.now()-MG.flash)/650))+")";
+   ctx.fillRect(0,0,320,224);
+   ctx.strokeStyle="#fff176"; ctx.lineWidth=4; ctx.lineJoin="round";
+   ctx.beginPath();
+   var lx2=hx; ctx.moveTo(lx2+16,0);
+   ctx.lineTo(lx2-6,42); ctx.lineTo(lx2+8,44); ctx.lineTo(lx2-12,88);
+   ctx.lineTo(lx2+2,90); ctx.lineTo(lx2,hy-52); ctx.stroke();
+   ctx.lineWidth=2;
+   ctx.beginPath(); ctx.moveTo(lx2-6,42); ctx.lineTo(lx2-26,70); ctx.stroke();
+   ctx.beginPath(); ctx.moveTo(lx2-12,88); ctx.lineTo(lx2+18,112); ctx.stroke();
+  }
+ }
+ ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+}
+
+/* ---------- 4. Y/N並び押し ---------- */
+function seqEvent(){
+ var f=curFloor();
+ var count=5+Math.floor((f-1)/2);
+ MG={kind:"seq",floor:f,count:count,q:0,seq:[],pos:0,phase:"play",
+     deadline:0,flashAt:0,flashBtn:"",redAt:0,correct:0,
+     tick:function(){
+      var now=Date.now();
+      if(this.phase==="play"&&now>this.deadline){ seqFail("時間切れ！"); return; }
+      if(this.phase==="red"&&now-this.redAt>=1750){ seqNext(); }
+     }};
+ G.scene="minigame"; G._pending={kind:"minigame"};
+ log("YとNの並びを、時間内に間違わず順番通りに押す試練だ。5問、各4秒。","info");
+ seqStart(); mgLoop(); render();
+}
+function seqStart(){
+ MG.seq=[];
+ for(var i=0;i<MG.count;i++)MG.seq.push(Math.random()<0.5?"y":"n");
+ MG.pos=0; MG.phase="play"; MG.deadline=Date.now()+4000;
+ var bind=function(){
+  mgInput("順番通りに押せ！（"+(MG.q+1)+"/5）","間違えたらレッドアウトでHP20%ダウン",
+   function(){ seqPress("y"); },function(){ seqPress("n"); });
+ };
+ MG.bind=bind; bind();
+ drawScene();
+}
+function seqPress(v){
+ if(!MG||MG.phase!=="play")return;
+ MG.flashAt=Date.now(); MG.flashBtn=v;
+ if(v===MG.seq[MG.pos]){
+  MG.pos++;
+  if(MG.pos>=MG.count){
+   MG.correct++; MG.q++;
+   log("正解！","good"); SFX.chest();
+   if(MG.q>=5){ seqClear(); return; }
+   seqStart(); return;
+  }
+  MG.bind();
+ } else {
+  seqFail("間違えた！");
+  return;
+ }
+ drawScene();
+}
+function seqFail(msg){
+ if(!MG||MG.phase!=="play")return;
+ MG.phase="red"; MG.redAt=Date.now();
+ log(msg+" レッドアウト！ HPが20%減る。","bad");
+ mgNoInput("レッドアウト！","");
+ drawScene();
+ if(!mgDamage(0.20,"並び押しの失敗"))return;
+ MG.q++;
+}
+function seqNext(){
+ if(!MG)return;
+ if(MG.q>=5){ seqClear(); return; }
+ seqStart();
+}
+function seqClear(){
+ log("5問終わった。宝箱がある。","good");
+ mgChest();
+}
+function drawSeq(ctx){
+ mgGoldPlate(ctx,16,26,288,140);
+ var n=MG.count,tw=Math.min(44,264/n),x0=160-tw*n/2,y=72;
+ for(var i=0;i<n;i++){
+  var x=x0+i*tw;
+  var done=i<MG.pos, cur=i===MG.pos&&MG.phase==="play";
+  ctx.fillStyle=done?"#8d8578":"#b8b0a2";
+  ctx.fillRect(x+2,y,tw-4,58);
+  ctx.strokeStyle=cur?"#e65100":"#5d564c"; ctx.lineWidth=cur?3:2;
+  ctx.strokeRect(x+2,y,tw-4,58);
+  if(MG.flashBtn&&Date.now()-MG.flashAt<160&&i===MG.pos-1){
+   ctx.fillStyle="rgba(255,255,255,0.75)"; ctx.fillRect(x+2,y,tw-4,58);
+  }
+  /* 石板に刻まれた濃い灰色 */
+  ctx.font="bold 30px monospace"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillStyle="rgba(255,255,255,0.55)";
+  ctx.fillText(MG.seq[i]==="y"?"Y":"N",x+tw/2,y+31);
+  ctx.fillStyle="#3c3c40";
+  ctx.fillText(MG.seq[i]==="y"?"Y":"N",x+tw/2,y+29);
+  if(cur){
+   ctx.fillStyle="#e65100"; ctx.font="bold 24px sans-serif";
+   ctx.fillText("▼",x+tw/2,y-18);
+  }
+ }
+ var frac=MG.phase==="play"?Math.max(0,(MG.deadline-Date.now())/4000):0;
+ mgGauge(ctx,50,150,220,9,frac);
+ ctx.fillStyle="#fff"; ctx.font="bold 15px monospace"; ctx.textAlign="center";
+ ctx.fillText((Math.min(MG.q+1,5))+" / 5",160,196);
+ if(MG.phase==="red"){
+  var p=Math.min(1,(Date.now()-MG.redAt)/1750);
+  ctx.fillStyle="rgba(120,120,120,"+(0.35*(1-p))+")"; ctx.fillRect(0,0,320,224);
+  ctx.fillStyle="rgba(200,0,0,"+(0.85*p)+")"; ctx.fillRect(0,0,320,224);
+ }
+ ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+}
+
 function tenbinEvent(){
 G.scene="tenbin";
 var prime=Math.random()<0.5, num;
