@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v104 -->
+<!-- ヴェーレンヨルン v105 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -336,58 +336,58 @@ var AREAS=[
   ["サキュバス",200],["マスターキュートー",215],["ヴァンパイア",230],["デーモン",245],["ラルヴァ",260],
   ["死の騎士",280],["悪の女大幹部",295],["魔王",400]]}
 ];
-var WEAPONS=[["木の棒",3],["ナイフ",5],["ショートソード",10],["鉄の剣",15],["ブロードソード",20],["ロングソード",25],["ジャマダハル",30],["ダイヤの剣",30] /* v101: 改名 */,["鋼の剣",35],["バスターソード",40],["蛇腹剣",50],["騎士の大剣",55],["ミスリルソード",60],["名刀・村雨",66],["氷の剣",76],["炎の剣",86],["竜殺しの剣",100] /* v100: 改名 */,["英雄の剣",110],["覇王の剣",125]];
+var WEAPONS=[["木の棒",3],["ナイフ",5],["戦士の短剣",10],["鉄の剣",15],["幅広の大剣",20],["闘士の長剣",25],["武者の長刀",30],["ダイヤの剣",30] /* v101: 改名 */,["鋼の剣",35],["強者の豪剣",40],["蛇腹剣",50],["騎士の大剣",55],["ミスリルの剣",60],["名刀・村雨",66],["氷の剣",76],["炎の剣",86],["竜殺しの剣",100] /* v100: 改名 */,["英雄の剣",110],["覇王の剣",125]];
 var WEAPON_SP=[["パワーソード","STR"],["はやぶさの剣","AGI"],["盗賊の剣","DEX"],["ギャンブルソード","GAMBLE"]];
-var SHIELDS=[["草の盾",5],["皮の盾",10],["銅の盾",15],["鉄の盾",20],["鋼の盾",30],["ダイヤの盾",30] /* v101: 改名 */,["騎士の盾",35],["精霊の盾",35],["ミスリルシールド",40],["ドラゴンシールド",45],["聖騎士の盾",50],["ツインソード",10]];
+var SHIELDS=[["草の盾",5],["皮の盾",10],["銅の盾",15],["鉄の盾",20],["鋼の盾",30],["ダイヤの盾",30] /* v101: 改名 */,["騎士の盾",35],["精霊の盾",35],["ミスリルの盾",40],["竜殺しの盾",45],["聖騎士の盾",50],["刃の盾",10]];
 var SHIELD_SP=[["疾風の盾","AGI"],["幸運の盾","LUK"],["スパイクシールド","STR"],["シールドブレード","STR"],["ギャンブルシールド","GAMBLE"],["魔力の盾","INT"]];
-var ARMORS=[["布の服",1],["旅人の服",3],["皮の鎧",5],["銅の鎧",10],["鉄の鎧",15],["聖者の衣",20],["鋼の鎧",20],["騎士の鎧",25],["ミスリルアーマー",30],["ダイヤの鎧",30] /* v101: 改名 */,["マジカルアーマー",30],["ドラゴンメイル",35],["精霊の鎧",40],["生命の鎧",50],["黄金の鎧",60]];
+var ARMORS=[["布の服",1],["旅人の服",3],["皮の鎧",5],["銅の鎧",10],["鉄の鎧",15],["聖者の衣",20],["鋼の鎧",20],["騎士の鎧",25],["ミスリルの鎧",30],["ダイヤの鎧",30] /* v101: 改名 */,["魔法の鎧",30],["竜殺しの鎧",35],["精霊の鎧",40],["生命の鎧",50],["黄金の鎧",60]];
 var ARMOR_SP=[["聖騎士の鎧","VIT+AGI"],["大地の鎧","VIT*0.8"],["幸運の鎧","LUK*0.8"],["ギャンブルアーマー","GAMBLE"],["暴食の鎧","BOUSHOKU"]];
 var ITEM_DEFS=[
  {id:"seal",name:"勇者の印",desc:"特別な品。鍛冶屋・鎧屋・盾屋・道具屋・教会で別の物と交換できる。商人ギルドでは500枚で売れる。"},
- {id:"rabbit",name:"ラビットフット",desc:"逃走が必ず成功する。"},
+ {id:"rabbit",name:"ウサギの足",desc:"逃走が必ず成功する。"},
  {id:"rope",name:"万能ロープ",desc:"落とし穴に落ちず、安全に降りられる。縦穴も無事に登れる。"},
  {id:"climb",name:"登山道具",desc:"縦穴を無事に登れる。落とし穴には効かない。"},
  {id:"net",name:"安全ネット",desc:"落とし穴には落ちるが、ダメージを受けない。"},
  {id:"spiderthread",name:"蜘蛛の糸",desc:"手に入れた瞬間に地上の街へ戻れる。アイテム欄には残らない。"},
- {id:"ariadne",name:"アリアドネの糸",desc:"持っている時に体力が1/10以下になると、地上の街へ送還されて消える。一撃で殺された時は発動しない。"},
+ {id:"ariadne",name:"緊急脱出装置",desc:"持っている時に体力が1/10以下になると、地上の街へ送還されて消える。一撃で殺された時は発動しない。"},
  {id:"thiefking",name:"盗賊王の鍵",desc:"鍵も罠も両方無効化する。永続。宝箱を100%安全に開けられる。"},
- {id:"masterkey",name:"マスターキー",desc:"全ての鍵を開けられる。罠は防がない。永続。"},
- {id:"remover",name:"リムーバー",desc:"全ての罠を解除できる。鍵は開けない。永続。"},
- {id:"glasskey",name:"ガラスの鍵",desc:"鍵を開けられる。一度の使用で壊れ、ガラクタになる。"},
- {id:"crystalkey",name:"水晶の鍵",desc:"鍵を開けられる。使用のたび50%の確率で壊れ、ガラクタになる。"},
- {id:"antitrap",name:"アンチトラップ",desc:"罠を解除できる。一度の使用で壊れ、ガラクタになる。"},
- {id:"thievstool",name:"シーヴズツール",desc:"罠を解除できる。使用のたび50%の確率で壊れ、ガラクタになる。"},
- {id:"digtools",name:"盗掘道具",desc:"鍵も罠も両方対応できる。一度の使用で壊れ、ガラクタになる。"},
- {id:"phantomtools",name:"怪盗道具",desc:"鍵も罠も両方対応できる。使用のたび50%の確率で壊れ、ガラクタになる。"},
+ {id:"masterkey",name:"魔法の鍵",desc:"全ての鍵を開けられる。罠は防がない。永続。"},
+ {id:"remover",name:"盗賊の針金",desc:"全ての罠を解除できる。鍵は開けない。永続。"},
+ {id:"glasskey",name:"泥棒の鍵",desc:"鍵を開けられる。一度の使用で壊れ、ガラクタになる。"},
+ {id:"crystalkey",name:"盗賊の鍵",desc:"鍵を開けられる。使用のたび50%の確率で壊れ、ガラクタになる。"},
+ {id:"antitrap",name:"コソ泥の針金",desc:"罠を解除できる。一度の使用で壊れ、ガラクタになる。"},
+ {id:"thievstool",name:"泥棒の針金",desc:"罠を解除できる。使用のたび50%の確率で壊れ、ガラクタになる。"},
+ {id:"digtools",name:"コソ泥道具",desc:"鍵も罠も両方対応できる。一度の使用で壊れ、ガラクタになる。"},
+ {id:"phantomtools",name:"泥棒道具",desc:"鍵も罠も両方対応できる。使用のたび50%の確率で壊れ、ガラクタになる。"},
  {id:"ration",name:"非常食",desc:"食料が尽きた時に自動で発動し、食料を上限まで回復して消える。"},
  {id:"compRation",name:"圧縮非常食",desc:"食料が尽きた時に自動で発動し、食料を上限まで回復した上で非常食に変わる。"},
  {id:"superRation",name:"超圧縮非常食",desc:"食料が尽きた時に自動で発動し、食料を上限まで回復した上で圧縮非常食に変わる。"},
  {id:"doll",name:"身代わり人形",desc:"死ぬ時、代わりに壊れてHP50%で助かる。"},
  {id:"houju",name:"復活の宝玉",desc:"死んだ時に地上の街へ戻り、回復して蘇れる。発動すると砕ける。"},
- {id:"zukan",name:"モンスター図鑑",desc:"敵の危険度が分かる。"},
+ {id:"zukan",name:"生物図鑑",desc:"敵の危険度が分かる。"},
  {id:"kenja",name:"賢者の石",desc:"マナ消費が半分になる。"},
  {id:"life",name:"生命の石",desc:"毎ターン最大HPの1%回復する。"},
- {id:"corset",name:"まんぷくコルセット",desc:"食料は通常どおり減るが、食料0の時の飢餓ダメージを受けない。"},
- {id:"sheath",name:"魔法の鞘",desc:"武器が壊れない。"},
- {id:"repair",name:"リペアキット",desc:"鎧が壊れない。"},
- {id:"guard",name:"マジックガード",desc:"盾が壊れない。"},
- {id:"antimagic",name:"アンチマジック",desc:"持っている間、装備中の魔法が罠で壊れない。"},
+ {id:"corset",name:"満腹ベルト",desc:"食料は通常どおり減るが、食料0の時の飢餓ダメージを受けない。"},
+ {id:"sheath",name:"剣の結界符",desc:"武器が壊れない。"},
+ {id:"repair",name:"鎧の結界符",desc:"鎧が壊れない。"},
+ {id:"guard",name:"盾の結界符",desc:"盾が壊れない。"},
+ {id:"antimagic",name:"魔の結界符",desc:"持っている間、装備中の魔法が罠で壊れない。"},
  {id:"cloak",name:"透明マント",desc:"持っている間、敵と人に出会わなくなる。"},
  {id:"mayuseki",name:"魔誘石",desc:"持っている間、「何も起こらない」の10%がそのエリアのボスとの遭遇に変わる。"},
- {id:"onsenegg",name:"温泉玉子",desc:"持っている間、泉に着いた時点で、その泉が毒（ハズレ）かどうかが分かる。謎の泉については、その正体（効果）が分かる。消費はしない。"},
+ {id:"onsenegg",name:"温泉ソムリエ",desc:"持っている間、泉に着いた時点で、その泉が毒（ハズレ）かどうかが分かる。謎の泉については、その正体（効果）が分かる。消費はしない。"},
  {id:"superheal",name:"超回復薬",desc:"手に入れた瞬間にHP・マナ・食料が全快する。アイテム欄には残らない。"},
  {id:"bomb",name:"超破壊爆弾",desc:"次の戦闘は相手が誰でも無条件で勝つ（1回限り）。"},
- {id:"kabu",name:"せいちょうカブ",desc:"レベルアップの成長と道場の効果が2倍になる。"},
+ {id:"kabu",name:"成長蕪",desc:"レベルアップの成長と道場の効果が2倍になる。"},
  {id:"hiden",name:"秘伝書",desc:"持っていると、レベルアップ時に全能力がさらに+1される。"},
  {id:"selfbook",name:"自己啓発本",desc:"自己啓発の本。"},
  {id:"powerb",name:"勝利の腕輪",desc:"敵の脅威を少し下げる。"} /* v92 */,
- {id:"copyguard",name:"コピーガード",desc:"自分を真似る特殊敵からの戦闘ダメージが9ポイント減る。逃げた時はダメージが1/3になる。"},
+ {id:"copyguard",name:"海賊版防止機",desc:"自分を真似る特殊敵からの戦闘ダメージが9ポイント減る。逃げた時はダメージが1/3になる。"},
  {id:"belt",name:"守りのベルト",desc:"受けるダメージが半減する（盾の後・鎧の前）。"},
  {id:"ore3",name:"魔鉱石",desc:"鍛冶屋で武器の威力+5に使える。",ore:5},
  {id:"ore5",name:"超魔鉱石",desc:"鍛冶屋で武器の威力+10に使える。",ore:10},
  {id:"ore10",name:"超超魔鉱石",desc:"鍛冶屋で武器の威力+20に使える。",ore:20},
  {id:"ore30",name:"超超超魔鉱石",desc:"鍛冶屋で武器の威力+30に使える。商人ギルドで1000枚で買い取ってもらえる。",ore:30},
- {id:"pass",name:"商人ギルドパス",desc:"持っていると、購入時の金額が全部半額になる（価格計算の最後に一括で半額）。"},
+ {id:"pass",name:"割引カード",desc:"持っていると、購入時の金額が全部半額になる（価格計算の最後に一括で半額）。"},
  {id:"goldbar",name:"金塊",desc:"換金用の品。商人ギルドで1000枚で買い取ってもらえる。"},
  {id:"silverbar",name:"銀塊",desc:"換金用の品。商人ギルドで400枚で買い取ってもらえる。"},
  {id:"gem",name:"宝石",desc:"換金用の品。商人ギルドで、運の数値から1000枚の間で買い取ってもらえる。"},
@@ -484,7 +484,7 @@ function newGame(){
   lv:1, hp:175, maxhp:175,
   stats:(function(){var o={};STATS.forEach(function(k){o[k]=10;});return o;})(), /* v100: 初期能力へのトロフィー上乗せは廃止（読み） */
   type:"hero", gold:300, food:87, /* 初期食料は上限（最大HPの1/2）いっぱい */
-  weapon:{name:"ショートソード",power:10,sp:null},
+  weapon:{name:"戦士の短剣",power:10,sp:null},
   shield:{name:"皮の盾",power:10,sp:null},
   armor:{name:"布の服",power:1,sp:null},
   item:{id:"seal",name:"勇者の印"},
@@ -492,6 +492,7 @@ function newGame(){
   quest:null, /* 依頼所のクエスト：{type,area,target,reward,done}。同時に1件だけ */
   capBonus:{STR:0,VIT:0,AGI:0,DEX:0,INT:0,LUK:0}, /* 限界値ボーナス（能力ごと・特典の累積） */
   bossKills:{}, /* エリアごとのボス撃破回数（限界値特典の判定用） */
+  balls:[0,0,0,0,0,0,0], /* v105: 一腥球〜七腥球（別枠） */
   mana:25, spell:"instinct", /* マナ現在値（上限＝INTの実効値+15、開始時は満タン）／身につけた魔法（1つだけ） */
   scene:"field", over:false, heroDmg:0 /* 主人公の大破段階（v50） */
  };
@@ -557,11 +558,11 @@ var SPELLS=[
  {id:"brave",name:"ブレイブ",stat:null,icon:"🔮"},
  {id:"force",name:"フォース",stat:null,icon:"🔮"},
  {id:"enchant",name:"エンチャント",stat:null,icon:"🔮"},
- {id:"berserk",name:"バーサーク",stat:null,icon:"🔮"},
+ {id:"berserk",name:"オーラ",stat:null,icon:"🔮"},
  {id:"guardian",name:"ガーディアン",stat:null,icon:"🔮"},
  {id:"wall",name:"ウォール",stat:null,icon:"🔮"},
  {id:"accident",name:"アクシデント",stat:null,icon:"🔮"},
- {id:"encounter",name:"エンカウンター",stat:null,icon:"🔮"},
+ {id:"encounter",name:"エンカウント",stat:null,icon:"🔮"},
  {id:"invisible",name:"インビジブル",stat:null,icon:"🔮"},
  {id:"judge",name:"ジャッジ",stat:null,icon:"🔮"},
  {id:"critical",name:"クリティカル",stat:null,icon:"🔮"},
@@ -582,13 +583,13 @@ function spellEffectText(sp){
   case "sword": return "武器が壊れなくなる"+tail;
   case "shield": return "盾が壊れなくなる"+tail;
   case "diet": return "食料消費が"+(mage?"1/3":"1/2")+"になる（マナ消費は下がらない）"+tail;
-  case "heal": return "一歩ごとにHPが"+(mage?2:1)+"回復する"+tail;
+  case "heal": return "一歩ごとに最大HPの"+(mage?2:1)+"%回復する"+tail; /* v105 */
   case "brave": return "全能力が +"+(mage?10:5)+"% 上がる"+tail;
   case "force": return "全能力が +"+(mage?15:10)+"% 上がる"+tail;
   case "enchant": return "武器の威力が +20% 上がる"+tail;
-  case "berserk": return "与えるダメージが "+(mage?"2倍":"1.5倍")+" になる"+tail;
+  case "berserk": return "敵の脅威を下げる（差-"+(mage?4:3)+"）"+tail; /* v105: オーラ */
   case "guardian": return "受けるダメージが "+(mage?"半分":"75%")+" になる"+tail;
-  case "wall": return "受けるダメージを、HPの代わりにマナから引く"+tail;
+  case "wall": return "マナ1点でダメージ1%分を肩代わりする"+tail; /* v105 */
   case "accident": return "「何も起こらない」が当たったら再抽選する"+(mage?"（再抽選でも何も起こらなければ、さらにもう1回）":"（1回）")+tail;
   case "encounter": return "「何も起こらない」の "+(mage?15:10)+"% が遭遇に変わる"+tail;
   case "invisible": return "敵と人に出会わなくなる"+tail;
@@ -725,7 +726,7 @@ function eff(stat){
    else if(it.kind==="bangle")v+=Math.floor(v*0.30);
    else if(it.kind==="gauntlet")v+=Math.floor(v*0.50);
  }
- if(stat==="STR"&&G.shield&&G.shield.name==="ツインソード")v+=20; /* v71: ツインソードは力+20 */
+ if(stat==="STR"&&G.shield&&G.shield.name==="刃の盾")v+=20; /* v71: 刃の盾は力+20 */
  /* 装備魔法：マナが1以上ある間だけ効く。能力固定値系は通常+15／魔術型+20。
     ブレイブ／フォースは全能力への%加算（ブレイブ+5%・魔術型+10%／フォース+10%・魔術型+15%） */
  if(G.spell&&G.mana>=1){
@@ -746,19 +747,19 @@ function spendMana(n){ if(n>0)G.mana=Math.max(0,manaNow()-n); }
 /* 食料消費の倍率：ダイエットの魔法（マナが1以上ある間、1/2・魔術型は1/3）と聖者の衣（1/2）が乗算で重なる */
 function dietMul(){ var m=1; if(G.spell==="diet"&&G.mana>=1)m*=(G.type==="mage"?(1/3):0.5); if(G.armor&&G.armor.name==="聖者の衣")m*=0.5; return m; }
 function hasItem(id){return G.item&&G.item.id===id;}
-/* v73: アリアドネの糸。生きてHP1/10以下になった時だけ地上送還（一撃死は死ぬ） */
+/* v73: 緊急脱出装置。生きてHP1/10以下になった時だけ地上送還（一撃死は死ぬ） */
 function ariadneCheck(){
  if(!hasItem("ariadne")||G.hp<=0||G.hp>G.maxhp/10)return false;
  G.item=null; G.fromArea=1; G.area=0; G.inDungeon=false; G._foodFrac=0; G.scene="field";
- log("アリアドネの糸が引いた！ 地上の街へ送還された。糸は消えた。","warn");
+ log("緊急脱出装置が作動した！ 地上の街へ送還された。装置は消えた。","warn");
  movePrompt(); render(); return true;
 }
-/* 装備破壊への保護：保護アイテム（鞘／リペアキット／マジックガード）か、対応する保護魔法
+/* 装備破壊への保護：保護アイテム（鞘／鎧の結界符／盾の結界符）か、対応する保護魔法
    （ソード／アーマー／シールド）が効いている間は壊れない。戦闘・罠・復活の全経路で共通。
    戻り値は守った物の名前（なければ null） */
-function weaponProtName(){ return hasItem("sheath")?"魔法の鞘":(spellActive("sword")?"ソードの魔法":null); }
-function armorProtName(){ return hasItem("repair")?"リペアキット":(spellActive("armor")?"アーマーの魔法":null); }
-function shieldProtName(){ return hasItem("guard")?"マジックガード":(spellActive("shield")?"シールドの魔法":null); }
+function weaponProtName(){ return hasItem("sheath")?"剣の結界符":(spellActive("sword")?"ソードの魔法":null); }
+function armorProtName(){ return hasItem("repair")?"鎧の結界符":(spellActive("armor")?"アーマーの魔法":null); }
+function shieldProtName(){ return hasItem("guard")?"盾の結界符":(spellActive("shield")?"シールドの魔法":null); }
 /* 敵と人に出会わなくなる状態か（インビジブルの魔法／透明マント） */
 function encounterBlocked(){ return hasItem("cloak")||spellActive("invisible"); }
 /* 街道の表示名は「（入ってきたエリア名）の街」（例：草原の街）。来歴がなければ草原基準（タイルのベースと同じ扱い） */
@@ -810,11 +811,11 @@ function tradeIn(kind){
  var cur=kind==="weapon"?G.weapon:(kind==="shield"?G.shield:G.armor);
  return Math.floor(formulaPrice(kind,cur)/2);
 }
-/* 商人ギルドパス：購入額は計算の最後に一括で半額 */
+/* 割引カード：購入額は計算の最後に一括で半額 */
 function finalPrice(p){ if(p<=0)return 0; return hasItem("pass")?Math.max(1,Math.floor(p/2)):p; }
 /* 店・行商人・道具屋で売るアイテムの候補（印と換金専用品は除く） */
 function shopItemPool(){ return ITEM_DEFS.filter(function(d){return ["seal","goldbar","silverbar","gem","junk","garakuyu","goddessCrest"].indexOf(d.id)<0; /* v93: 紋章は店に並ばない */}); /* v92: 紋章は店に並ばない */ }
-/* v73: 地上の店では蜘蛛の糸の代わりにアリアドネの糸が並ぶ */
+/* v73: 地上の店では蜘蛛の糸の代わりに緊急脱出装置が並ぶ */
 function shopPickItem(){ var d=pickNoRepeat(shopItemPool(),function(x){return "goods:"+x.id;}); if(d.id==="spiderthread"&&curFloor()===1&&G.area===0)d=itemDef("ariadne"); return d; }
 /* 装備の数値だけを返す（括弧の中身は数値のみ。特殊装備は現在の実効値） */
 function equipValue(kind,obj){
@@ -1852,6 +1853,23 @@ function drawChestArt(ctx,rarity,open){
  var cv=chestTinted(im,rarity,open), sc=Math.min(140/cv.width,120/cv.height) /* v100: 宝箱を小さく（読み：最大140×120） */;
  drawOutlined(ctx,cv,160-cv.width*sc/2,192-cv.height*sc,cv.width*sc,cv.height*sc);
 }
+/* v105: 腥球。一〜七の別枠アイテム。画面右に縦に並べ、ない球は丸の枠だけ */
+var BALL_KANJI=["一","二","三","四","五","六","七"];
+function ensureBalls(){ if(!G.balls||G.balls.length!==7)G.balls=[0,0,0,0,0,0,0]; return G.balls; }
+function ballName(i){ return BALL_KANJI[i]+"腥球"; }
+function drawBalls(ctx){
+ if(!G||G.scene==="minigame")return;
+ var b=ensureBalls();
+ for(var i=0;i<7;i++){
+  var x=307,y=26+i*23;
+  ctx.beginPath(); ctx.arc(x,y,9,0,Math.PI*2);
+  if(b[i]){ ctx.fillStyle="#f5c518"; ctx.fill(); ctx.strokeStyle="#8a6d00"; ctx.lineWidth=1.5; ctx.stroke();
+   ctx.fillStyle="#5a4300"; ctx.font="bold 10px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+   ctx.fillText(BALL_KANJI[i],x,y+0.5);
+  } else { ctx.strokeStyle="rgba(255,255,255,0.75)"; ctx.lineWidth=1.5; ctx.stroke(); }
+ }
+ ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+}
 function drawScene(){
  if(!G)return;
  document.body.classList.toggle("mg-hide",G.scene==="minigame"); /* v104 */
@@ -1927,6 +1945,7 @@ function drawScene(){
  else if(G._yarare&&MON_YARARE[G._yarare]){ var ya=artImg("yarare:"+G._yarare,MON_YARARE[G._yarare]); if(ya)drawArtFit(ctx,ya,196,196,238,196,true); else drawHero(ctx,128,110); }
  else if(G._levelup){ var ua=artImg("levelup",LEVELUP_ART); if(ua)drawArtFit(ctx,ua,196,196,210,196,true); else drawHero(ctx,128,110); }
  else { drawHero(ctx,128,110); }
+ drawBalls(ctx); /* v105 */
 }
 /* 足踏み：一歩進むたびに、脚の2コマを数回だけ入れ替える軽いアニメーション */
 var stepTimer=null;
@@ -2189,9 +2208,9 @@ function consumeFood(){
  var a=AREAS[G.area];
  if(G.food<=0){
    if(!fireRation()){
-     /* まんぷくコルセット：食料は通常どおり減るが、食料0の時の飢餓ダメージだけは受けない */
+     /* 満腹ベルト：食料は通常どおり減るが、食料0の時の飢餓ダメージだけは受けない */
      if(hasItem("corset")){
-       log("食料がない！ しかし、まんぷくコルセットのおかげで飢えのダメージは受けなかった。","warn");
+       log("食料がない！ しかし、満腹ベルトのおかげで飢えのダメージは受けなかった。","warn");
        return true;
      }
      var dmg=G.maxhp*0.01; G.hp-=dmg;
@@ -2205,7 +2224,7 @@ function consumeFood(){
  /* 消費量：街道は入ってきたエリアの消費量の1/3、ダンジョン内は半分。端数は繰り越しで処理する。
     ダイエットの魔法が付いている間は、その倍率（1/2、魔術型は1/3）がさらに掛かる。
     マナも同じペース（街道1/3・ダンジョン半分・端数繰り越し）で減るが、ダイエットの倍率は
-    マナには掛からない。マナ側の軽減は魔術型特典×1/2・賢者の石×1/2・マジカルアーマー×1/3・精霊の盾×1/2で、すべて乗算で重なる */
+    マナには掛からない。マナ側の軽減は魔術型特典×1/2・賢者の石×1/2・魔法の鎧×1/3・精霊の盾×1/2で、すべて乗算で重なる */
  var rate=a.food, useFrac=false;
  if(G.area===0){ rate=AREAS[G.fromArea||1].food/3; useFrac=true; }
  else if(G.inDungeon){ rate=rate/2; useFrac=true; }
@@ -2219,7 +2238,7 @@ function consumeFood(){
  } else cost=rate;
  if(G.armor&&G.armor.sp==="BOUSHOKU")cost+=2; /* v72: 暴食の鎧は食料だけ一歩ごとに+2（マナ据え置き） */
  G.food=Math.max(0,G.food-cost);
- var manaMul=(G.type==="mage"?0.5:1)*(hasItem("kenja")?0.5:1)*(G.armor&&G.armor.name==="マジカルアーマー"?(1/3):1)*(G.shield&&G.shield.name==="精霊の盾"?0.5:1);
+ var manaMul=(G.type==="mage"?0.5:1)*(hasItem("kenja")?0.5:1)*(G.armor&&G.armor.name==="魔法の鎧"?(1/3):1)*(G.shield&&G.shield.name==="精霊の盾"?0.5:1);
  G._manaFrac=(G._manaFrac||0)+rate*0.5*manaMul; /* v64: マナは食料消費の1/2 */
  var mcost=Math.floor(G._manaFrac);
  G._manaFrac-=mcost;
@@ -2276,10 +2295,10 @@ function doMove(forceEvent){
  rerollGamble();
  /* 鎧の歩行効果：生命の鎧は最大HPの1%回復 */
  if(G.armor&&G.armor.name==="生命の鎧"&&G.hp>0){ G.hp=Math.min(G.maxhp,G.hp+G.maxhp*0.01); }
- /* ヒールの魔法：一歩ごとにHPが1（魔術型は2）回復する */
+ /* ヒールの魔法：一歩ごとに最大HPの1%（魔術型は2%）回復する（v105） */
  if(spellActive("heal")&&G.hp>0&&G.hp<G.maxhp){
-   var hg=Math.min(G.maxhp-G.hp,G.type==="mage"?2:1); G.hp+=hg;
-   log("ヒールの魔法でHPが "+hg+" 回復した。","good");
+   var hg=Math.min(G.maxhp-G.hp,G.maxhp*(G.type==="mage"?0.02:0.01)); G.hp+=hg;
+   log("ヒールの魔法でHPが "+Math.round(hg)+" 回復した。","good");
  }
  stepEvent(forceEvent,0);
  if(G._timed&&G._timed.reverse>0){ G._timed.reverse--; if(G._timed.reverse<=0)delete G._timed.reverse; } /* v90: リバースは歩数で減る */
@@ -2287,7 +2306,7 @@ function doMove(forceEvent){
 /* 「何も起こらない」の受け口。魔誘石を持っていれば、その10%がそのエリアのボスとの遭遇に
    変わる（ダンジョン内でも効く。街道にはボスがいないので効かない。透明マント／インビジブルで
    敵に出会わない状態の時はそちらが優先し、ボスも出ない）。魔誘石の判定を先に行い、外れた分に
-   エンカウンターの魔法の判定が掛かる。エンカウンターの魔法が効いていれば、その一部が遭遇に変わる
+   エンカウントの魔法の判定が掛かる。エンカウントの魔法が効いていれば、その一部が遭遇に変わる
    （フィールド・ダンジョンは敵、街道は敵の代わりに人）。アクシデントの魔法が効いていれば、
    当たった「何も起こらない」を再抽選する（通常1回。魔術型は再抽選でも何も起こらなければ
    さらにもう1回）。どちらもフィールド・街道・ダンジョン共通 */
@@ -2297,8 +2316,8 @@ function nothingOutcome(forceEvent,accUsed){
    bossEncounter(); render(); return;
  }
  if(spellActive("encounter")&&!hasItem("cloak")&&Math.random()<(G.type==="mage"?0.15:0.10)){
-   if(G.area===0&&!G.inDungeon){ log("エンカウンターの魔法が、人を引き寄せた！","warn"); personEvent(); }
-   else { log("エンカウンターの魔法が、敵を引き寄せた！","warn"); encounter(); }
+   if(G.area===0&&!G.inDungeon){ log("エンカウントの魔法が、人を引き寄せた！","warn"); personEvent(); }
+   else { log("エンカウントの魔法が、敵を引き寄せた！","warn"); encounter(); }
    render(); return;
  }
  var maxAcc=spellActive("accident")?(G.type==="mage"?2:1):0;
@@ -3021,7 +3040,7 @@ function facShop(){
 }
 function shopFood(){
  G.scene="shop"; G._shopKind="food";
- /* 食料品店の食料：10個で金貨1枚（商人ギルドパスで半額＝20個で1枚）。買うと上限まで満タンになる額を提示し、
+ /* 食料品店の食料：10個で金貨1枚（割引カードで半額＝20個で1枚）。買うと上限まで満タンになる額を提示し、
     満タン分に金が足りない場合は有り金全額で買えるだけ買う。買った食料は安全（毒・腐敗の判定なし）。
     食料が上限の95%以上の時は、代わりに非常食系を売ってくれる（shopRation。v36で満タン→95%に変更）。
     非常食を売る時は通常の食料は売らない（どちらか一方） */
@@ -3085,7 +3104,7 @@ function facDojo(stat){
     facilityDone();
   },
   function(){ log("道場では修行しなかった。","sys"); facilityDone(); },
-  price+"Gで "+stat+" +1"+(hasItem("kabu")?"（せいちょうカブで+2）":"")+"、限界値+2（価格は能力値×2）");
+  price+"Gで "+stat+" +1"+(hasItem("kabu")?"（成長蕪で+2）":"")+"、限界値+2（価格は能力値×2）");
 }
 function facBlacksmith(){
  G.scene="shop"; G._shopKind="blacksmith";
@@ -3093,7 +3112,7 @@ function facBlacksmith(){
    askPair("鍛冶屋が勇者の印に目を留めた。交換品は鋼の剣（35）。交換しますか？","鍛冶屋が勇者の印に目を留めた。交換品は鋼の剣（35）。勇者の印を手放すのをやめますか？",
     function(){ G.item=null; offerEquip("weapon",{name:"鋼の剣",power:35,sp:null},function(){facilityDone();},"seal"); },
     function(){ log("勇者の印は手放さなかった。","sys"); facilityDone(); }, /* v70: チェックは1回。印交換を断ったら通常営業へ進まない */
-    "鎧屋なら騎士の鎧、盾屋ならツインソード、道具屋なら復活の宝玉、教会なら秘めたる力にも換わる品だ");
+    "鎧屋なら騎士の鎧、盾屋なら刃の盾、道具屋なら復活の宝玉、教会なら秘めたる力にも換わる品だ");
    return;
  }
  smithTrade(); /* v71: 印交換→魔鉱石強化→武器抽選（被ったら強化、被らなければ販売） */
@@ -3166,8 +3185,8 @@ function oreTrade(kind,shopName,saleFn){
 function facTateya(){
  G.scene="shop"; G._shopKind="tateya";
  if(hasItem("seal")){
-   askPair("盾屋が勇者の印に目を留めた。交換品はツインソード（盾性能10・力+20）。交換しますか？","盾屋が勇者の印に目を留めた。交換品はツインソード（盾性能10・力+20）。勇者の印を手放すのをやめますか？",
-    function(){ G.item=null; offerEquip("shield",{name:"ツインソード",power:10,sp:null},function(){facilityDone();},"seal"); },
+   askPair("盾屋が勇者の印に目を留めた。交換品は刃の盾（盾性能10・力+20）。交換しますか？","盾屋が勇者の印に目を留めた。交換品は刃の盾（盾性能10・力+20）。勇者の印を手放すのをやめますか？",
+    function(){ G.item=null; offerEquip("shield",{name:"刃の盾",power:10,sp:null},function(){facilityDone();},"seal"); },
     function(){ log("勇者の印は手放さなかった。","sys"); facilityDone(); }, /* v71: チェックは1回 */
     "鍛冶屋なら鋼の剣、鎧屋なら騎士の鎧、道具屋なら復活の宝玉、教会なら秘めたる力にも換わる品だ");
    return;
@@ -3175,7 +3194,7 @@ function facTateya(){
  oreTrade("shield","盾屋",tateyaSale); /* v102 */
 }
 function tateyaSale(){
- var s2=pickNoRepeat(SHIELDS,function(x){return "goods:"+x[0];}); var obj={name:s2[0],power:s2[1],sp:null}; var base=formulaPrice("shield",obj); /* v102 */ var label="🛡️ "+s2[0]+"（"+s2[1]+(s2[0]==="ツインソード"?"・力+20":"")+"）";
+ var s2=pickNoRepeat(SHIELDS,function(x){return "goods:"+x[0];}); var obj={name:s2[0],power:s2[1],sp:null}; var base=formulaPrice("shield",obj); /* v102 */ var label="🛡️ "+s2[0]+"（"+s2[1]+(s2[0]==="刃の盾"?"・力+20":"")+"）";
  if(isDupEquip("shield",obj)){ shopDupStrengthen("shield",obj,"盾屋"); return; }
  var trade=tradeIn("shield");
  var price=finalPrice(Math.max(0,base-trade));
@@ -3193,7 +3212,7 @@ function facYoroya(){
    askPair("鎧屋が勇者の印に目を留めた。交換品は騎士の鎧（25）。交換しますか？","鎧屋が勇者の印に目を留めた。交換品は騎士の鎧（25）。勇者の印を手放すのをやめますか？",
     function(){ G.item=null; offerEquip("armor",{name:"騎士の鎧",power:25,sp:null},function(){facilityDone();},"seal"); },
     function(){ log("勇者の印は手放さなかった。","sys"); facilityDone(); }, /* v71: チェックは1回 */
-    "鍛冶屋なら鋼の剣、盾屋ならツインソード、道具屋なら復活の宝玉、教会なら秘めたる力にも換わる品だ");
+    "鍛冶屋なら鋼の剣、盾屋なら刃の盾、道具屋なら復活の宝玉、教会なら秘めたる力にも換わる品だ");
    return;
  }
  oreTrade("armor","鎧屋",yoroyaSale); /* v102 */
@@ -3257,7 +3276,7 @@ function facChurch(){
    askPair("教会の神父が勇者の印に目を留めた。「その印で、お主の秘めたる力を引き出そう」交換しますか？","教会の神父が勇者の印に目を留めた。「その印で、お主の秘めたる力を引き出そう」勇者の印を手放すのをやめますか？",
     function(){ G.item=null; SFX.revive(); log("勇者の印を交換した。","good"); gainCapBonus(STATS,10); facilityDone(); },
     function(){ log("勇者の印は手放さなかった。","sys"); facilityDone(); }, /* v70: チェックは1回 */
-    "鍛冶屋なら鋼の剣、鎧屋なら騎士の鎧、盾屋ならツインソード、道具屋なら復活の宝玉にも換わる品だ");
+    "鍛冶屋なら鋼の剣、鎧屋なら騎士の鎧、盾屋なら刃の盾、道具屋なら復活の宝玉にも換わる品だ");
    return;
  }
  churchService();
@@ -3319,7 +3338,7 @@ function facMerchantGuild(){
     "価格 "+price+"G ／ 金が足りなければ食料を半分まで1個1Gで交換 ／ 今の金貨 "+G.gold+"枚・食料 "+G.food);
  }
  if(!G.weapon||G.weapon.name==="なし"){
-   sellOffer("⚔️ ショートソード（10）",10,function(){ G.weapon={name:"ショートソード",power:10,sp:null}; log("ショートソードを買って装備した。","good"); }); return;
+   sellOffer("⚔️ 戦士の短剣（10）",10,function(){ G.weapon={name:"戦士の短剣",power:10,sp:null}; log("戦士の短剣を買って装備した。","good"); }); return;
  }
  if(!G.shield||G.shield.name==="なし"){
    sellOffer("🛡️ 皮の盾（10）",10,function(){ G.shield={name:"皮の盾",power:10,sp:null}; log("皮の盾を買って装備した。","good"); }); return;
@@ -3374,7 +3393,7 @@ function facItemShop(){
    askPair("道具屋が勇者の印に目を留めた。交換品は復活の宝玉。交換しますか？","道具屋が勇者の印に目を留めた。交換品は復活の宝玉。勇者の印を手放すのをやめますか？",
     function(){ G.item={id:"houju",name:"復活の宝玉"}; SFX.revive(); log("勇者の印を復活の宝玉と交換した。","good"); facilityDone(); },
     function(){ log("勇者の印は手放さなかった。","sys"); facilityDone(); },
-    "鍛冶屋なら鋼の剣、鎧屋なら騎士の鎧、盾屋ならツインソード、教会なら秘めたる力にも換わる品だ");
+    "鍛冶屋なら鋼の剣、鎧屋なら騎士の鎧、盾屋なら刃の盾、教会なら秘めたる力にも換わる品だ");
    return;
  }
  var a=AREAS[0]; var factor=(1+a.corr/50)*rnd(0.8,1.5); /* 施設の価格は街道（エリア補正0）で計算 */
@@ -3797,14 +3816,14 @@ var SPRING_DEFS={
 var SPRING_KINDS=["heal","STR","VIT","AGI","DEX","INT","LUK","mana"];
 /* v102: 毒で名前の字は変えない。「」の半角だけ残す（開きだけ・閉じだけ・両方が各33.33%）。
    目のいい人だけが事前に見分けられる、隠れた手がかり */
-function springLabel(k,bad){
- var n=SPRING_DEFS[k].name;
+function springLabelName(n,bad){ /* v105: 謎の泉にも毒なら半角の手がかり */
  if(!bad)return "「"+n+"」";
  var r=Math.random();
  if(r<1/3)return "｢"+n+"」";
  if(r<2/3)return "「"+n+"｣";
  return "｢"+n+"｣";
 }
+function springLabel(k,bad){ return springLabelName(SPRING_DEFS[k].name,bad); }
 function springEvent(){ springEventImpl(false); }
 /* 謎の泉（v33・フィールド別枠2%）：中身は既存8種のどれかで当たり・ハズレ両方ありうるが、
    正体は浸かるまで分からない。名前は「謎の泉」で統一し、ハズレの手がかり（括弧・そっくり字）は付けない。
@@ -3831,13 +3850,13 @@ function springEventImpl(mystery){
  } else { G._springColorKind=k; G._springEffectKind=k; }
  /* 依頼所の泉発見クエスト：対象の泉が出現した（発見した）時点で達成（謎の泉も中身の泉として数える） */
  questHit("spring",!!(G.quest&&G.quest.target===k));
- var label=mystery?"「謎の泉」":springLabel(k,bad);
- /* 温泉玉子：持っている間、泉に着いた時点で判別結果が表示に出る（消費しない）。
+ var label=mystery?springLabelName("謎の泉",bad):springLabel(k,bad); /* v105 */
+ /* 温泉ソムリエ：持っている間、泉に着いた時点で判別結果が表示に出る（消費しない）。
     通常の泉は毒かどうか、謎の泉はその正体（効果）が分かる */
  var eggNote=null;
  if(hasItem("onsenegg")){
-   if(mystery)eggNote="温泉玉子の力で、正体は"+SPRING_DEFS[k].name+"、"+(bad?"毒だと分かった。":"安全だと分かった。");
-   else eggNote=bad?"温泉玉子の力で、この泉は毒だと分かった。":"温泉玉子の力で、この泉は安全だと分かった。";
+   if(mystery)eggNote="温泉ソムリエの力で、正体は"+SPRING_DEFS[k].name+"、"+(bad?"毒だと分かった。":"安全だと分かった。");
+   else eggNote=bad?"温泉ソムリエの力で、この泉は毒だと分かった。":"温泉ソムリエの力で、この泉は安全だと分かった。";
  }
  askPair(label+"がある。入りますか？",label+"から離れますか？",
   function(){
@@ -4066,9 +4085,9 @@ function merchantEvent(){
 function pickTip(){
  var pool=[];
  ITEM_DEFS.forEach(function(d){ if(d.id!=="seal"&&d.id!=="selfbook")pool.push(d.name+"――"+d.desc); });
- pool.push("勇者の印――鍛冶屋では鋼の剣、鎧屋では騎士の鎧、盾屋ではツインソード、道具屋では復活の宝玉、教会では秘めたる力と交換できる。商人ギルドでは500枚で売れる。");
+ pool.push("勇者の印――鍛冶屋では鋼の剣、鎧屋では騎士の鎧、盾屋では刃の盾、道具屋では復活の宝玉、教会では秘めたる力と交換できる。商人ギルドでは500枚で売れる。");
  pool.push("金塊・銀塊・宝石・魔鉱石・ガラクタは、街道の商人ギルドで買い取ってもらえる。");
- pool.push("商人ギルドパスを持っていると、買い物の金額が全部半額になる。");
+ pool.push("割引カードを持っていると、買い物の金額が全部半額になる。");
  pool.push("能力のリングは+10、ブレスレットは+20（どちらも固定）、バングルは+30%、ガントレットは+50%。持っている間だけ効く。");
  pool.push("まだ倒した事のないモンスターを倒すと、その場でレベルアップする。経験値という物はこの世界にはない。新しい敵を倒す事が、強くなる唯一の道だ。");
  pool.push("秘伝書を持っていると、レベルアップ時に全能力がさらに+1される。");
@@ -4433,7 +4452,7 @@ function chestEvent(fromEnemy){
  var cn=CHEST_NAMES[C.rarity]; G._chestOpen=false; /* v99 */
  var sub=fromEnemy?"敵が落とした宝箱だ":"";
  /* ビジョンの魔法が効いている間は、罠の種類が100%事前に分かる（魔術型なら鍵の有無も）。
-    表示は最初の問いの補足（sub）に出す（温泉玉子の判別表示と同系統の場所） */
+    表示は最初の問いの補足（sub）に出す（温泉ソムリエの判別表示と同系統の場所） */
  if(spellActive("vision")){
    var vn=C.hasTrap?("ビジョンの力で、"+trapNameOf(C.trapType)+"の罠だと分かった。"):("ビジョンの力で、罠はないと分かった。");
    if(G.type==="mage")vn+="鍵は"+(C.hasLock?"かかっている。":"かかっていない。");
@@ -4623,7 +4642,8 @@ var TRAP_DEFS=[
  {id:"drain",name:"ドレイン"},
  {id:"panic",name:"パニック"},
  {id:"mirror",name:"ミラー"},
- {id:"reverse",name:"リバース"}
+ {id:"reverse",name:"リバース"},
+ {id:"bladeStorm",name:"刃の嵐"} /* v105 */
 ]; /* v90: 時限罠3種を追加（既存罠と均等配分） */
 /* 罠の効果を適用する。終わったら done() を呼ぶ（テレポーターはエリアが変わるので先に呼ぶ） */
 function applyTrapEffect(t,done){
@@ -4637,15 +4657,16 @@ function applyTrapEffect(t,done){
  else if(t==="breakA"){ var pa=armorProtName(); if(pa){ log(pa+"が鎧を守った！","good"); } else if(isUnbreakable(G.armor)){ log(G.armor.name+"は壊れなかった！","good"); } else if(G.armor){var wasA2=G.armor.name!=="なし"; log(wasA2?G.armor.name+"が壊れた！":"さらに破れた！","bad"); G.armor={name:"なし",power:0,sp:null}; onArmorBreak(wasA2);} else log("何も起きなかった。","sys"); }
  else if(t==="breakS"){ var ps=shieldProtName(); if(ps){ log(ps+"が盾を守った！","good"); } else if(isUnbreakable(G.shield)){ log(G.shield.name+"は壊れなかった！","good"); } else if(G.shield){log(G.shield.name+"が壊れた！","bad"); G.shield={name:"なし",power:0,sp:null};} else log("何も起きなかった。","sys"); }
  else if(t==="breakI"){ if(G.item){log(itemDisp()+"が壊れた！","bad"); G.item=null;} else log("何も起きなかった。","sys"); }
- /* 魔法破壊：装備中の魔法を失う。アンチマジックを持っている間は壊れない */
+ /* 魔法破壊：装備中の魔法を失う。魔の結界符を持っている間は壊れない */
  else if(t==="breakSpell"){
    if(!G.spell)log("何も起きなかった。","sys");
-   else if(hasItem("antimagic"))log("アンチマジックが魔法を守った！","good");
+   else if(hasItem("antimagic"))log("魔の結界符が魔法を守った！","good");
    else { var spn=spellDef(G.spell); log("魔法破壊！ "+(spn?spn.name:"魔法")+"を失った。","bad"); G.spell=null; }
  }
  /* サドンデス：現在HPが1になる。ドレイン：マナがゼロになる（v38で罠プールに追加） */
  else if(t==="suddenDeath"){ G.hp=1; log("サドンデス！ HPが1になった。","bad"); }
  else if(t==="drain"){ G.mana=0; log("ドレイン！ マナがゼロになった。","bad"); }
+ else if(t==="bladeStorm"){ var bd=curFloor()*100; G.hp-=bd; log("刃の嵐！ "+bd+" ダメージを受けた。","bad"); } /* v105: 階層×100 */
  /* v90: 時限罠。持続はランダムで、終わりは知らせない */
  else if(t==="panic"){ setTimed("panic",irnd(15,25)); log("パニック！ 頭が混乱して、問いが逆に聞こえる…","bad"); }
  else if(t==="mirror"){ setTimed("mirror",irnd(15,25)); syncMirror(); log("ミラー！ 左右が入れ替わった気がする…","bad"); }
@@ -5491,7 +5512,7 @@ var REQ_TABLE={
 };
 function reqLevel(area,idx){ return REQ_TABLE[Math.max(1,Math.min(8,area))][idx]; }
 function combatPower(){
- var w=weaponPower(); /* v71: ツインソード攻撃+30廃止、力+20はeff経由 */
+ var w=weaponPower(); /* v71: 刃の盾攻撃+30廃止、力+20はeff経由 */
  return eff("STR")*2+w+eff("VIT")+eff("AGI")*0.7+(armorVal()+shieldPct())*0.5+(eff("DEX")+eff("LUK"))*0.3+eff("INT")*0.2;
 }
 function stdStats(L){ return Math.min(10+2*(L-1),52+Math.max(0,L-22)*0.7,90); }
@@ -5564,7 +5585,7 @@ return {name:a.special,lv:G.lv+10+a.corr,cat:"special",special:true,arch:"shadow
 }
 function mageSeesDanger(e){ return G.type==="mage"&&eff("INT")>=((e&&e.floor)||curFloor())*12; } /* v102: 魔術型は知力≧階層×12で危険度と済が見える */
 function enemyKnown(e){
- /* 危険度が見えるのは、インスティンクト装備中・モンスター図鑑所持中・倒した事のある敵 */
+ /* 危険度が見えるのは、インスティンクト装備中・生物図鑑所持中・倒した事のある敵 */
  if(mageSeesDanger(e))return true;
  if(spellActive("instinct"))return true;
  if(hasItem("zukan"))return true;
@@ -5821,11 +5842,11 @@ function damageToPlayer(raw){
  var red=eff("VIT")+eff("INT")+armorVal()*defRand();
  d-=red;
  d=Math.max(1,Math.round(d));
- /* ウォールの魔法：確定したダメージを、HPの代わりにマナから引く。マナが足りない分はHPに回る */
+ /* v105: ウォールはマナ1点で最大HPの1%分のダメージを肩代わりする */
  var wallAbs=0;
- if(spellActive("wall")){
-   wallAbs=Math.min(manaNow(),d);
-   if(wallAbs>0){ G.mana=manaNow()-wallAbs; d-=wallAbs; }
+ if(spellActive("wall")&&d>0){
+   wallAbs=Math.min(manaNow(),Math.ceil(d/G.maxhp*100));
+   if(wallAbs>0){ G.mana=manaNow()-wallAbs; d=Math.max(0,d-Math.round(G.maxhp*wallAbs/100)); }
  }
  return {dmg:d,evaded:false,wall:wallAbs};
 }
@@ -5856,7 +5877,7 @@ function fight(e,fleeing){
    winBattle(e,isMaou); return;
  }
  if(fleeing&&hasItem("rabbit")){
-   log("ラビットフットの力で、風のように逃げ切った。","good"); trophyGain("flee"); /* v99 */
+   log("ウサギの足の力で、風のように逃げ切った。","good"); trophyGain("flee"); /* v99 */
    if(e.tracker)G._tracker=null; /* v90: 完全逃走 */
    G.scene="field"; movePrompt(); render(); return;
  }
@@ -5864,7 +5885,7 @@ function fight(e,fleeing){
  var diff=enemyDiff(e);
  if(!fleeing){
    if(hasItem("powerb"))diff-=5; /* v92: 勝利の腕輪は差-5 */
-   if(spellActive("berserk"))diff-=(G.type==="mage"?3:2);
+   if(spellActive("berserk"))diff-=(G.type==="mage"?4:3); /* v105: オーラは脅威-3・魔術型-4 */
  }
  var band=dangerBand(diff);
  var crit=trial(1000,eff("DEX")+eff("LUK"));
@@ -5873,11 +5894,12 @@ function fight(e,fleeing){
    pct*=agiMitigation();
    if(spellActive("guardian"))pct*=(G.type==="mage"?0.5:0.75);
    if(hasItem("belt"))pct*=0.5;
-   var dmg=Math.max(pct>0?1:0,Math.round(G.maxhp*pct/100));
-   if(spellActive("wall")&&dmg>0){
-     var absorbed=Math.min(manaNow(),dmg);
-     if(absorbed>0){ G.mana=manaNow()-absorbed; dmg-=absorbed; log("ウォールがマナ "+absorbed+" で肩代わりした。","sys"); }
+   /* v105: ウォールはマナ1点でダメージ1%分を肩代わりする */
+   if(spellActive("wall")&&pct>0){
+     var absorbed=Math.min(manaNow(),Math.ceil(pct));
+     if(absorbed>0){ G.mana=manaNow()-absorbed; pct=Math.max(0,pct-absorbed); log("ウォールがマナ "+absorbed+" で肩代わりした。","sys"); }
    }
+   var dmg=Math.max(pct>0?1:0,Math.round(G.maxhp*pct/100));
    G.hp-=dmg;
    if(stopAtOne&&G.hp<1)G.hp=1;
    return dmg;
@@ -5886,7 +5908,7 @@ function fight(e,fleeing){
    var hpBeforeFlee=G.hp;
     var _fl=Math.max(1,Math.min(8,G.area||1));
    var fleePct=(e.cho||e.levi)?(Math.random()*1):(e.mimicKind==="ミミック"?(Math.random()*(_fl+2)):(e.mimicKind==="シンビオート"?0:(e.tracker?(2+Math.random()*3): /* v93: ミミック逃走はランダム×(階層+2)%、シンビオートは食料のみ */((e.special||e.fixedPct!=null)?(3+Math.random()*7+(e.noFloorCorr?0:Math.max(1,G.area||1))):band.flee/3*(0.7+Math.random()*0.6))))); /* v90: 追跡者の逃走削りは2〜5% */
-   if(hasItem("copyguard")&&isMimicSpecial(e))fleePct/=3; /* v90: コピーガードは逃走ダメージ1/3 */
+   if(hasItem("copyguard")&&isMimicSpecial(e))fleePct/=3; /* v90: 海賊版防止機は逃走ダメージ1/3 */
    var fdmg=applyLoss(fleePct,false); /* v79: 特殊敵逃走3〜10%+階層%（足す） */
 if(fdmg>0&&fdmg<=eff("VIT")&&hpBeforeFlee>=2&&G.hp<1){ G.hp=1; log("踏みとどまった！","warn");} /* v78: 逃走ダメージVIT以下かつ実数HP2以上のみ踏みとどまる */
    if(fdmg>0)log("逃げ切ったが、"+fdmg+" ダメージを受けた。","bad");
@@ -5937,7 +5959,7 @@ if(fdmg>0&&fdmg<=eff("VIT")&&hpBeforeFlee>=2&&G.hp<1){ G.hp=1; log("踏みとど
    var fl=e.noFloorCorr?0:Math.max(1,G.area||1);
    pct=(e.mimicKind==="シンビオート")?(10+Math.random()*5+fl):(10+Math.random()*20+fl); /* v93: シンビオートは10〜15+階層% */
    if(crit){ pct*=0.5; SFX.crit(); log("クリティカル！ "+e.name+"の急所を突いた！","warn"); }
-   if(hasItem("copyguard")&&isMimicSpecial(e))pct=Math.max(0,pct-9); /* v90: コピーガードは戦闘ダメージ-9ポイント */
+   if(hasItem("copyguard")&&isMimicSpecial(e))pct=Math.max(0,pct-9); /* v90: 海賊版防止機は戦闘ダメージ-9ポイント */
    var dmg0=applyLoss(pct,false);
    /* 最低値は階層%（軽減が重なっても保証。ウォール肩代わり分も含めHPで判定） */
    var minDmg=Math.round(G.maxhp*fl/100);
@@ -5987,6 +6009,11 @@ function winBattle(e,isMaou){
      if(bk===1)gainCapBonus(STATS,5); /* v92: 普通は初回+5のみ */
      else { var bg=bf*300; G.gold+=bg; log("ボス討伐の褒賞、金貨"+bg+"。","good"); } /* v92: 2度目以降は階層×300G、限界値ボーナスなし */
    }
+   /* v105: 腥球は階層ボスが30%で対応球のみ落とす。持っている球は落ちない。B8はなし */
+   if(!e.trueBoss&&bf>=1&&bf<=7&&!ensureBalls()[bf-1]&&Math.random()<0.30){
+     G.balls[bf-1]=1; SFX.revive();
+     log(e.name+"が"+ballName(bf-1)+"を落とした！ 死んでもその場で蘇る。","good");
+   }
  }
  /* 食料ドロップ：各エリア3番目の敵（拾い物なので毒・腐敗の判定あり） */
   var a=AREAS[e.floor||G.area];
@@ -6021,7 +6048,7 @@ if(e.idx===2||(a.mon[2]&&a.mon[2][0]===e.name)){ var f=Math.max(1,Math.floor(e.l
  else { G.scene="field"; movePrompt(); }
  render();
 }
-/* レベルアップ処理：型ごとの成長配分（6能力で合計+12。せいちょうカブで2倍）。
+/* レベルアップ処理：型ごとの成長配分（6能力で合計+12。成長蕪で2倍）。
    最大HPはVITの15%上がる（v102）が、現在HPは増やさない（レベルアップでは回復しない）。
    食料上限は最大HPの1/2に連動するため、最大HPが伸びれば自動で増える。秘伝書を持っていれば全能力+1が追加で付く */
 function levelUp(){
@@ -6082,6 +6109,14 @@ function onDeath(e){
        }
      }
    });
+   G.scene="field"; movePrompt(); render(); return;
+ }
+ /* v105: 腥球を持っていれば、その場で蘇る（読み：一から順に1個消費、HP・マナ全回復） */
+ var _balls=ensureBalls(), _bi=-1;
+ for(var _i=0;_i<7;_i++){ if(_balls[_i]){ _bi=_i; break; } }
+ if(_bi>=0){
+   _balls[_bi]=0; G.hp=G.maxhp; G.mana=manaMax(); SFX.revive();
+   log(ballName(_bi)+"が砕けた！ その場で蘇った。体力とマナは全回復した。","good");
    G.scene="field"; movePrompt(); render(); return;
  }
  /* v77: 復活の宝玉は、死んだら地上の街へ戻って回復して蘇る（また潜らなければならない） */
@@ -6149,9 +6184,19 @@ function startNew(){
 }
 function migrateRenames(){
  /* v100: ドラゴンスレイヤー→竜殺しの剣（装備中・預かり分の引き継ぎ） */
- var _ren={"ドラゴンスレイヤー":"竜殺しの剣","ダイヤソード":"ダイヤの剣","ダイヤシールド":"ダイヤの盾","ダイヤアーマー":"ダイヤの鎧"}; /* v101: ダイヤ装備改名の引き継ぎ */
+ var _ren={"ドラゴンスレイヤー":"竜殺しの剣","ダイヤソード":"ダイヤの剣","ダイヤシールド":"ダイヤの盾","ダイヤアーマー":"ダイヤの鎧",
+  /* v105: 装備改名の引き継ぎ */
+  "ミスリルソード":"ミスリルの剣","ミスリルシールド":"ミスリルの盾","ミスリルアーマー":"ミスリルの鎧",
+  "ドラゴンシールド":"竜殺しの盾","ドラゴンメイル":"竜殺しの鎧","マジカルアーマー":"魔法の鎧",
+  "ショートソード":"戦士の短剣","ロングソード":"闘士の長剣","ブロードソード":"幅広の大剣",
+  "バスターソード":"強者の豪剣","ジャマダハル":"武者の長刀","ツインソード":"刃の盾"};
  ["weapon","shield","armor"].forEach(function(k){ if(G[k]&&_ren[G[k].name])G[k].name=_ren[G[k].name]; });
- var _v=loadVault(),_vc=false; ["weapon","shield","armor"].forEach(function(k){ if(_v[k]&&_ren[_v[k].name]){_v[k].name=_ren[_v[k].name];_vc=true;} }); if(_vc)saveVault(_v);
+ var _v=loadVault(),_vc=false; ["weapon","shield","armor"].forEach(function(k){ if(_v[k]&&_ren[_v[k].name]){_v[k].name=_ren[_v[k].name];_vc=true;} });
+ /* v105: アイテム改名は id から現行名へ寄せる（装備中・預かり分） */
+ if(G.item&&G.item.id&&G.item.id!=="acc"){ var _d=itemDef(G.item.id); if(_d)G.item.name=_d.name; }
+ if(_v.item&&_v.item.id&&_v.item.id!=="acc"){ var _d2=itemDef(_v.item.id); if(_d2&&_v.item.name!==_d2.name){_v.item.name=_d2.name;_vc=true;} }
+ if(_vc)saveVault(_v);
+ ensureBalls(); /* v105: 旧セーブに腥球枠を足す */
  var map={"山ネズミ":"ミノタウロス","ゴブリン":"グレムリン","トロール":"エキドナ","サボテン男":"ナイトクロウラー","修験者":"機械兵","超兵士":"実験体No.37"}; /* v93: 改名の引き継ぎ */
  if(G.kills){ for(var k in map){ if(G.kills[k]!=null&&G.kills[map[k]]==null)G.kills[map[k]]=G.kills[k]; } }
  if(G.quest&&map[G.quest.target])G.quest.target=map[G.quest.target];
