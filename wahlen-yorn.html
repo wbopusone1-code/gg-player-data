@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v106 -->
+<!-- ヴェーレンヨルン v107 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -1959,7 +1959,7 @@ function drawScene(){
  else if(G._levelup){ var ua=artImg("levelup",LEVELUP_ART); if(ua)drawArtFit(ctx,ua,196,196,210,196,true); else drawHero(ctx,128,110); }
  else { drawHero(ctx,128,110); }
  drawBalls(ctx); /* v105 */
- drawGasFx(ctx); /* v106: ガスの霧・煙 */
+ drawGasFx(ctx); /* v107: ガスの霧（低濃度15%／発生中は雲状30%） */
 }
 /* 足踏み：一歩進むたびに、脚の2コマを数回だけ入れ替える軽いアニメーション */
 var stepTimer=null;
@@ -2134,6 +2134,7 @@ function askPair(qA,qB,fnA,fnB,sub){
 }
 function answer(v){
  if(!curQ||G.over)return;
+ if(G._gasCloud)G._gasCloud=false; /* v107: 発生中の霧は次の選択を答えたら消える（以後は顔の赤みだけ） */
  /* v106: パニック中はYがN、NがYと答えた事になる。ミニゲームは直接入力で影響なし */
  var effV=(G.scene!=="minigame"&&timedLeft("panic")>0)?!v:v;
  tickTimedAnswer(); /* v106: 状態異常は全て答えた回数で減る */
@@ -2182,7 +2183,7 @@ function gasEvent(){
  G.scene=G.inDungeon?"dungeonIn":"field";
  askPair("進みますか？","留まりますか？",
   function(){ /* 進む側：ガスを吸う */
-   G._gas=false; G._gasSmoke=Date.now();
+   G._gas=false; G._gasCloud=true; /* v107: 発生中は雲状の霧30%を次の選択まで発生させたまま */
    var kinds=gasKinds(G.area);
    kinds.forEach(function(k){ addTimed(k,irnd(3,10)); }); /* 複合は状態ごとに別々に引く */
    syncMirror();
@@ -2198,12 +2199,14 @@ function gasEvent(){
   });
  render();
 }
-/* ガスの霧（15%）と吸入直後の煙。泉エフェクトと同じ130ms間隔の再描画 */
+/* ガスの霧。低濃度（吸う前）は15%。ガス発生中は雲のように漂う塊状の霧30%
+   （gasstate_v4.png v4・加工が作者承認の見本）を発生地点から次の選択まで
+   発生させたままにする。次の選択を答えると霧は消え、状態異常は顔の赤みだけ。
+   泉エフェクトと同じ130ms間隔の再描画 */
 var _gasAnim=null;
 function drawGasFx(ctx){
- var now=Date.now(), smoke=G._gasSmoke?Math.max(0,1-(now-G._gasSmoke)/1200):0;
- if(!G._gas&&smoke<=0){ if(G._gasSmoke)G._gasSmoke=0; return; }
- var i,x,y;
+ if(!G._gas&&!G._gasCloud)return;
+ var now=Date.now(), i,x,y;
  ctx.save();
  if(G._gas){
   ctx.globalAlpha=0.15; ctx.fillStyle="rgb(150,225,130)";
@@ -2217,23 +2220,32 @@ function drawGasFx(ctx){
   }
   ctx.fill();
  }
- if(smoke>0){
-  ctx.globalAlpha=0.55*smoke; ctx.fillStyle="rgb(170,190,160)";
-  ctx.beginPath();
-  for(i=0;i<30;i++){
-   var s3=thash(i,23,43), s4=thash(i,24,44);
-   x=((s3*380+now/60*(0.6+s3))%400)-40;
-   y=40+s4*180;
-   ctx.moveTo(x+40+s3*34,y);
-   ctx.ellipse(x,y,40+s3*34,16+s4*12,0,0,Math.PI*2);
+ if(G._gasCloud){
+  /* 雲の塊ごとに濃く、間は抜ける。帯ごとに漂う速さを変える */
+  ctx.globalAlpha=0.30; ctx.fillStyle="rgb(185,240,185)";
+  var bands=[62,112,164,202];
+  for(var b=0;b<bands.length;b++){
+   for(i=0;i<4;i++){
+    var h1=thash(b*7+i,31,51), h2=thash(b*7+i,32,52);
+    var cx=((h1*460+now/(240+b*70)*(0.6+h2))%460)-70;
+    var cy=bands[b]+Math.sin(now/1100+b*1.7+i)*4;
+    var r=20+h1*22;
+    ctx.beginPath();
+    for(var j=0;j<7;j++){
+     var h3=thash(b*13+i*3+j,33,53), h4=thash(b*13+i*3+j,34,54);
+     var ox=(h3-0.5)*r*1.7, oy=(h4-0.5)*r*0.55, rr=r*(0.5+h3*0.55);
+     ctx.moveTo(cx+ox+rr,cy+oy);
+     ctx.ellipse(cx+ox,cy+oy,rr,rr*0.48,0,0,Math.PI*2);
+    }
+    ctx.fill();
+   }
   }
-  ctx.fill();
  }
  ctx.restore();
  if(!_gasAnim){
   _gasAnim=setInterval(function(){
-   if(!G||(!G._gas&&!(G._gasSmoke&&Date.now()-G._gasSmoke<1200))){
-    clearInterval(_gasAnim); _gasAnim=null; if(G)G._gasSmoke=0; drawScene(); return;
+   if(!G||(!G._gas&&!G._gasCloud)){
+    clearInterval(_gasAnim); _gasAnim=null; drawScene(); return;
    }
    drawScene();
   },130);
@@ -6321,7 +6333,7 @@ function migrateRenames(){
 function startContinue(saved){
  clearSave();
  var st=saveState(saved);
- G=st; logLines=(saved&&saved.v77&&saved.log)?saved.log:[]; migrateRenames(); G._gas=false; G._gasSmoke=0; /* v106: ガスの問いは再開時に持ち越さない読み */
+ G=st; logLines=(saved&&saved.v77&&saved.log)?saved.log:[]; migrateRenames(); G._gas=false; G._gasCloud=false; /* v107: ガスの問い・霧は再開時に持ち越さない読み */
  _autosaveSuppress=true; _wasStreet=(G.area===0&&!G.inDungeon);
  /* マナが記録にない場合は、上限いっぱいで読み込む */
  var needMana=(G.mana==null);
