@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<!-- ヴェーレンヨルン v103 -->
+<!-- ヴェーレンヨルン v104 -->
 <title>ヴェーレンヨルン（Wählen Yorn）</title>
 <style>
   :root{
@@ -123,6 +123,8 @@
   .scene #equip .eqline{border-top:none;}
   /* v75: ステータス・装備の文字は白に黒縁（ライトモードでも読める） */
   .scene .status,.scene .status *,.scene #equip,.scene #equip *{color:#fff !important;}
+  /* v104: ミニゲーム中はステータス・エリア表示・装備欄を消す */
+  body.mg-hide .areabar,body.mg-hide #status,body.mg-hide #equip{display:none !important;}
   .scene .artwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden;}
   #sceneCanvas{width:100%;height:100%;display:block;}
   /* ===== 右カラム：メッセージ枠（半分）と能力値エリア（半分） ===== */
@@ -1852,6 +1854,7 @@ function drawChestArt(ctx,rarity,open){
 }
 function drawScene(){
  if(!G)return;
+ document.body.classList.toggle("mg-hide",G.scene==="minigame"); /* v104 */
  var cv=document.getElementById("sceneCanvas"); if(!cv)return;
  var ctx=cv.getContext("2d"); if(!ctx)return;
  ctx.setTransform(2,0,0,2,0,0); /* v52: 内部解像度を倍（640×448）にし、描画座標は従来の320×224系のまま精度だけ上げる */
@@ -2015,6 +2018,7 @@ function playJingle(name){
 function clampHp(){ if(G.maxhp>999)G.maxhp=999; if(G.hp>999)G.hp=999; if(G.hp>G.maxhp)G.hp=G.maxhp; } /* v91: 最大HP上限999 */
 function render(){
  if(!G)return;
+ document.body.classList.toggle("mg-hide",G.scene==="minigame"); /* v104 */
  trophyCheckPlace(); /* v99 */
  if(G.area===0)G.crest7=null; /* v93: 地上に戻ると7階ランダム引き直し（読み） */
  clampHp(); /* v91: 旧セーブの四桁HPも999へ切り下げ */
